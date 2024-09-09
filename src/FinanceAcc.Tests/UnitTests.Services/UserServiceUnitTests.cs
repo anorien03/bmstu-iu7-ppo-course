@@ -1,11 +1,12 @@
 ﻿using System;
-using FinanceAcc.Exceptions.AuthServiceExeptions;
-using FinanceAcc.IRepository;
-using FinanceAcc.IService;
-using FinanceAcc.Models;
-using FinanceAcc.Services;
+using Services.Exceptions.AuthServiceExeptions;
+using Services.IRepository;
+using Services.IService;
+using Services.Models;
+using Services.Services;
 using Moq;
 using Xunit;
+using Services.Models.Enums;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {

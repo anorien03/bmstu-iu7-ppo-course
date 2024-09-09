@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Linq;
 using System.Linq.Expressions;
-using FinanceAcc.Exceptions.CategoryServiceException;
-using FinanceAcc.Exceptions.ProjectServiceExceptions;
-using FinanceAcc.Exceptions.RecordServiceException;
-using FinanceAcc.IRepository;
-using FinanceAcc.IService;
-using FinanceAcc.Models;
-using FinanceAcc.Services;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
+using Services.IRepository;
+using Services.IService;
+using Services.Models;
+using Services.Services;
 using Moq;
-using Record = FinanceAcc.Models.Record;
+using Record = Services.Models.Record;
+using Services.Models.Enums;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {

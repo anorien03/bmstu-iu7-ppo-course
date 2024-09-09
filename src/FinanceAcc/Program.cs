@@ -1,4 +1,4 @@
-﻿using FinanceAcc.DataAccess.DatabaseContext;
+﻿using DataAccess.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 

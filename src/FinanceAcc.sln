@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceAcc.Tests", "Finance
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{BCE78824-8B46-407D-87AD-F90156D073B3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Services", "Services\Services.csproj", "{8D5D35BF-2709-42C9-BAFE-053503434EC5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{BCE78824-8B46-407D-87AD-F90156D073B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BCE78824-8B46-407D-87AD-F90156D073B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BCE78824-8B46-407D-87AD-F90156D073B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D5D35BF-2709-42C9-BAFE-053503434EC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D5D35BF-2709-42C9-BAFE-053503434EC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D5D35BF-2709-42C9-BAFE-053503434EC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D5D35BF-2709-42C9-BAFE-053503434EC5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

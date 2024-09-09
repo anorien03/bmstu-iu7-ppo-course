@@ -1,5 +1,5 @@
 ﻿using System;
-using FinanceAcc.Models;
+using Services.Models;
 
 namespace DataAccess.DbModels.DbModelConverters
 {

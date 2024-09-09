@@ -1,8 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using FinanceAcc;
-using FinanceAcc.Models;
+using Services.Models;
+using Services.Models.Enums;
 
 namespace DataAccess.DbModels
 {

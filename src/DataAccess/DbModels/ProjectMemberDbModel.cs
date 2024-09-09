@@ -1,6 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations.Schema;
-using FinanceAcc;
+using Services.Models.Enums;
 
 namespace DataAccess.DbModels
 {
