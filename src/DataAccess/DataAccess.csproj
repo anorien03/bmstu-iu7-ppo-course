@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="DatabaseContext\" />
+    <None Remove="DbModels\" />
+    <None Remove="DbModels\DbModelConverters\" />
+    <None Remove="Repository\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DatabaseContext\" />
+    <Folder Include="DbModels\" />
+    <Folder Include="DbModels\DbModelConverters\" />
+    <Folder Include="Repository\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FinanceAcc\FinanceAcc.csproj" />
+  </ItemGroup>
+</Project>
