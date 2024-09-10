@@ -17,10 +17,10 @@ namespace Services.Models
 
         public string? Note { get; set; }
 
-        public DateTime Date { get; set; }
+        public DateOnly Date { get; set; }
 
 
-        public Record(int id, int userId, int projectId, int categoryId, int sum, string? note, DateTime date)
+        public Record(int id, int userId, int projectId, int categoryId, int sum, string? note, DateOnly date)
         {
             Id = id;
             UserId = userId;
@@ -32,7 +32,7 @@ namespace Services.Models
         }
 
 
-        public Record(int userId, int projectId, int categoryId, int sum, string? note, DateTime date)
+        public Record(int userId, int projectId, int categoryId, int sum, string? note, DateOnly date)
         {
             UserId = userId;
             ProjectId = projectId;

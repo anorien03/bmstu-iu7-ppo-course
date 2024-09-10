@@ -8,7 +8,9 @@ namespace Services.IRepository
 	{
         Task<Record> GetByIdAsync(int recordId);
 
-        Task<List<Record>> GetFilteredAsync(Expression<Func<Record, bool>> filter);
-	}
+        Task<List<Record>> GetByProjectIdAsync(int projectId);
+
+        Task<List<Record>> GetByCategoryIdAsync(int categoryId);
+    }
 }
 

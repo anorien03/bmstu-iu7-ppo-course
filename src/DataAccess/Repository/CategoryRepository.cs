@@ -1,0 +1,42 @@
+﻿using System;
+using DataAccess.DatabaseContext;
+using DataAccess.DbModels.DbModelConverters;
+using Microsoft.EntityFrameworkCore;
+using Services.IRepository;
+using Services.Models;
+
+namespace DataAccess.Repository
+{
+	public class CategoryRepository: ICategoryRepository
+	{
+        private readonly ApplicationContext _context;
+        public CategoryRepository(ApplicationContext context)
+        {
+            _context = context;
+		}
+
+
+        public async Task AddRangeAsync(List<Category> categories)
+        {
+            var categoriesDb = categories.Select(CategoryConverter.ConvertToDbModel);
+            await _context.Categories.AddRangeAsync(categoriesDb);
+            await _context.SaveChangesAsync();
+        }
+
+
+        public async Task<Category> GetByIdAsync(int categoryId)
+        {
+            var category = await _context.Categories.FirstAsync(u => u.Id == categoryId);
+            return CategoryConverter.ConvertFromDbModel(category);
+        }
+
+
+        public async Task<List<Category>> GetRangeByProjectIdAsync(int projectId)
+        {
+            return await _context.Categories.Where(u => u.ProjectId == projectId)
+            .Select(u => CategoryConverter.ConvertFromDbModel(u))
+            .ToListAsync();
+        }
+    }
+}
+

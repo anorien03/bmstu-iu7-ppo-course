@@ -35,7 +35,7 @@ namespace Services.Services
                 throw new CategoryNotFoundException("Category not found in project");
             }
 
-            if (record.Date > DateTime.Today)
+            if (record.Date > DateOnly.FromDateTime(DateTime.Today))
             {
                 throw new InvalidDateException();
             }
@@ -59,7 +59,11 @@ namespace Services.Services
                 }
             }
 
-            return await _recordRepository.GetFilteredAsync(x => categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId);
+            if (categoryId == null)
+            {
+                return await _recordRepository.GetByProjectIdAsync(projectId);
+            }
+            return await _recordRepository.GetByCategoryIdAsync(categoryId ?? 1);
         }
 
 
