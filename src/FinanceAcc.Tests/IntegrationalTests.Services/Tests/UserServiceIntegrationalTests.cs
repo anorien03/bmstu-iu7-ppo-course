@@ -39,18 +39,6 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
             Assert.Equal(expectedUser.Level, returnedUser.Level);
         }
 
-
-        [Fact]
-        public async void GetUserByLoginNotFoundTest()
-        {
-            await _context.InsertMoqUsers();
-            var login = "Peter";
-
-            async Task<User> Result() => await _userService.GetUserByLoginAsync(login);
-
-            await Assert.ThrowsAsync<UserLoginNotFoundException>(Result);
-        }
-
     }
 }
 

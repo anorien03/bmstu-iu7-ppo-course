@@ -1,5 +1,6 @@
 ﻿using System;
 using DataAccess.DatabaseContext;
+using DataAccess.DbModels;
 using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Services.Models;
@@ -31,18 +32,16 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services
 
         public async Task InsertMoqUsers()
         {
-            var users = new List<User>()
+            var users = new List<UserDbModel>()
             {
-                new User(0, "ladybird", "redautumn", UserLevel.Free),
-                new User(0, "cherry", "blood", UserLevel.Gold),
-                new User(0, "nastyrat", "gypsy", UserLevel.Silver),
-                new User(0, "anorien", "12345", UserLevel.Gold)
+                new UserDbModel(0, "ladybird", "redautumn", UserLevel.Free),
+                new UserDbModel(0, "cherry", "blood", UserLevel.Gold),
+                new UserDbModel(0, "nastyrat", "gypsy", UserLevel.Silver),
+                new UserDbModel(0, "anorien", "12345", UserLevel.Gold)
             };
 
-            foreach (var user in users) {
-                await _userRepository.AddAsync(user);
-            }
-            
+            _context.Users.AddRange(users);
+            await _context.SaveChangesAsync();
         }
 	}
 }
