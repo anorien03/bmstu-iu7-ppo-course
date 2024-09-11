@@ -19,7 +19,7 @@ namespace DataAccess.DbModels
         [Column("password", TypeName = "varchar(128)")]
         public string Password { get; set; }
 
-        [Column("level", TypeName = "varchar(64)")]
+        [Column("level")]
         public UserLevel Level { get; set; }
 
 

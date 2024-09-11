@@ -13,7 +13,7 @@ namespace DataAccess.DbModels
         [Column("project_id")]
         public int ProjectId { get; set; }
 
-        [Column("status", TypeName = "varchar(64)")]
+        [Column("status")]
         public MemberStatus Status { get; set; }
 
 

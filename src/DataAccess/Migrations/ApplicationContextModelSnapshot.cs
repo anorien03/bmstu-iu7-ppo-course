@@ -44,7 +44,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Categories");
+                    b.ToTable("categories");
                 });
 
             modelBuilder.Entity("DataAccess.DbModels.ProjectDbModel", b =>
@@ -63,7 +63,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Projects");
+                    b.ToTable("projects");
                 });
 
             modelBuilder.Entity("DataAccess.DbModels.ProjectMemberDbModel", b =>
@@ -84,7 +84,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("ProjectMembers");
+                    b.ToTable("project_members");
                 });
 
             modelBuilder.Entity("DataAccess.DbModels.RecordDbModel", b =>
@@ -128,7 +128,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Records");
+                    b.ToTable("records");
                 });
 
             modelBuilder.Entity("DataAccess.DbModels.UserDbModel", b =>
@@ -156,7 +156,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("users");
                 });
 
             modelBuilder.Entity("DataAccess.DbModels.CategoryDbModel", b =>
