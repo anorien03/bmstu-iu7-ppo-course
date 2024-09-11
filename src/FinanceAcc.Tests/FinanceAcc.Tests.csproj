@@ -21,18 +21,25 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Moq" Version="4.20.70" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="7.0.20" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.20" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FinanceAcc\FinanceAcc.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
+    <ProjectReference Include="..\DataAccess\DataAccess.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Remove="UnitTests.Services\" />
     <None Remove="UnitTests.Services\AuthService.UnitTests" />
     <None Remove="UnitTests.Services\AuthServiceUnitTests" />
+    <None Remove="IntegrationalTests.Services\" />
+    <None Remove="IntegrationalTests.Services\Tests\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="UnitTests.Services\" />
+    <Folder Include="IntegrationalTests.Services\" />
+    <Folder Include="IntegrationalTests.Services\Tests\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="UnitTest1.cs" />
