@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Linq;
 using System.Linq.Expressions;
-using FinanceAcc.Exceptions.CategoryServiceException;
-using FinanceAcc.Exceptions.ProjectServiceExceptions;
-using FinanceAcc.Exceptions.RecordServiceException;
-using FinanceAcc.IRepository;
-using FinanceAcc.IService;
-using FinanceAcc.Models;
-using FinanceAcc.Services;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
+using Services.IRepository;
+using Services.IService;
+using Services.Models;
+using Services.Services;
 using Moq;
-using Record = FinanceAcc.Models.Record;
+using Record = Services.Models.Record;
+using Services.Models.Enums;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -33,7 +34,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Category> categories = CreateListOfCategories();
             List<Record> records = CreateListOfRecords();
 
-            var record = new Record(5, 3, 1, 2, -200, "", new DateTime(2023, 4, 7));
+            var record = new Record(5, 3, 1, 2, -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -53,7 +54,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var record = new Record(5, 2, 1, 2, -200, "", new DateTime(2023, 4, 7));
+            var record = new Record(5, 2, 1, 2, -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -70,7 +71,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
             List<Category> categories = CreateListOfCategories();
 
-            var record = new Record(5, 3, 1, 7, -200, "", new DateTime(2023, 4, 7));
+            var record = new Record(5, 3, 1, 7, -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -92,16 +93,14 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
             var projectId = 1;
             int? categoryId = null;
-            Expression<Func<Record, bool>> expression = x => categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId;
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
             _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? 1)).ReturnsAsync(categories.Find(c =>
                     c.Id == categoryId)!);
-            _mockRecordRepository.Setup(repo => repo.GetFilteredAsync(x =>
-                    categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId))
-                    .ReturnsAsync(records.Where(t => expression.Compile().Invoke(t)).ToList());
+            _mockRecordRepository.Setup(repo => repo.GetByProjectIdAsync(projectId))
+                    .ReturnsAsync(records.FindAll(t => t.ProjectId == projectId));
 
             var actualRecords = await _recordService.GetRecordsAsync(projectId, categoryId);
             var expectedRecords = records;
@@ -119,16 +118,14 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
             var projectId = 1;
             int? categoryId = 3;
-            Expression<Func<Record, bool>> expression = x => categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId;
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
             _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? 1)).ReturnsAsync(categories.Find(c =>
                     c.Id == categoryId)!);
-            _mockRecordRepository.Setup(repo => repo.GetFilteredAsync(x =>
-                    categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId))
-                    .ReturnsAsync(records.Where(t => expression.Compile().Invoke(t)).ToList());
+            _mockRecordRepository.Setup(repo => repo.GetByCategoryIdAsync(categoryId ?? 1))
+                    .ReturnsAsync(records.FindAll(t => t.CategoryId == categoryId));
 
             var actualRecords = await _recordService.GetRecordsAsync(projectId, categoryId);
             var expectedRecords = records.GetRange(0, 1);
@@ -248,10 +245,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             return new List<Record>()
             {
-                new Record(1, 1, 1, 3, -500, "Textbook", DateTime.Today.AddDays(-150)),
-                new Record(2, 3, 1, 1, -500, null, DateTime.Today.AddDays(-200)),
-                new Record(3, 3, 1, 4, -1000, "Bus", DateTime.Today.AddDays(-380)),
-                new Record(4, 1, 1, 5, -1000, null, DateTime.Today.AddDays(-400)),
+                new Record(1, 1, 1, 3, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150)),
+                new Record(2, 3, 1, 1, -500, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-200)),
+                new Record(3, 3, 1, 4, -1000, "Bus", DateOnly.FromDateTime(DateTime.Today).AddDays(-380)),
+                new Record(4, 1, 1, 5, -1000, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-400)),
             };
 
         }
