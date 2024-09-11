@@ -6,7 +6,7 @@ namespace Services.IRepository
 {
 	public interface IRecordRepository: IBaseRepository<Record>
 	{
-        Task<Record> GetByIdAsync(int recordId);
+        Task<Record?> GetByIdAsync(int recordId);
 
         Task<List<Record>> GetByProjectIdAsync(int projectId);
 

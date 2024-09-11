@@ -7,7 +7,7 @@ namespace Services.IRepository
 	{
 		Task<List<Category>> GetRangeByProjectIdAsync(int projectId);
 
-        Task<Category> GetByIdAsync(int categoryId);
+        Task<Category?> GetByIdAsync(int categoryId);
 
         Task AddRangeAsync(List<Category> categories);
 	}

@@ -19,43 +19,47 @@ namespace DataAccess.Repository
         public async Task AddAsync(User entity)
         {
             var userDb = UserConverter.ConvertToDbModel(entity);
-            await _context.Users.AddAsync(userDb);
+            await _context.AddAsync(userDb);
             await _context.SaveChangesAsync();
         }
 
 
-        public async Task<User> GetByIdAsync(int id)
+        public async Task<User?> GetByIdAsync(int id)
         {
-            var user = await _context.Users.FirstAsync(u => u.Id == id);
-            return UserConverter.ConvertFromDbModel(user);
+            var user = await _context.Users.FindAsync(id);
+            return user != null ? UserConverter.ConvertFromDbModel(user) : null;
         }
 
 
-        public async Task<User> GetByLoginAsync(string login)
+        public async Task<User?> GetByLoginAsync(string login)
         {
-            var user = await _context.Users.FirstAsync(u => u.Login == login);
-            return UserConverter.ConvertFromDbModel(user);
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Login == login);
+            return user != null ? UserConverter.ConvertFromDbModel(user) : null;
         }
 
 
         public async Task RemoveAsync(int id)
         {
-            var user = await _context.Users.FirstAsync(u => u.Id == id);
-            _context.Users.Remove(user);
-            await _context.SaveChangesAsync();
+            var user = await _context.Users.FindAsync(id);
+            if (user != null)
+            {
+                _context.Remove(user);
+                await _context.SaveChangesAsync();
+            }
         }
-
 
         public async Task UpdateAsync(User entity)
         {
-            var user = await _context.Users.FirstAsync(u => u.Id == entity.Id);
+            var user = await _context.Users.FindAsync(entity.Id);
 
-            user.Login = entity.Login;
-            user.Password = entity.PasswordHash ?? "";
-            user.Level = entity.Level;
+            if (user != null)
+            {
+                user.Login = entity.Login;
+                user.Password = entity.PasswordHash ?? "";
+                user.Level = entity.Level;
 
-            await _context.SaveChangesAsync();
-
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

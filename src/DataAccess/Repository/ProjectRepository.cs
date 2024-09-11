@@ -23,26 +23,33 @@ namespace DataAccess.Repository
             await _context.SaveChangesAsync();
         }
 
-        public async Task<Project> GetByIdAsync(int id)
+
+        public async Task<Project?> GetByIdAsync(int id)
         {
-            var project = await _context.Projects.FirstAsync(u => u.Id == id);
-            return ProjectConverter.ConvertFromDbModel(project);
+            var project = await _context.Projects.FindAsync(id);
+            return project != null ? ProjectConverter.ConvertFromDbModel(project) : null;
         }
+
 
         public async Task RemoveAsync(int id)
         {
-            var project = await _context.Projects.FirstAsync(u => u.Id == id);
-            _context.Projects.Remove(project);
-            await _context.SaveChangesAsync();
+            var project = await _context.Projects.FindAsync(id);
+            if (project != null)
+            {
+                _context.Projects.Remove(project);
+                await _context.SaveChangesAsync();
+            }
         }
+
 
         public async Task UpdateAsync(Project entity)
         {
-            var project = await _context.Projects.FirstAsync(u => u.Id == entity.Id);
-
-            project.Name = entity.Name;
-
-            await _context.SaveChangesAsync();
+            var project = await _context.Projects.FindAsync(entity.Id);
+            if (project != null)
+            {
+                project.Name = entity.Name;
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

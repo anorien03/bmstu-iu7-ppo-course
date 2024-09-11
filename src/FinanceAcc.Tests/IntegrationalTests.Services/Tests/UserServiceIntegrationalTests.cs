@@ -1,5 +1,6 @@
 ﻿using System;
 using DataAccess.DatabaseContext;
+using DataAccess.DbModels.DbModelConverters;
 using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -37,6 +38,21 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
             Assert.Equal(expectedUser.PasswordHash ,returnedUser.PasswordHash);
             Assert.Equal(expectedUser.Login, returnedUser.Login);
             Assert.Equal(expectedUser.Level, returnedUser.Level);
+        }
+
+
+        [Fact]
+        public async  void GetUserByLoginNotFoundTest()
+        {
+            await _context.InsertMoqUsers();
+            var login = "Peter";
+
+
+            var count = _context._context.Users.Count();
+            async Task<User> Result() => await _userService.GetUserByLoginAsync(login);
+
+            Assert.Equal(4, count);
+            await Assert.ThrowsAsync<UserLoginNotFoundException>(Result);
         }
 
     }

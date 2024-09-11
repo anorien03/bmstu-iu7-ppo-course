@@ -59,6 +59,7 @@ namespace Services.Services
             if (member.Status != MemberStatus.Admin)
                 throw new AccessDeniedException("User isn't allowed to delete the project.");
 
+            await _projectMemberRepository.RemoveRangeByProjectIdAsync(projectId);
             await _projectRepository.RemoveAsync(projectId);
         }
 
@@ -71,12 +72,15 @@ namespace Services.Services
             }
 
             var projectMembers = await _projectMemberRepository.GetRangeByUserIdAsync(userId);
-
             var projects = new List<ProjectDetailed>();
 
-            for (int i = 0; i < projectMembers.Count(); i++)
+            foreach (var m in projectMembers)
             {
-                projects.Add((await _projectRepository.GetByIdAsync(projectMembers[i].ProjectId)).ConvertToProjectDetailed(projectMembers[i].Status));
+                var project = await _projectRepository.GetByIdAsync(m.ProjectId);
+                if (project != null)
+                {
+                    projects.Add(project.ConvertToProjectDetailed(m.Status));
+                }
             }
 
             return projects;
@@ -92,14 +96,15 @@ namespace Services.Services
             }
 
             var projectMembers = await _projectMemberRepository.GetRangeByProjectIdAsync(projectId);
-
             var users = new List<User>();
 
             foreach (var member in projectMembers)
             {
                 if (member.Status != MemberStatus.Invited)
                 {
-                    users.Add(await _userRepository.GetByIdAsync(member.UserId));
+                    var user = await _userRepository.GetByIdAsync(member.UserId);
+                    if (user != null)
+                        users.Add(user);
                 }
             }
 
@@ -161,7 +166,7 @@ namespace Services.Services
 
             if (member.Status != MemberStatus.Invited)
             {
-                throw new UserHasAlreadyJoinedException("User has already accepted the nvitation.");
+                throw new UserHasAlreadyJoinedException("User has already accepted the invitation.");
             }
 
             await _projectMemberRepository.RemoveAsync(userId, projectId);

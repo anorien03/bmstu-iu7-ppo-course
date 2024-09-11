@@ -31,10 +31,10 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task<ProjectMember> GetByIdAsync(int userId, int projectId)
+        public async Task<ProjectMember?> GetByIdAsync(int userId, int projectId)
         {
-            var member = await _context.ProjectMembers.FirstAsync(u => u.UserId == userId && u.ProjectId == projectId);
-            return ProjectMemberConverter.ConvertFromDbModel(member);
+            var member = await _context.ProjectMembers.FindAsync(userId, projectId);
+            return member != null ? ProjectMemberConverter.ConvertFromDbModel(member) : null;
         }
 
 
@@ -55,18 +55,31 @@ namespace DataAccess.Repository
 
         public async Task RemoveAsync(int userId, int projectId)
         {
-            var member = await _context.ProjectMembers.FirstAsync(u => u.UserId == userId && u.ProjectId == projectId);
-            _context.ProjectMembers.Remove(member);
+            var member = await _context.ProjectMembers.FindAsync(userId, projectId);
+            if (member != null)
+            {
+                _context.ProjectMembers.Remove(member);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+
+        public async Task RemoveRangeByProjectIdAsync(int projectId)
+        {
+            var members = await _context.ProjectMembers.Where(u => u.ProjectId == projectId).ToListAsync();
+            _context.ProjectMembers.RemoveRange(members);
             await _context.SaveChangesAsync();
         }
 
+
         public async Task UpdateAsync(ProjectMember member)
         {
-            var memberDb = await _context.ProjectMembers.FirstAsync(u => u.UserId == member.UserId && u.ProjectId == member.ProjectId);
-
-            memberDb.Status = member.Status;
-
-            await _context.SaveChangesAsync();
+            var memberDb = await _context.ProjectMembers.FindAsync(member.UserId, member.ProjectId);
+            if (memberDb != null)
+            {
+                memberDb.Status = member.Status;
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

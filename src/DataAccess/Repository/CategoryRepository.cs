@@ -24,10 +24,10 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task<Category> GetByIdAsync(int categoryId)
+        public async Task<Category?> GetByIdAsync(int categoryId)
         {
-            var category = await _context.Categories.FirstAsync(u => u.Id == categoryId);
-            return CategoryConverter.ConvertFromDbModel(category);
+            var category = await _context.Categories.FindAsync(categoryId);
+            return category != null ? CategoryConverter.ConvertFromDbModel(category) : null;
         }
 
 

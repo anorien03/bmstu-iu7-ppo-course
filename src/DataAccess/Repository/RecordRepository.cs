@@ -35,10 +35,10 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task<Record> GetByIdAsync(int recordId)
+        public async Task<Record?> GetByIdAsync(int recordId)
         {
-            var record = await _context.Records.FirstAsync(u => u.Id == recordId);
-            return RecordConverter.ConvertFromDbModel(record);
+            var record = await _context.Records.FindAsync(recordId);
+            return record != null ? RecordConverter.ConvertFromDbModel(record) : null;
         }
 
 
@@ -52,23 +52,27 @@ namespace DataAccess.Repository
 
         public async Task RemoveAsync(int id)
         {
-            var record = await _context.Records.FirstAsync(u => u.Id == id);
-            _context.Records.Remove(record);
-            await _context.SaveChangesAsync();
+            var record = await _context.Records.FindAsync(id);
+            if (record != null) {
+                _context.Records.Remove(record);
+                await _context.SaveChangesAsync();
+            }
         }
 
 
         public async Task UpdateAsync(Record entity)
         {
-            var record = await _context.Records.FirstAsync(u => u.Id == entity.Id);
+            var record = await _context.Records.FindAsync(entity.Id);
+            if (record != null)
+            {
+                record.Sum = entity.Sum;
+                record.Note = entity.Note;
+                record.Date = entity.Date;
+                record.UserId = entity.UserId;
+                record.CategoryId = entity.CategoryId;
 
-            record.Sum = entity.Sum;
-            record.Note = entity.Note;
-            record.Date = entity.Date;
-            record.UserId = entity.UserId;
-            record.CategoryId = entity.CategoryId;
-
-            await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

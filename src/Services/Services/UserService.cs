@@ -18,6 +18,7 @@ namespace Services.Services
 
         public async Task<User> GetUserByLoginAsync(string login)
         {
+            
             var user = await _userRepository.GetByLoginAsync(login);
 
             return user ?? throw new UserLoginNotFoundException();

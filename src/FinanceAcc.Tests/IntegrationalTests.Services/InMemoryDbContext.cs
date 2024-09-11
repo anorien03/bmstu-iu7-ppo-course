@@ -3,6 +3,8 @@ using DataAccess.DatabaseContext;
 using DataAccess.DbModels;
 using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Options;
 using Services.Models;
 using Services.Models.Enums;
 
@@ -18,7 +20,7 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services
 		public InMemoryDbContext()
 		{
             var options = new DbContextOptionsBuilder<ApplicationContext>()
-            .UseInMemoryDatabase("FinanceAccTest").Options;
+            .UseInMemoryDatabase("FinanceAccTest").ConfigureWarnings(b => b.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options;
 
             _context = new ApplicationContext(options);
 
@@ -34,10 +36,10 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services
         {
             var users = new List<UserDbModel>()
             {
-                new UserDbModel(0, "ladybird", "redautumn", UserLevel.Free),
-                new UserDbModel(0, "cherry", "blood", UserLevel.Gold),
-                new UserDbModel(0, "nastyrat", "gypsy", UserLevel.Silver),
-                new UserDbModel(0, "anorien", "12345", UserLevel.Gold)
+                new UserDbModel(1, "ladybird", "redautumn", UserLevel.Free),
+                new UserDbModel(2, "cherry", "blood", UserLevel.Gold),
+                new UserDbModel(3, "nastyrat", "gypsy", UserLevel.Silver),
+                new UserDbModel(4, "anorien", "12345", UserLevel.Gold)
             };
 
             _context.Users.AddRange(users);

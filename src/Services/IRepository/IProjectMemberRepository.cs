@@ -13,6 +13,8 @@ namespace Services.IRepository
 
         Task RemoveAsync(int userId, int projectId);
 
+        Task RemoveRangeByProjectIdAsync(int projectId);
+
 
         Task<List<ProjectMember>> GetRangeByUserIdAsync(int userId);
 
@@ -20,7 +22,7 @@ namespace Services.IRepository
 
         Task<int> CountProjectsAsync(int userId, MemberStatus status);
 
-        Task<ProjectMember> GetByIdAsync(int userId, int projectId);
+        Task<ProjectMember?> GetByIdAsync(int userId, int projectId);
     }
 }
 

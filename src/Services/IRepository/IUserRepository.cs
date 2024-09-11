@@ -6,9 +6,9 @@ namespace Services.IRepository
 {
 	public interface IUserRepository: IBaseRepository<User>
     {
-        Task<User> GetByLoginAsync(string login);
+        Task<User?> GetByLoginAsync(string login);
 
-        Task<User> GetByIdAsync(int id);
+        Task<User?> GetByIdAsync(int id);
     }
 }
 
