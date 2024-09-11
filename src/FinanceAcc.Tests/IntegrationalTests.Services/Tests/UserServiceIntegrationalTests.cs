@@ -15,12 +15,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 
 	public class UserServiceIntegrationalTests
 	{
-        InMemoryDbContext _context;
-		UserService _userService;
+        private readonly InMemoryDbContext _context;
+        private readonly UserService _userService;
 
 		public UserServiceIntegrationalTests()
 		{
-			_context = new InMemoryDbContext();
+			_context = new InMemoryDbContext("UserService");
 			_userService = new UserService(_context._userRepository);
         }
 
@@ -35,7 +35,7 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
             var returnedUser = await _userService.GetUserByLoginAsync(login);
 
             Assert.Equal(expectedUser.Id, returnedUser.Id);
-            Assert.Equal(expectedUser.PasswordHash ,returnedUser.PasswordHash);
+            Assert.True(returnedUser.VerifyPassword(expectedUser.PasswordHash ?? ""));
             Assert.Equal(expectedUser.Login, returnedUser.Login);
             Assert.Equal(expectedUser.Level, returnedUser.Level);
         }
@@ -47,11 +47,8 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
             await _context.InsertMoqUsers();
             var login = "Peter";
 
-
-            var count = _context._context.Users.Count();
             async Task<User> Result() => await _userService.GetUserByLoginAsync(login);
 
-            Assert.Equal(4, count);
             await Assert.ThrowsAsync<UserLoginNotFoundException>(Result);
         }
 

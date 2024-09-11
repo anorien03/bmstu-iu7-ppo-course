@@ -118,7 +118,6 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
             var projectId = 1;
             int? categoryId = 3;
-            Expression<Func<Record, bool>> expression = x => categoryId == null ? x.ProjectId == projectId : x.CategoryId == categoryId;
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
