@@ -3,7 +3,7 @@ using Services.Models;
 
 namespace DataAccess.DbModels.DbModelConverters
 {
-    public class ProjectConverter
+    public static class ProjectConverter
     {
         public static ProjectDbModel ConvertToDbModel(Project project)
         {

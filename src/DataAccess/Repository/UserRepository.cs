@@ -16,11 +16,12 @@ namespace DataAccess.Repository
 		}
 
 
-        public async Task AddAsync(User entity)
+        public async Task<int> AddAsync(User entity)
         {
             var userDb = UserConverter.ConvertToDbModel(entity);
-            await _context.AddAsync(userDb);
+            await _context.Users.AddAsync(userDb);
             await _context.SaveChangesAsync();
+            return userDb.Id;
         }
 
 

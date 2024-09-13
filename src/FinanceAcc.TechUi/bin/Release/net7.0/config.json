@@ -1,0 +1,6 @@
+﻿{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;ServerInstance=tets;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
+  }
+
+}

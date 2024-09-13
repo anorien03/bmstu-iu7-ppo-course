@@ -21,7 +21,7 @@ namespace Services.Services
             
             var user = await _userRepository.GetByLoginAsync(login);
 
-            return user ?? throw new UserLoginNotFoundException();
+            return user ?? throw new UserLoginNotFoundException($"User with login {login} not found");
         }
 
     }

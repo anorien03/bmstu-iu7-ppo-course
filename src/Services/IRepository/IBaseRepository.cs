@@ -3,7 +3,7 @@ namespace Services.IRepository
 {
 	public interface IBaseRepository<T>
 	{
-		Task AddAsync(T entity);
+		Task<int> AddAsync(T entity);
 
         Task UpdateAsync(T entity);
 
