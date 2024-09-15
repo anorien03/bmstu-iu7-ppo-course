@@ -1,12 +1,13 @@
 ﻿using System;
-using FinanceAcc.Exceptions.AuthServiceExeptions;
-using FinanceAcc.Exceptions.ProjectServiceExceptions;
-using FinanceAcc.IRepository;
-using FinanceAcc.IService;
-using FinanceAcc.Models;
-using FinanceAcc.Services;
+using Services.Exceptions.AuthServiceExeptions;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.IRepository;
+using Services.IService;
+using Services.Models;
+using Services.Services;
 using Moq;
 using Xunit;
+using Services.Models.Enums;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -35,6 +36,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.UserId == userId && m.ProjectId == projectId)!);
             _mockProjectRepository.Setup(repo => repo.RemoveAsync(projectId)).Callback((int id) => projects.RemoveAll(x => x.Id == id));
+            _mockProjectMemberRepository.Setup(repo => repo.RemoveRangeByProjectIdAsync(projectId)).Callback((int id) => members.RemoveAll(x => x.ProjectId == id));
 
             await _projectService.DeleteProjectAsync(userId, projectId);
             var doesProjectExist = projects.Find(p => p.Id == projectId);

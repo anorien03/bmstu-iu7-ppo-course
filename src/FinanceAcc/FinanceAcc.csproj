@@ -4,6 +4,7 @@
     <TargetFramework>net7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(RunConfiguration)' == 'https' " />
@@ -11,29 +12,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.2.0" />
     <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
-    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="IRepository\" />
-    <None Remove="Services\" />
-    <None Remove="IService\" />
-    <None Remove="Exceptions\" />
-    <None Remove="Exceptions\AuthServiceExeptions\" />
-    <None Remove="Exceptions\ProjectServiceExceptions\" />
-    <None Remove="Exceptions\CategoryServiceException\" />
-    <None Remove="Exceptions\RecordServiceException\" />
-    <None Remove="Models\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="IRepository\" />
-    <Folder Include="Services\" />
-    <Folder Include="IService\" />
-    <Folder Include="Exceptions\" />
-    <Folder Include="Exceptions\AuthServiceExeptions\" />
-    <Folder Include="Exceptions\ProjectServiceExceptions\" />
-    <Folder Include="Exceptions\CategoryServiceException\" />
-    <Folder Include="Exceptions\RecordServiceException\" />
-    <Folder Include="Models\" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.20">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="IRepository\IRepository.cs" />
@@ -42,5 +25,13 @@
     <Compile Remove="Dto\ProjectDto.cs" />
     <Compile Remove="Exceptions\RecordServiceException\InvalidTimeIntervalException.cs" />
     <Compile Remove="Exceptions\RecordServiceException\TimeIntervalExceeded.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Services\Services.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+    <ProjectReference Include="..\DataAccess\DataAccess.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
   </ItemGroup>
 </Project>

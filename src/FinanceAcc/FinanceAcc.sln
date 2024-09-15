@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1706.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceAcc", "FinanceAcc.csproj", "{A047E9CC-1DAC-47BD-BA80-6D3FD0DDEF32}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A047E9CC-1DAC-47BD-BA80-6D3FD0DDEF32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A047E9CC-1DAC-47BD-BA80-6D3FD0DDEF32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A047E9CC-1DAC-47BD-BA80-6D3FD0DDEF32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A047E9CC-1DAC-47BD-BA80-6D3FD0DDEF32}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {89D1E4E6-9EF2-4BFF-A006-692D95D399FA}
+	EndGlobalSection
+EndGlobal

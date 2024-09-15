@@ -1,9 +1,9 @@
 ﻿using System;
-using FinanceAcc.Exceptions.ProjectServiceExceptions;
-using FinanceAcc.IRepository;
-using FinanceAcc.IService;
-using FinanceAcc.Models;
-using FinanceAcc.Services;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.IRepository;
+using Services.IService;
+using Services.Models;
+using Services.Services;
 using Moq;
 
 namespace FinanceAcc.Tests.UnitTests.Services
