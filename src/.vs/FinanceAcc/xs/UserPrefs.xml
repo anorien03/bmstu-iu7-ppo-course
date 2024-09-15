@@ -1,9 +1,15 @@
 ﻿<Properties StartupConfiguration="{AC5262A4-4BD9-4170-B577-CAC8853FAA05}|Default">
+  <MultiItemStartupConfigurations>
+    <MultiItemSolutionRunConfiguration Id="config.json" Name="config.json" />
+  </MultiItemStartupConfigurations>
+  <MonoDevelop.Ide.ItemProperties.FinanceAcc.Tests PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
   <MonoDevelop.Ide.DebuggingService.Breakpoints>
     <BreakpointStore />
   </MonoDevelop.Ide.DebuggingService.Breakpoints>
-  <MonoDevelop.Ide.ItemProperties.FinanceAcc.Tests PreferredExecutionTarget="MonoDevelop.Default" />
-  <MonoDevelop.Ide.Workbench ActiveDocument="FinanceAcc.TechUi/ServiceProviderExtension.cs">
+  <MonoDevelop.Ide.ItemProperties.FinanceAcc.TechUi PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="FinanceAcc.TechUi/Program.cs">
     <Files>
       <File FileName="FinanceAcc.Tests/UnitTests.Services/RecordServiceUnitTests.cs" />
       <File FileName="FinanceAcc.Tests/UnitTests.Services/ProjectServiceUnitTests.cs" />
@@ -11,7 +17,7 @@
       <File FileName="FinanceAcc.Tests/UnitTests.Services/UserServiceUnitTests.cs" />
       <File FileName="FinanceAcc/FinanceAcc.csproj" />
       <File FileName="FinanceAcc.Tests/UnitTests.Services/AuthServiceUnitTests.cs" />
-      <File FileName="FinanceAcc.Tests/UnitTests.Services/ProjectServiceLevelLimitUnitTests.cs" Line="127" Column="1" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/ProjectServiceLevelLimitUnitTests.cs" />
       <File FileName="FinanceAcc/Program.cs" />
       <File FileName="FinanceAcc/appsettings.json" />
       <File FileName="DataAccess/DbModels/UserDbModel.cs" />
@@ -59,13 +65,13 @@
       <File FileName="Services/Exceptions/RecordServiceException/InvalidDateException.cs" />
       <File FileName="Services/Exceptions/RecordServiceException/RecordNotFoundException.cs" />
       <File FileName="Services/Services/RecordService.cs" />
-      <File FileName="FinanceAcc.Tests/IntegrationalTests.Services/InMemoryDbContext.cs" Line="4" Column="45" />
+      <File FileName="FinanceAcc.Tests/IntegrationalTests.Services/InMemoryDbContext.cs" />
       <File FileName="FinanceAcc.Tests/Usings.cs" />
       <File FileName="FinanceAcc.TechUi/config.json" Line="1" Column="1" />
       <File FileName="DataAccess/DatabaseContext/ApplicationContext.cs" />
       <File FileName="DataAccess/Repository/UserRepository.cs" />
-      <File FileName="FinanceAcc.TechUi/Program.cs" Line="7" Column="1" />
-      <File FileName="FinanceAcc.TechUi/ServiceProviderExtension.cs" Line="32" Column="31" />
+      <File FileName="FinanceAcc.TechUi/Program.cs" Line="9" Column="1" />
+      <File FileName="FinanceAcc.TechUi/ServiceProviderExtension.cs" Line="7" Column="48" />
       <File FileName="FinanceAcc.TechUi/Menu/MenuItem.cs" />
       <File FileName="FinanceAcc.TechUi/Menu/ProjectList/EnterProjectMenu.cs" />
       <File FileName="FinanceAcc.TechUi/Menu/ProjectList/CreateProjectMenu.cs" />
@@ -77,26 +83,26 @@
       <File FileName="Services/Services/UserService.cs" />
       <File FileName="DataAccess/Repository/CategoryRepository.cs" />
       <File FileName="DataAccess/Repository/RecordRepository.cs" />
-      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/ProjectPageMenu.cs" Line="55" Column="18" />
-      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/AddRecordMenu.cs" Line="83" Column="14" />
-      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/FilterRecordsMenu.cs" Line="59" Column="40" />
-      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/DeleteProjectMenu.cs" Line="36" Column="31" />
-      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/ProjectListMenu.cs" Line="1" Column="1" />
-      <File FileName="FinanceAcc.TechUi/Menu/Members/MembersMenu.cs" Line="1" Column="1" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/ProjectPageMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/AddRecordMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/FilterRecordsMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/DeleteProjectMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/ProjectListMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/Members/MembersMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/bin/Debug/net7.0/FinanceAcc.TechUi.pdb" />
     </Files>
     <Pads>
       <Pad Id="ProjectPad">
         <State name="__root__">
           <Node name="FinanceAcc">
             <Node name="DataAccess" expanded="True">
-              <Node name="Dependencies" expanded="True" selected="True">
+              <Node name="Dependencies" expanded="True">
                 <Node name="ProjectDependencies" expanded="True" />
               </Node>
             </Node>
-            <Node name="FinanceAcc.TechUi">
-              <Node name="Menu">
-                <Node name="ProjectList" expanded="True" />
-              </Node>
+            <Node name="FinanceAcc.TechUi" expanded="True" />
+            <Node name="FinanceAcc.Tests" expanded="True">
+              <Node name="UnitTests.Services" expanded="True" />
             </Node>
             <Node name="Services" expanded="True">
               <Node name="Dependencies" expanded="True" />
@@ -106,15 +112,9 @@
       </Pad>
       <Pad Id="MonoDevelop.UnitTesting.TestPad">
         <State name="__root__">
-          <Node name="FinanceAcc" selected="True" />
+          <Node name="FinanceAcc" expanded="True" selected="True" />
         </State>
       </Pad>
     </Pads>
   </MonoDevelop.Ide.Workbench>
-  <MonoDevelop.Ide.ItemProperties.FinanceAcc.TechUi PreferredExecutionTarget="MonoDevelop.Default" />
-  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
-  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
-  <MultiItemStartupConfigurations>
-    <MultiItemSolutionRunConfiguration Id="config.json" Name="config.json" />
-  </MultiItemStartupConfigurations>
 </Properties>
