@@ -1,0 +1,120 @@
+﻿<Properties StartupConfiguration="{AC5262A4-4BD9-4170-B577-CAC8853FAA05}|Default">
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.ItemProperties.FinanceAcc.Tests PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="FinanceAcc.TechUi/ServiceProviderExtension.cs">
+    <Files>
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/RecordServiceUnitTests.cs" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/ProjectServiceUnitTests.cs" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/CategoryServiceUnitTests.cs" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/UserServiceUnitTests.cs" />
+      <File FileName="FinanceAcc/FinanceAcc.csproj" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/AuthServiceUnitTests.cs" />
+      <File FileName="FinanceAcc.Tests/UnitTests.Services/ProjectServiceLevelLimitUnitTests.cs" Line="127" Column="1" />
+      <File FileName="FinanceAcc/Program.cs" />
+      <File FileName="FinanceAcc/appsettings.json" />
+      <File FileName="DataAccess/DbModels/UserDbModel.cs" />
+      <File FileName="DataAccess/DbModels/ProjectDbModel.cs" />
+      <File FileName="DataAccess/DbModels/ProjectMemberDbModel.cs" />
+      <File FileName="DataAccess/DbModels/RecordDbModel.cs" />
+      <File FileName="DataAccess/DbModels/DbModelConverters/UserConverter.cs" />
+      <File FileName="DataAccess/DbModels/DbModelConverters/ProjectConverter.cs" />
+      <File FileName="DataAccess/DbModels/DbModelConverters/ProjectMemberConverter.cs" />
+      <File FileName="DataAccess/DbModels/DbModelConverters/CategoryConverter.cs" />
+      <File FileName="DataAccess/DbModels/DbModelConverters/RecordConverter.cs" />
+      <File FileName="Services/Services/AuthService.cs" />
+      <File FileName="Services/Services/CategoryService.cs" />
+      <File FileName="Services/Models/User.cs" />
+      <File FileName="Services/Models/Record.cs" />
+      <File FileName="Services/Models/ProjectMember.cs" />
+      <File FileName="Services/Models/Project.cs" />
+      <File FileName="Services/Models/Category.cs" />
+      <File FileName="Services/Models/Enums/UserLevel.cs" />
+      <File FileName="Services/Models/UserLevelLimits/UserLevelLimit.cs" />
+      <File FileName="Services/IService/IAuthService.cs" />
+      <File FileName="Services/IService/ICategoryService.cs" />
+      <File FileName="Services/IService/IProjectService.cs" />
+      <File FileName="Services/Services/ProjectService.cs" />
+      <File FileName="Services/IService/IRecordService.cs" />
+      <File FileName="Services/IService/IUserService.cs" />
+      <File FileName="Services/IRepository/IBaseRepository.cs" />
+      <File FileName="Services/IRepository/ICategoryRepository.cs" />
+      <File FileName="Services/IRepository/IProjectMemberRepository.cs" />
+      <File FileName="Services/IRepository/IProjectRepository.cs" />
+      <File FileName="Services/IRepository/iRecordRepository.cs" />
+      <File FileName="Services/IRepository/IUserRepository.cs" />
+      <File FileName="Services/Exceptions/AuthServiceExeptions/IncorrectPasswordException.cs" />
+      <File FileName="Services/Exceptions/AuthServiceExeptions/UserLoginAlreadyExistsException.cs" />
+      <File FileName="Services/Exceptions/AuthServiceExeptions/UserLoginNotFoundException.cs" />
+      <File FileName="Services/Exceptions/AuthServiceExeptions/UserNotFoundException.cs" />
+      <File FileName="Services/Exceptions/CategoryServiceException/CategoryNotFoundException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/AccessDeniedException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/ProjectNotFoundException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/UnableRemoveAdminException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/UserAlreadyInvitedException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/UserHasAlreadyJoinedException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/UserLevelLimitReachedException.cs" />
+      <File FileName="Services/Exceptions/ProjectServiceExceptions/UserNotInvitedToProjectException.cs" />
+      <File FileName="Services/Exceptions/RecordServiceException/InvalidDateException.cs" />
+      <File FileName="Services/Exceptions/RecordServiceException/RecordNotFoundException.cs" />
+      <File FileName="Services/Services/RecordService.cs" />
+      <File FileName="FinanceAcc.Tests/IntegrationalTests.Services/InMemoryDbContext.cs" Line="4" Column="45" />
+      <File FileName="FinanceAcc.Tests/Usings.cs" />
+      <File FileName="FinanceAcc.TechUi/config.json" Line="1" Column="1" />
+      <File FileName="DataAccess/DatabaseContext/ApplicationContext.cs" />
+      <File FileName="DataAccess/Repository/UserRepository.cs" />
+      <File FileName="FinanceAcc.TechUi/Program.cs" Line="7" Column="1" />
+      <File FileName="FinanceAcc.TechUi/ServiceProviderExtension.cs" Line="32" Column="31" />
+      <File FileName="FinanceAcc.TechUi/Menu/MenuItem.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/EnterProjectMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/CreateProjectMenu.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/AcceptOrRefuseInvitationMenu.cs" />
+      <File FileName="FinanceAcc.Tests/IntegrationalTests.Services/Tests/ProjectServiceIntegrationalTest.cs" />
+      <File FileName="DataAccess/Repository/ProjectMemberRepository.cs" />
+      <File FileName="DataAccess/Repository/ProjectRepository.cs" />
+      <File FileName="Services/Models/Enums/MemberStatus.cs" />
+      <File FileName="Services/Services/UserService.cs" />
+      <File FileName="DataAccess/Repository/CategoryRepository.cs" />
+      <File FileName="DataAccess/Repository/RecordRepository.cs" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/ProjectPageMenu.cs" Line="55" Column="18" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/AddRecordMenu.cs" Line="83" Column="14" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/FilterRecordsMenu.cs" Line="59" Column="40" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectPage/DeleteProjectMenu.cs" Line="36" Column="31" />
+      <File FileName="FinanceAcc.TechUi/Menu/ProjectList/ProjectListMenu.cs" Line="1" Column="1" />
+      <File FileName="FinanceAcc.TechUi/Menu/Members/MembersMenu.cs" Line="1" Column="1" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="FinanceAcc">
+            <Node name="DataAccess" expanded="True">
+              <Node name="Dependencies" expanded="True" selected="True">
+                <Node name="ProjectDependencies" expanded="True" />
+              </Node>
+            </Node>
+            <Node name="FinanceAcc.TechUi">
+              <Node name="Menu">
+                <Node name="ProjectList" expanded="True" />
+              </Node>
+            </Node>
+            <Node name="Services" expanded="True">
+              <Node name="Dependencies" expanded="True" />
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+      <Pad Id="MonoDevelop.UnitTesting.TestPad">
+        <State name="__root__">
+          <Node name="FinanceAcc" selected="True" />
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.ItemProperties.FinanceAcc.TechUi PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MultiItemStartupConfigurations>
+    <MultiItemSolutionRunConfiguration Id="config.json" Name="config.json" />
+  </MultiItemStartupConfigurations>
+</Properties>

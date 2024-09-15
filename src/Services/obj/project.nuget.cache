@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "zMeW5Qk+9DAb44NXsX+veFhswdlEPA5UqCrlOdO6PuXalEGYCl/jbL7pgsIYEpdy3SKtTHlSo+ydZysFws1n0A==",
+  "success": true,
+  "projectFilePath": "/Users/dariatumaikina/Projects/ppo/src/Services/Services.csproj",
+  "expectedPackageFiles": [
+    "/Users/dariatumaikina/.nuget/packages/bcrypt.net-next/4.0.3/bcrypt.net-next.4.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

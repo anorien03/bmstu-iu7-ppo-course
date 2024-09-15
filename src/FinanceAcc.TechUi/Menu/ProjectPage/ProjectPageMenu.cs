@@ -48,7 +48,7 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
 
                     Console.WriteLine("\n Records:");
                     _records.ForEach(r =>
-                        Console.WriteLine($"User: {_members[r.UserId].Login}, Category: {_categories[r.CategoryId].Name}, Sum: {r.Sum}, Date: {r.Date}"));
+                        Console.WriteLine($"User: {(_members.ContainsKey(r.UserId) ? _members[r.UserId].Login : "removed")}, Category: {_categories[r.CategoryId].Name}, Sum: {r.Sum}, Date: {r.Date}"));
 
                 }
                 catch (Exception e)
