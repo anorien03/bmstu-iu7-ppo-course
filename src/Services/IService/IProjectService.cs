@@ -9,7 +9,7 @@ namespace Services.IService
 
         Task<List<User>> GetUsersByProjectIdAsync(int projectId);
 
-        Task CreateProjectAsync(User user, Project project);
+        Task<int> CreateProjectAsync(User user, Project project);
 
         Task DeleteProjectAsync(int userId, int projectId);
 

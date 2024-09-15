@@ -1,0 +1,93 @@
+﻿using System;
+using Services.Models;
+using Services.Models.Enums;
+
+namespace FinanceAcc.TechUi.Menu.ProjectPage
+{
+    public class AddRecordMenu
+    {
+        ServiceProviderExtension _serviceProviderExtension;
+        private readonly User _user;
+        private readonly ProjectDetailed _project;
+        private readonly Dictionary<int, Category> _categories;
+
+        public AddRecordMenu(ServiceProviderExtension serviceProviderExtension, User user, ProjectDetailed project, Dictionary<int, Category> categories)
+        {
+            _serviceProviderExtension = serviceProviderExtension;
+            _user = user;
+            _project = project;
+            _categories = categories;
+        }
+
+
+        public async Task Run()
+        {
+            Console.Clear();
+            Console.WriteLine("\nCreating record form\n");
+
+            Console.WriteLine("Categories: \n");
+            foreach (KeyValuePair<int, Category> category in _categories)
+            {
+                Console.WriteLine($"Category: {category.Value.Id} - {category.Value.Name}");
+            }
+
+            Console.Write("\nCategory id:   ");
+            var categoryIdInput = Console.ReadLine() ?? "";
+            int categoryId = 0;
+
+            Console.Write("Sum:   ");
+            var sumInput = Console.ReadLine() ?? "";
+            int sum = 0;
+
+            Console.Write("Date:   ");
+            var dateInput = Console.ReadLine() ?? "";
+            DateOnly date;
+
+            Console.Write("Note:   ");
+            var noteInput = Console.ReadLine() ?? "";
+
+            if (categoryIdInput == "" && sumInput == "" && dateInput == "")
+                return;
+
+
+            if (!Int32.TryParse(categoryIdInput, out categoryId))
+            {
+                Console.WriteLine("Incorrect category");
+                Console.ReadLine();
+                return;
+
+            }
+
+            if (!Int32.TryParse(sumInput, out sum))
+            {
+                Console.WriteLine("Incorrect sum");
+                Console.ReadLine();
+                return;
+
+            }
+
+            if (!DateOnly.TryParse(dateInput, out date))
+            {
+                Console.WriteLine("Incorrect date");
+                Console.ReadLine();
+                return;
+
+            }
+
+            try
+            {
+                var record = new Record(_user.Id, _project.Id, categoryId, sum, noteInput, date);
+                await _serviceProviderExtension.GetRecordService().AddRecordAsync(record);
+                Console.WriteLine("Record has been added");
+                Console.ReadLine();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                Console.ReadLine();
+            }
+            
+        }
+    }
+}
+

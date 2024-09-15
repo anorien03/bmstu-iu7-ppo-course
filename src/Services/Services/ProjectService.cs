@@ -37,16 +37,19 @@ namespace Services.Services
         }
 
 
-        public async Task CreateProjectAsync(User user, Project project)
+        public async Task<int> CreateProjectAsync(User user, Project project)
         {
             if (!await CheckUserLimit(user, MemberStatus.Admin))
             {
                 throw new UserLevelLimitReachedException("User reached the limit of owning projects.");
             }
 
-            var newMember = new ProjectMember(user.Id, project.Id, MemberStatus.Admin);
-            await _projectRepository.AddAsync(project);
+            var newProjectId = await _projectRepository.AddAsync(project);
+
+            var newMember = new ProjectMember(user.Id, newProjectId, MemberStatus.Admin);
             await _projectMemberRepository.AddAsync(newMember);
+
+            return newProjectId;
         }
 
 
