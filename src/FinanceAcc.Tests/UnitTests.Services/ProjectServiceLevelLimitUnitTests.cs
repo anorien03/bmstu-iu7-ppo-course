@@ -35,7 +35,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).Callback((Project p) => projects.Add(p));
+            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p);return p.Id; });
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();
@@ -81,7 +81,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).Callback((Project p) => projects.Add(p));
+            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p); return p.Id; });
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();
@@ -128,7 +128,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).Callback((Project p) => projects.Add(p));
+            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p); return p.Id; });
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();

@@ -16,11 +16,12 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task AddAsync(Project entity)
+        public async Task<int> AddAsync(Project entity)
         {
             var projectDb = ProjectConverter.ConvertToDbModel(entity);
             await _context.Projects.AddAsync(projectDb);
             await _context.SaveChangesAsync();
+            return projectDb.Id;
         }
 
 

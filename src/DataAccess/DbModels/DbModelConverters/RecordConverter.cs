@@ -3,7 +3,7 @@ using Services.Models;
 
 namespace DataAccess.DbModels.DbModelConverters
 {
-    public class RecordConverter
+    public static class RecordConverter
     {
         public static RecordDbModel ConvertToDbModel(Record record)
         {
