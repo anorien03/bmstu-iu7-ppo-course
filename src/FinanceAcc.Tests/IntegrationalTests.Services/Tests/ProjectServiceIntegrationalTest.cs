@@ -1,5 +1,7 @@
 ﻿using System;
 using DataAccess.DbModels;
+using Microsoft.Extensions.Logging;
+using Moq;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Exceptions.ProjectServiceExceptions;
 using Services.Models;
@@ -12,11 +14,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 	{
         private readonly InMemoryDbContext _context;
         private readonly ProjectService _projectService;
+        private readonly Mock<ILogger<ProjectService>> _mockLogger = new();
 
         public ProjectServiceIntegrationalTest()
         {
             _context = new InMemoryDbContext("ProjectService");
-            _projectService = new ProjectService(_context._projectRepository, _context._projectMemberRepository, _context._userRepository);
+            _projectService = new ProjectService(_context._projectRepository, _context._projectMemberRepository, _context._userRepository, _mockLogger.Object);
         }
 
 

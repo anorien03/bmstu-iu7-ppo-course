@@ -1,4 +1,9 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
 using Services.Models;
 using Services.Models.Enums;
 
@@ -81,12 +86,31 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
                 Console.WriteLine("Record has been added");
                 Console.ReadLine();
             }
-            catch (Exception e)
+            catch (UserNotInvitedToProjectException e)
             {
+                Log.Logger.Information(e, e.Message);
                 Console.WriteLine(e.Message);
                 Console.ReadLine();
             }
-            
+            catch (CategoryNotFoundException e)
+            {
+                Log.Logger.Information(e, e.Message);
+                Console.WriteLine(e.Message);
+                Console.ReadLine();
+            }
+            catch (InvalidDateException e)
+            {
+                Log.Logger.Information(e, e.Message);
+                Console.WriteLine(e.Message);
+                Console.ReadLine();
+            }
+            catch (Exception e)
+            {
+                Log.Logger.Warning(e, "Data access layer error");
+                Console.WriteLine("Data access layer error");
+                Console.ReadLine();
+            }
+
         }
     }
 }

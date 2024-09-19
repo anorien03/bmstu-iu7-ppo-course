@@ -1,5 +1,9 @@
 ﻿using System;
 using FinanceAcc.TechUi.Menu.ProjectPage;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.AuthServiceExeptions;
+using Services.Exceptions.ProjectServiceExceptions;
 using Services.Models;
 
 namespace FinanceAcc.TechUi.Menu.ProjectList
@@ -43,9 +47,16 @@ namespace FinanceAcc.TechUi.Menu.ProjectList
                     option = ReadOption();
                     await NextState(option);
                 }
+                catch (UserNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    Log.Logger.Warning(e, "Data access layer error");
+                    Console.WriteLine("Data access layer error");
                     Console.ReadLine();
                 }
             }

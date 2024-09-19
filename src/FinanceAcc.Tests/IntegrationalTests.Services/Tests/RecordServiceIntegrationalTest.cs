@@ -7,6 +7,8 @@ using System.Linq.Expressions;
 using Services.Services;
 using Record = Services.Models.Record;
 using DataAccess.DbModels;
+using Microsoft.Extensions.Logging;
+using Moq;
 
 namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 {
@@ -14,11 +16,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 	{
         private readonly InMemoryDbContext _context;
         private readonly RecordService _recordService;
+        private readonly Mock<ILogger<RecordService>> _mockLogger = new();
 
         public RecordServiceIntegrationalTest()
         {
             _context = new InMemoryDbContext("ProjectService");
-            _recordService = new RecordService(_context._recordRepository, _context._categoryRepository, _context._projectMemberRepository);
+            _recordService = new RecordService(_context._recordRepository, _context._categoryRepository, _context._projectMemberRepository, _mockLogger.Object);
         }
 
 
