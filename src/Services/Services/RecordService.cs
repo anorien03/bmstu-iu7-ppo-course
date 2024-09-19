@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq.Expressions;
+using Microsoft.Extensions.Logging;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Exceptions.CategoryServiceException;
 using Services.Exceptions.ProjectServiceExceptions;
@@ -15,32 +16,38 @@ namespace Services.Services
         private readonly IRecordRepository _recordRepository;
         private readonly ICategoryRepository _categoryRepository;
         private readonly IProjectMemberRepository _projectMemberRepository;
+        private readonly ILogger<RecordService> _logger;
 
-        public RecordService(IRecordRepository recordRepository, ICategoryRepository categoryRepository, IProjectMemberRepository projectMemberRepository)
+        public RecordService(IRecordRepository recordRepository, ICategoryRepository categoryRepository, IProjectMemberRepository projectMemberRepository, ILogger<RecordService> logger)
 		{
             _recordRepository = recordRepository ?? throw new ArgumentNullException();
             _categoryRepository = categoryRepository ?? throw new ArgumentNullException();
             _projectMemberRepository = projectMemberRepository ?? throw new ArgumentNullException();
+            _logger = logger;
         }
 
         public async Task AddRecordAsync(Record record)
         {
             if (await _projectMemberRepository.GetByIdAsync(record.UserId, record.ProjectId) == null)
             {
+                _logger.LogInformation($"Project member with User id {record.UserId} and Project id {record.ProjectId} was not found");
                 throw new UserNotInvitedToProjectException("User cannot create record in project");
             }
             var category = await _categoryRepository.GetByIdAsync(record.CategoryId);
             if (category == null || category.ProjectId != record.ProjectId)
             {
+                _logger.LogInformation($"Category with id {record.CategoryId} was not found in project with id {record.ProjectId}");
                 throw new CategoryNotFoundException("Category not found in project");
             }
 
             if (record.Date > DateOnly.FromDateTime(DateTime.Today))
             {
-                throw new InvalidDateException();
+                _logger.LogInformation($"Invalid date: later than current date");
+                throw new InvalidDateException("You cannot use date later than today");
             }
 
-            await _recordRepository.AddAsync(record);
+            var newRecordId = await _recordRepository.AddAsync(record);
+            _logger.LogInformation($"Record with id {newRecordId} was added");
         }
 
 
@@ -48,6 +55,7 @@ namespace Services.Services
         {
             if ((await _projectMemberRepository.GetRangeByProjectIdAsync(projectId)).Count == 0)
             {
+                _logger.LogInformation($"Project with id {projectId} doesn't contain any project members");
                 throw new ProjectNotFoundException("Project not found");
             }
             if (categoryId != null)
@@ -55,6 +63,7 @@ namespace Services.Services
                 var category = await _categoryRepository.GetByIdAsync(categoryId ?? 1);
                 if (category == null || category.ProjectId != projectId)
                 {
+                    _logger.LogInformation($"Category with id {categoryId} was not found in project with Id {projectId}");
                     throw new CategoryNotFoundException("Category not found in project");
                 }
             }
@@ -71,6 +80,7 @@ namespace Services.Services
         {
             if (await _recordRepository.GetByIdAsync(recordId) == null)
             {
+                _logger.LogInformation($"Record with id {recordId} not found");
                 throw new RecordNotFoundException($"Record with id {recordId} not found");
             }
 

@@ -1,5 +1,8 @@
 ﻿using System;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.AuthServiceExeptions;
 using Services.IService;
 using Services.Models;
 using Services.Models.Enums;
@@ -10,7 +13,6 @@ namespace FinanceAcc.TechUi.Menu.AuthMenu
 {
 	public class RegistrationMenu
 	{
-        //private readonly IAuthService _authService;
         private readonly ServiceProviderExtension _serviceProviderExtension;
 
         public RegistrationMenu(ServiceProviderExtension serviceProviderExtension)
@@ -39,10 +41,17 @@ namespace FinanceAcc.TechUi.Menu.AuthMenu
                     await _serviceProviderExtension.GetAuthService().Register(user, password);
                     return await _serviceProviderExtension.GetAuthService().Login(login, password);
                 }
+                catch (UserLoginAlreadyExistsException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
-                    return await Run();
+                    Log.Logger.Warning(e, "Data access layer error");
+                    Console.WriteLine("Data access layer error");
+                    Console.ReadLine();
                 }
             }
             return null;

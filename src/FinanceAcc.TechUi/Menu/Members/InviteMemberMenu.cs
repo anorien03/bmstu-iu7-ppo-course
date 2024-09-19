@@ -1,4 +1,10 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.AuthServiceExeptions;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
 using Services.Models;
 
 namespace FinanceAcc.TechUi.Menu.Members
@@ -34,9 +40,34 @@ namespace FinanceAcc.TechUi.Menu.Members
                     Console.WriteLine($"User {user.Login} has been invited");
                     Console.ReadLine();
                 }
+                catch (UserLoginNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
+                catch (UserNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
+                catch (ProjectNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
+                catch (UserAlreadyInvitedException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    Log.Logger.Warning(e, "Data access layer error");
+                    Console.WriteLine("Data access layer error");
                     Console.ReadLine();
                 }
             }

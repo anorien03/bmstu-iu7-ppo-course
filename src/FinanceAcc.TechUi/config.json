@@ -1,4 +1,22 @@
 ﻿{
+  "Serilog": {
+    "Using": [
+      "Serilog.Sinks.File"
+    ],
+    "MinimumLevel": "Information",
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Logs/FinanceAcc_log_.txt",
+          "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}{Method}({LineNumber}): {Message:lj}{NewLine}{Exception}",
+          "rollingInterval": "Day"
+        }
+      }
+    ]
+  },
+
+
   "ConnectionStrings": {
     "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
   }

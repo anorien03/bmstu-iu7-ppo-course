@@ -8,6 +8,7 @@ using Services.Services;
 using Moq;
 using Xunit;
 using Services.Models.Enums;
+using Microsoft.Extensions.Logging;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -17,10 +18,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IUserRepository> _mockUserRepository = new();
         private readonly Mock<IProjectRepository> _mockProjectRepository = new();
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
+        private readonly Mock<ILogger<ProjectService>> _mockLogger = new();
 
         public ProjectServiceUnitTests()
 		{
-            _projectService = new ProjectService(_mockProjectRepository.Object, _mockProjectMemberRepository.Object, _mockUserRepository.Object);
+            _projectService = new ProjectService(_mockProjectRepository.Object, _mockProjectMemberRepository.Object, _mockUserRepository.Object, _mockLogger.Object);
 		}
 
 

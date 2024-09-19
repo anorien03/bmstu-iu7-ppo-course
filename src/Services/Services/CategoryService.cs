@@ -1,4 +1,5 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
 using Services.Exceptions.ProjectServiceExceptions;
 using Services.IRepository;
 using Services.IService;
@@ -10,6 +11,7 @@ namespace Services.Services
     {
         private readonly ICategoryRepository _categoryRepository;
         private readonly IProjectRepository _projectRepository;
+        private readonly ILogger<CategoryService> _logger;
 
         private  List<Category> basicCategories = new List<Category>{
             new Category(0,"Food"),
@@ -19,10 +21,11 @@ namespace Services.Services
             new Category(0,"Leisure"),
         };
 
-        public CategoryService(ICategoryRepository categoryRepository, IProjectRepository projectRepository)
+        public CategoryService(ICategoryRepository categoryRepository, IProjectRepository projectRepository, ILogger<CategoryService> logger)
 		{
             _categoryRepository = categoryRepository ?? throw new ArgumentNullException();
             _projectRepository = projectRepository ?? throw new ArgumentNullException();
+            _logger = logger;
 
         }
 
@@ -30,7 +33,8 @@ namespace Services.Services
         {
             if (await _projectRepository.GetByIdAsync(projectId) == null)
             {
-                throw new ProjectNotFoundException($"Project with id {projectId} not found.");
+                _logger.LogInformation($"Project with id {projectId} not found");
+                throw new ProjectNotFoundException($"Project with id {projectId} not found");
             }
 
             return await _categoryRepository.GetRangeByProjectIdAsync(projectId);
@@ -41,7 +45,8 @@ namespace Services.Services
         {
             if (await _projectRepository.GetByIdAsync(projectId) == null)
             {
-                throw new ProjectNotFoundException($"Project with id {projectId} not found.");
+                _logger.LogInformation($"Project with id {projectId} not found");
+                throw new ProjectNotFoundException($"Project with id {projectId} not found");
             }
 
             basicCategories.ForEach(c => c.ProjectId = projectId);
