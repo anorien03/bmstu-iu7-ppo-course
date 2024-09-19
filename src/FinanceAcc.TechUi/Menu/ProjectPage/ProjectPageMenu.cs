@@ -2,6 +2,11 @@
 using FinanceAcc.TechUi.Members;
 using FinanceAcc.TechUi.Menu;
 using FinanceAcc.TechUi.Menu.ProjectList;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
 using Services.Models;
 
 namespace FinanceAcc.TechUi.Menu.ProjectPage
@@ -51,11 +56,23 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
                         Console.WriteLine($"User: {(_members.ContainsKey(r.UserId) ? _members[r.UserId].Login : "removed")}, Category: {_categories[r.CategoryId].Name}, Sum: {r.Sum}, Date: {r.Date}"));
 
                 }
+                catch (ProjectNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
+                catch (CategoryNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e);
+                    Log.Logger.Warning(e, "Data access layer error");
+                    Console.WriteLine("Data access layer error");
                     Console.ReadLine();
-                    return;
                 }
 
                 option = ReadOption();

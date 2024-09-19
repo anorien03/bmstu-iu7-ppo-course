@@ -4,7 +4,9 @@ using DataAccess.DbModels.DbModelConverters;
 using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Moq;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Models;
 using Services.Models.Enums;
@@ -17,11 +19,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 	{
         private readonly InMemoryDbContext _context;
         private readonly UserService _userService;
+        private readonly Mock<ILogger<UserService>> _mockLogger = new();
 
-		public UserServiceIntegrationalTests()
+        public UserServiceIntegrationalTests()
 		{
 			_context = new InMemoryDbContext("UserService");
-			_userService = new UserService(_context._userRepository);
+			_userService = new UserService(_context._userRepository, _mockLogger.Object);
         }
 
 

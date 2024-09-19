@@ -1,28 +1,37 @@
-﻿using System;
-using DataAccess;
+﻿using DataAccess;
 using DataAccess.DatabaseContext;
-using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Services.IRepository;
+using Microsoft.Extensions.Logging;
+using Serilog;
 using Services.IService;
 using Services.Services;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using ILogger = Microsoft.Extensions.Logging.ILogger;
 
 namespace FinanceAcc.TechUi
 {
-	public class ServiceProviderExtension
+    public class ServiceProviderExtension
 	{
         public readonly ServiceProvider _serviceProvider;
 
 
         public ServiceProviderExtension()
         {
+            var config = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("config.json")
+            .AddEnvironmentVariables()
+            .Build();
+
             IServiceCollection _serviceCollection = new ServiceCollection();
+
+            AddSerilog(config, _serviceCollection);
             _serviceCollection.AddRepositories();
             AddServices(_serviceCollection);
-            AddDatabaseContext(_serviceCollection);
+            AddDatabaseContext(config, _serviceCollection);
+
+
             _serviceProvider = _serviceCollection.BuildServiceProvider();
         }
 
@@ -37,68 +46,58 @@ namespace FinanceAcc.TechUi
         }
 
 
-        private static void AddDatabaseContext(IServiceCollection serviceCollection)
+        private static void AddDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
         {
-            var config = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("config.json")
-            .Build();
-
             serviceCollection.AddDbContext<ApplicationContext>(
                 opt => opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
         }
 
 
+        private static void AddSerilog(IConfiguration config, IServiceCollection serviceCollection)
+        {
+            Log.Logger = new LoggerConfiguration()
+            .ReadFrom.Configuration(config)
+            .CreateLogger();
+
+
+            serviceCollection.AddLogging(builder =>
+            {
+                builder.AddSerilog(Log.Logger, true);
+            });
+        }
+
+
+
         public IAuthService GetAuthService()
         {
-            var authService = _serviceProvider.GetService<IAuthService>();
-            if (authService == null)
-                throw new NotImplementedException("Service is not initialized");
-
-            return authService;
+            return _serviceProvider.GetRequiredService<IAuthService>();
         }
 
 
         public IProjectService GetProjectService()
         {
-            var projectService = _serviceProvider.GetService<IProjectService>();
-            if (projectService == null)
-               throw new NotImplementedException("Service is not initialized");
-
-            return projectService;
+            return _serviceProvider.GetRequiredService<IProjectService>();
             
         }
 
 
         public IRecordService GetRecordService()
         {
-            var recordService = _serviceProvider.GetService<IRecordService>();
-            if (recordService == null)
-                throw new NotImplementedException("Service is not initialized");
-
-            return recordService;
+            return _serviceProvider.GetRequiredService<IRecordService>();
 
         }
 
 
         public ICategoryService GetCategoryService()
         {
-            var categoryService = _serviceProvider.GetService<ICategoryService>();
-            if (categoryService == null)
-                throw new NotImplementedException("Service is not initialized");
-
-            return categoryService;
+            return _serviceProvider.GetRequiredService<ICategoryService>();
 
         }
 
 
         public IUserService GetUserService()
         {
-            var userService = _serviceProvider.GetService<IUserService>();
-            if (userService == null)
-                throw new NotImplementedException("Service is not initialized");
-
-            return userService;
+            return _serviceProvider.GetRequiredService<IUserService>();
 
         }
 

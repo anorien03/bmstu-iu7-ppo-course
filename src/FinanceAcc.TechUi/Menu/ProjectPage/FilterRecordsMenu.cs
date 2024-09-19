@@ -1,4 +1,9 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Services.Exceptions.CategoryServiceException;
+using Services.Exceptions.ProjectServiceExceptions;
+using Services.Exceptions.RecordServiceException;
 using Services.Models;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -53,9 +58,22 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
 
                     Console.ReadLine();
                 }
+                catch (ProjectNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
+                catch (CategoryNotFoundException e)
+                {
+                    Log.Logger.Information(e, e.Message);
+                    Console.WriteLine(e.Message);
+                    Console.ReadLine();
+                }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    Log.Logger.Warning(e, "Data access layer error");
+                    Console.WriteLine("Data access layer error");
                     Console.ReadLine();
                 }
 

@@ -6,6 +6,7 @@ using Services.Models.UserLevelLimits;
 using Services.Exceptions.ProjectServiceExceptions;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Models.Enums;
+using Microsoft.Extensions.Logging;
 
 namespace Services.Services
 {
@@ -14,12 +15,14 @@ namespace Services.Services
 		private readonly IProjectRepository _projectRepository;
         private readonly IProjectMemberRepository _projectMemberRepository;
         private readonly IUserRepository _userRepository;
+        private readonly ILogger<ProjectService> _logger;
 
-        public ProjectService(IProjectRepository projectRepository, IProjectMemberRepository projectMemberRepository, IUserRepository userRepository)
+        public ProjectService(IProjectRepository projectRepository, IProjectMemberRepository projectMemberRepository, IUserRepository userRepository, ILogger<ProjectService> logger)
 		{
 			_projectRepository = projectRepository ?? throw new ArgumentNullException();
             _projectMemberRepository = projectMemberRepository ?? throw new ArgumentNullException();
             _userRepository = userRepository ?? throw new ArgumentNullException();
+            _logger = logger;
         }
 
 
@@ -41,7 +44,8 @@ namespace Services.Services
         {
             if (!await CheckUserLimit(user, MemberStatus.Admin))
             {
-                throw new UserLevelLimitReachedException("User reached the limit of owning projects.");
+                _logger.LogInformation($"User with id {user.Id} reached the limit of owning projects");
+                throw new UserLevelLimitReachedException("User reached the limit of owning projects");
             }
 
             var newProjectId = await _projectRepository.AddAsync(project);
@@ -49,6 +53,7 @@ namespace Services.Services
             var newMember = new ProjectMember(user.Id, newProjectId, MemberStatus.Admin);
             await _projectMemberRepository.AddAsync(newMember);
 
+            _logger.LogInformation($"Project with id {newProjectId} was created");
             return newProjectId;
         }
 
@@ -57,13 +62,20 @@ namespace Services.Services
         {
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
+            {
+                _logger.LogInformation($"Project member with User id {userId} and Project id {projectId} was not found");
                 throw new UserNotInvitedToProjectException("User isn't member of project");
+            }
 
             if (member.Status != MemberStatus.Admin)
+            {
+                _logger.LogInformation($"Project with id {projectId} can't be deleted by non admin user with id {userId}");
                 throw new AccessDeniedException("User isn't allowed to delete the project.");
+            }
 
             await _projectMemberRepository.RemoveRangeByProjectIdAsync(projectId);
             await _projectRepository.RemoveAsync(projectId);
+            _logger.LogInformation($"Project with id {projectId} has been deleted");
         }
 
 
@@ -71,6 +83,7 @@ namespace Services.Services
         {
             if (await _userRepository.GetByIdAsync(userId) == null)
             {
+                _logger.LogInformation($"User with id {userId} not found");
                 throw new UserNotFoundException($"User with id {userId} not found");
             }
 
@@ -95,6 +108,7 @@ namespace Services.Services
         {
             if(await _projectRepository.GetByIdAsync(projectId) == null)
             {
+                _logger.LogInformation($"Project with id {projectId} not found");
                 throw new ProjectNotFoundException($"Project with id {projectId} not found");
             }
 
@@ -119,20 +133,24 @@ namespace Services.Services
         {
             if (await _userRepository.GetByIdAsync(userId) == null)
             {
+                _logger.LogInformation($"User with id {userId} not found");
                 throw new UserNotFoundException($"User with id {userId} not found");
             }
             if (await _projectRepository.GetByIdAsync(projectId) == null)
             {
+                _logger.LogInformation($"Project with id {projectId} not found");
                 throw new ProjectNotFoundException($"Project with id {projectId} not found");
             }
 
             if (await _projectMemberRepository.GetByIdAsync(userId, projectId) != null)
             {
+                _logger.LogInformation($"User with id {userId} has already been invited to project with id {projectId}");
                 throw new UserAlreadyInvitedException($"User has already been invited.");
             }
 
             var newMember = new ProjectMember(userId, projectId, MemberStatus.Invited);
             await _projectMemberRepository.AddAsync(newMember);
+            _logger.LogInformation($"User with id {userId} has been invited to project with id {projectId}");
         }
 
 
@@ -141,16 +159,19 @@ namespace Services.Services
             var member = await _projectMemberRepository.GetByIdAsync(user.Id, projectId);
             if (member == null)
             {
+                _logger.LogInformation($"Project member with User id {user.Id} and Project id {projectId} was not found");
                 throw new UserNotInvitedToProjectException("User hasn't been invited to project");
             }
 
             if (member.Status != MemberStatus.Invited)
             {
+                _logger.LogInformation($"User with id {user.Id} has already joined project with id {projectId}");
                 throw new UserHasAlreadyJoinedException("User has already joined the project");
             }
 
             if (!await CheckUserLimit(user, MemberStatus.Member))
             {
+                _logger.LogInformation($"User with id {user.Id} has reached the limit of sharing projects");
                 throw new UserLevelLimitReachedException("User reached the limit of sharing projects");
             }
 
@@ -164,11 +185,13 @@ namespace Services.Services
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
             {
+                _logger.LogInformation($"Project member with User id {userId} and Project id {projectId} was not found");
                 throw new UserNotInvitedToProjectException("User hasn't been invited to project.");
             }
 
             if (member.Status != MemberStatus.Invited)
             {
+                _logger.LogInformation($"User with id {userId} has already joined the project with id {projectId}");
                 throw new UserHasAlreadyJoinedException("User has already accepted the invitation.");
             }
 
@@ -181,11 +204,13 @@ namespace Services.Services
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
             {
+                _logger.LogInformation($"Project member with User id {userId} and Project id {projectId} was not found");
                 throw new UserNotInvitedToProjectException("User isn't member of the project.");
             }
 
             if (member.Status == MemberStatus.Admin)
             {
+                _logger.LogInformation($"Admin user with id {userId} can't be removed from project with id {projectId}");
                 throw new UnableRemoveAdminException("Unable to remove admin from the project");
             }
 

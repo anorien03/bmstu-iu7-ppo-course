@@ -7,6 +7,7 @@ using Services.Models;
 using Services.Services;
 using Moq;
 using Services.Models.Enums;
+using Microsoft.Extensions.Logging;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -14,10 +15,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
 	{
 		private readonly IAuthService _authService;
 		private readonly Mock<IUserRepository> _mockUserRepository = new();
+		private readonly Mock<ILogger<AuthService>> _mockLogger = new();
 
-		public AuthServiceUnitTests()
+        public AuthServiceUnitTests()
 		{
-			_authService = new AuthService(_mockUserRepository.Object);
+			_authService = new AuthService(_mockUserRepository.Object, _mockLogger.Object);
 		}
 
 

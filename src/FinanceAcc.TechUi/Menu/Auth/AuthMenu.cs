@@ -42,6 +42,7 @@ namespace FinanceAcc.TechUi.Menu.AuthMenu
 
             } while (option.Key != 3);
             Console.WriteLine($"Bye, {(_user != null ? _user.Login : "Anonim")}");
+            Console.ReadLine();
         }
 
         protected override async Task NextState(KeyValuePair<int, MenuItem> option)
