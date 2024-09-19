@@ -5,6 +5,7 @@ using Services.IService;
 using Services.Models;
 using Services.Services;
 using Moq;
+using Microsoft.Extensions.Logging;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -13,10 +14,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly ICategoryService _categoryService;
         private readonly Mock<IProjectRepository> _mockProjectRepository = new();
         private readonly Mock<ICategoryRepository> _mockCategoryRepository = new();
+        private readonly Mock<ILogger<CategoryService>> _mockLogger = new();
 
         public CategoryServiceUnitTests()
 		{
-			_categoryService = new CategoryService(_mockCategoryRepository.Object, _mockProjectRepository.Object);
+			_categoryService = new CategoryService(_mockCategoryRepository.Object, _mockProjectRepository.Object, _mockLogger.Object);
 		}
 
 

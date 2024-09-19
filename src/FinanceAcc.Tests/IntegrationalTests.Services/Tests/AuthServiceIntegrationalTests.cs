@@ -1,5 +1,7 @@
 ﻿using System;
 using DataAccess.DbModels.DbModelConverters;
+using Microsoft.Extensions.Logging;
+using Moq;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Models;
 using Services.Models.Enums;
@@ -11,11 +13,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
 	{
         private readonly InMemoryDbContext _context;
         private readonly AuthService _authService;
+        private readonly Mock<ILogger<AuthService>> _mockLogger = new();
 
         public AuthServiceIntegrationalTests()
         {
             _context = new InMemoryDbContext("AuthService");
-            _authService = new AuthService(_context._userRepository);
+            _authService = new AuthService(_context._userRepository, _mockLogger.Object);
         }
 
 

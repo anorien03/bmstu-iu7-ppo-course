@@ -1,4 +1,5 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.IRepository;
 using Services.IService;
@@ -9,10 +10,12 @@ namespace Services.Services
 	public class UserService: IUserService
 	{
         private readonly IUserRepository _userRepository;
+        private readonly ILogger<UserService> _logger;
 
-        public UserService(IUserRepository userRepository)
+        public UserService(IUserRepository userRepository, ILogger<UserService> logger)
         {
             _userRepository  = userRepository ?? throw new ArgumentNullException();
+            _logger = logger;
         }
 
 
@@ -20,8 +23,13 @@ namespace Services.Services
         {
             
             var user = await _userRepository.GetByLoginAsync(login);
-
-            return user ?? throw new UserLoginNotFoundException($"User with login {login} not found");
+            
+            if (user == null)
+            {
+                _logger.LogInformation($"User with login {login} not found");
+                throw new UserLoginNotFoundException($"User with login {login} not found");
+            }
+            return user;
         }
 
     }

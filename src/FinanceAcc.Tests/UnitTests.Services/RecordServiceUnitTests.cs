@@ -11,6 +11,7 @@ using Services.Services;
 using Moq;
 using Record = Services.Models.Record;
 using Services.Models.Enums;
+using Microsoft.Extensions.Logging;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -20,10 +21,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IRecordRepository> _mockRecordRepository = new();
         private readonly Mock<ICategoryRepository> _mockCategoryRepository = new();
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
+        private readonly Mock<ILogger<RecordService>> _mockLogger = new();
 
         public RecordServiceUnitTests()
 		{
-            _recordService = new RecordService(_mockRecordRepository.Object, _mockCategoryRepository.Object, _mockProjectMemberRepository.Object);
+            _recordService = new RecordService(_mockRecordRepository.Object, _mockCategoryRepository.Object, _mockProjectMemberRepository.Object, _mockLogger.Object);
 		}
 
 
