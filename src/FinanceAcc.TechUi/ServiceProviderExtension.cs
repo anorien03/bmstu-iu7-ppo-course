@@ -1,9 +1,13 @@
 ﻿using DataAccess;
 using DataAccess.DatabaseContext;
+using DataAccess.MongoDB;
+using DataAccess.MongoDB.DatabaseContext;
+using DataAccess.Postgresql;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using MongoDB.Driver;
 using Serilog;
 using Services.IService;
 using Services.Services;
@@ -27,9 +31,10 @@ namespace FinanceAcc.TechUi
             IServiceCollection _serviceCollection = new ServiceCollection();
 
             AddSerilog(config, _serviceCollection);
-            _serviceCollection.AddRepositories();
+            
             AddServices(_serviceCollection);
-            AddDatabaseContext(config, _serviceCollection);
+            //AddNpgsqlDatabaseContext(config, _serviceCollection);
+            AddMongoDatabaseContext(config, _serviceCollection);
 
 
             _serviceProvider = _serviceCollection.BuildServiceProvider();
@@ -46,10 +51,24 @@ namespace FinanceAcc.TechUi
         }
 
 
-        private static void AddDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
+        private static void AddNpgsqlDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
         {
             serviceCollection.AddDbContext<ApplicationContext>(
                 opt => opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
+
+            serviceCollection.AddNpgsqlRepositories();
+        }
+
+
+        private static void AddMongoDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
+        {
+            var client = new MongoClient(config.GetSection("MongoDbSettings").GetConnectionString("DefaultConnection"));
+
+            serviceCollection.AddSingleton<IMongoClient>(client);
+            serviceCollection.AddSingleton<IConfiguration>(config);
+            serviceCollection.AddSingleton<MongoContext>();
+
+            serviceCollection.AddMongoDbRepositories();
         }
 
 

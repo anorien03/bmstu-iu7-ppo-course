@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using MongoDB.Bson.Serialization.Attributes;
 using Services.Models;
 using Services.Models.Enums;
 
@@ -11,6 +12,7 @@ namespace DataAccess.DbModels
     {
         [Key]
         [Column("id")]
+        [BsonId]
         public int Id { get; set; }
 
         [Column("login", TypeName = "varchar(64)")]

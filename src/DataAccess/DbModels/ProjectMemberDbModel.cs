@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using MongoDB.Bson.Serialization.Attributes;
 using Services.Models.Enums;
 
 namespace DataAccess.DbModels
@@ -7,6 +8,11 @@ namespace DataAccess.DbModels
     [Table("project_members")]
     public class ProjectMemberDbModel
     {
+        
+        [NotMapped]
+        [BsonId]
+        public int Id { get; set; }
+
         [Column("user_id")]
         public int UserId { get; set; }
 

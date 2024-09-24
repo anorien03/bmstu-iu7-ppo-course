@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Services.IRepository;
 using Services.Models;
 
-namespace DataAccess.Repository
+namespace DataAccess.Postgresql.Repository
 {
 	public class UserRepository: IUserRepository
 	{
