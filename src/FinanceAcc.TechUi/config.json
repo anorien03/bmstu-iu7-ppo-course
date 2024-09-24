@@ -19,13 +19,6 @@
 
   "ConnectionStrings": {
     "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
-  },
-
-  "MongoDbSettings": {
-    "ConnectionStrings": {
-      "DefaultConnection": "mongodb://localhost:27017/"
-    },
-    "DatabaseName": "FinanceAccDb"
   }
 
 }

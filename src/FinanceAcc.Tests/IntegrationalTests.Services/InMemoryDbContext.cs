@@ -2,7 +2,7 @@
 using DataAccess.DatabaseContext;
 using DataAccess.DbModels;
 using DataAccess.DbModels.DbModelConverters;
-using DataAccess.Postgresql.Repository;
+using DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Options;

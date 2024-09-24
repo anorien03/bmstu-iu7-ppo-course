@@ -1,7 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using MongoDB.Bson.Serialization.Attributes;
 
 namespace DataAccess.DbModels
 {
@@ -10,7 +9,6 @@ namespace DataAccess.DbModels
     {
         [Key]
         [Column("id")]
-        [BsonId]
         public int Id { get; set; }
 
         [ForeignKey("Project")]

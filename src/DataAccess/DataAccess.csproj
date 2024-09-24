@@ -7,26 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="DatabaseContext\" />
     <None Remove="DbModels\" />
     <None Remove="DbModels\DbModelConverters\" />
-    <None Remove="Postgresql\" />
-    <None Remove="Postgresql\Migrations\" />
-    <None Remove="Postgresql\DatabaseContext\" />
-    <None Remove="Postgresql\Repository\" />
-    <None Remove="MongoDB\" />
-    <None Remove="MongoDB\Repositories\" />
-    <None Remove="MongoDB\DatabaseContext\" />
+    <None Remove="Repository\" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="DatabaseContext\" />
     <Folder Include="DbModels\" />
     <Folder Include="DbModels\DbModelConverters\" />
-    <Folder Include="Postgresql\" />
-    <Folder Include="Postgresql\Migrations\" />
-    <Folder Include="Postgresql\DatabaseContext\" />
-    <Folder Include="Postgresql\Repository\" />
-    <Folder Include="MongoDB\" />
-    <Folder Include="MongoDB\Repositories\" />
-    <Folder Include="MongoDB\DatabaseContext\" />
+    <Folder Include="Repository\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Services\Services.csproj" />
@@ -42,6 +32,5 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="MongoDB.Driver" Version="2.29.0" />
   </ItemGroup>
 </Project>

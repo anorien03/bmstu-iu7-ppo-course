@@ -6,7 +6,7 @@ using Services.IRepository;
 using Services.Models;
 using Services.Models.Enums;
 
-namespace DataAccess.Postgresql.Repository
+namespace DataAccess.Repository
 {
 	public class ProjectMemberRepository: IProjectMemberRepository
 	{

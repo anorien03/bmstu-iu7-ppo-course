@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Services.IRepository;
 using Services.Models;
 
-namespace DataAccess.Postgresql.Repository
+namespace DataAccess.Repository
 {
 	public class RecordRepository: IRecordRepository
     {
