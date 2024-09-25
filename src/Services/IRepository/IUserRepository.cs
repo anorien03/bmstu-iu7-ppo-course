@@ -8,7 +8,7 @@ namespace Services.IRepository
     {
         Task<User?> GetByLoginAsync(string login);
 
-        Task<User?> GetByIdAsync(int id);
+        Task<User?> GetByIdAsync(Guid id);
     }
 }
 

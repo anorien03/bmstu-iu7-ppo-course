@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Options;
 using Services.Models;
 using Services.Models.Enums;
+using Record = Services.Models.Record;
 
 namespace FinanceAcc.Tests.IntegrationalTests.Services
 {
@@ -43,14 +44,14 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services
         }
 
 
-        public async Task InsertMoqUsers()
+        public async Task<List<User>> InsertMoqUsers()
         {
             var users = new List<User>()
             {
-                new User(1, "ladybird", "redautumn", UserLevel.Free),
-                new User(2, "cherry", "blood", UserLevel.Gold),
-                new User(3, "nastyrat", "gypsy", UserLevel.Silver),
-                new User(4, "anorien", "12345", UserLevel.Gold)
+                new User(Guid.NewGuid(), "ladybird", "redautumn", UserLevel.Free),
+                new User(Guid.NewGuid(), "cherry", "blood", UserLevel.Gold),
+                new User(Guid.NewGuid(), "nastyrat", "gypsy", UserLevel.Silver),
+                new User(Guid.NewGuid(), "anorien", "12345", UserLevel.Gold)
             };
 
             users.ForEach(u => u.SetPassword(u.PasswordHash ?? ""));
@@ -58,80 +59,89 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services
 
             _context.Users.AddRange(usersDb);
             await _context.SaveChangesAsync();
+
+            return users;
         }
 
 
-        public async Task InsertMoqProjects()
+        public async Task<List<Project>> InsertMoqProjects()
         {
-            var projects =  new List<ProjectDbModel>()
+            var projects =  new List<Project>()
             {
-                new ProjectDbModel(1, "Goblin"),
-                new ProjectDbModel(2, "vendetta"),
-                new ProjectDbModel(3, "humus"),
-                new ProjectDbModel(10, "victor"),
-                new ProjectDbModel(11, "hulio")
+                new Project(Guid.NewGuid(), "Goblin"),
+                new Project(Guid.NewGuid(), "vendetta"),
+                new Project(Guid.NewGuid(), "humus"),
+                new Project(Guid.NewGuid(), "victor"),
+                new Project(Guid.NewGuid(), "hulio")
             };
 
-            _context.Projects.AddRange(projects);
+            var projectsDb = projects.Select(ProjectConverter.ConvertToDbModel);
+            _context.Projects.AddRange(projectsDb);
             await _context.SaveChangesAsync();
+            return projects;
         }
 
 
-        public async Task InsertMoqProjectMembers()
+        public async Task<List<ProjectMember>> InsertMoqProjectMembers(List<User> users, List<Project> projects)
         {
-            var members =  new List<ProjectMemberDbModel>()
+            var members =  new List<ProjectMember>()
             {
-                new ProjectMemberDbModel(1, 1, MemberStatus.Admin),
-                new ProjectMemberDbModel(1, 2, MemberStatus.Member),
-                new ProjectMemberDbModel(2, 2, MemberStatus.Admin),
-                new ProjectMemberDbModel(2, 3, MemberStatus.Member),
-                new ProjectMemberDbModel(3, 1, MemberStatus.Member),
-                new ProjectMemberDbModel(3, 3, MemberStatus.Admin),
-                new ProjectMemberDbModel(3, 2, MemberStatus.Invited),
-                new ProjectMemberDbModel(1, 3, MemberStatus.Member),
-                new ProjectMemberDbModel(1, 10, MemberStatus.Member),
-                new ProjectMemberDbModel(1, 11, MemberStatus.Invited)
+                new ProjectMember(users[0].Id, projects[0].Id, MemberStatus.Admin),
+                new ProjectMember(users[0].Id, projects[1].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[1].Id, MemberStatus.Admin),
+                new ProjectMember(users[0].Id, projects[2].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[0].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[2].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[1].Id, MemberStatus.Invited),
+                new ProjectMember(users[0].Id, projects[3].Id, MemberStatus.Member),
+                new ProjectMember(users[0].Id, projects[4].Id, MemberStatus.Invited)
             };
 
-            _context.ProjectMembers.AddRange(members);
+            var membersDb = members.Select(ProjectMemberConverter.ConvertToDbModel);
+            _context.ProjectMembers.AddRange(membersDb);
             await _context.SaveChangesAsync();
+            return members;
         }
 
 
-        public async Task InsertMoqCategories()
+        public async Task<List<Category>> InsertMoqCategories(List<Project> projects)
         {
-            var categories =  new List<CategoryDbModel>()
+            var categories =  new List<Category>()
             {
-                new CategoryDbModel(1, 1, "Food"),
-                new CategoryDbModel(2, 1, "Apartment"),
-                new CategoryDbModel(3, 1, "Education"),
-                new CategoryDbModel(4, 1, "Travel"),
-                new CategoryDbModel(5, 1, "Leisure"),
-                new CategoryDbModel(6, 2, "Food"),
-                new CategoryDbModel(7, 2, "Apartment"),
-                new CategoryDbModel(8, 2, "Education"),
-                new CategoryDbModel(9, 2, "Travel"),
-                new CategoryDbModel(10, 2, "Leisure")
+                new Category(Guid.NewGuid(), projects[0].Id, "Food"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Apartment"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Education"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Travel"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Leisure"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Food"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Apartment"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Education"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Travel"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Leisure")
             };
 
-            _context.Categories.AddRange(categories);
+            var categoriesDb = categories.Select(CategoryConverter.ConvertToDbModel);
+            _context.Categories.AddRange(categoriesDb);
             await _context.SaveChangesAsync();
+            return categories;
 
         }
 
 
-        public async Task InsertMoqRecords()
+        public async Task<List<Record>> InsertMoqRecords(List<User> users, List<Category> categories)
         {
-            var records = new List<RecordDbModel>()
+            var records = new List<Record>()
             {
-                new RecordDbModel(1, 1, 1, 3, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150)),
-                new RecordDbModel(2, 3, 1, 1, -500, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-200)),
-                new RecordDbModel(3, 3, 1, 4, -1000, "Bus", DateOnly.FromDateTime(DateTime.Today).AddDays(-380)),
-                new RecordDbModel(4, 1, 1, 5, -1000, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-400)),
+                new Record(Guid.NewGuid(), users[0].Id, categories[2].ProjectId, categories[2].Id, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150)),
+                new Record(Guid.NewGuid(), users[2].Id, categories[0].ProjectId, categories[0].Id, -500, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-200)),
+                new Record(Guid.NewGuid(), users[2].Id, categories[3].ProjectId, categories[3].Id, -1000, "Bus", DateOnly.FromDateTime(DateTime.Today).AddDays(-380)),
+                new Record(Guid.NewGuid(), users[0].Id, categories[4].ProjectId, categories[4].Id, -1000, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-400)),
             };
 
-            _context.Records.AddRange(records);
+            var recordsDb = records.Select(RecordConverter.ConvertToDbModel);
+            _context.Records.AddRange(recordsDb);
             await _context.SaveChangesAsync();
+            return records;
 
         }
     }

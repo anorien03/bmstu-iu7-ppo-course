@@ -22,32 +22,19 @@ namespace DataAccess.MongoDB.Repositories
 
         public async Task AddRangeAsync(List<Category> categories)
         {
-            await _categoriesCollection.DeleteManyAsync(u => true);
-
-            var next_id = 1;
-            var tmp = _categoriesCollection.Find(_ => true).ToList();
-            if (tmp.Count > 0)
-                next_id = tmp.Select(x => x.Id).Max() + 1;
-
-            foreach (var c in categories)
-            {
-                c.Id = next_id;
-                next_id += 1;
-            }
-
             var categoriesDb = categories.Select(CategoryConverter.ConvertToDbModel);
             await _categoriesCollection.InsertManyAsync(categoriesDb);
         }
 
 
-        public async Task<Category?> GetByIdAsync(int categoryId)
+        public async Task<Category?> GetByIdAsync(Guid categoryId)
         {
             var category = (await _categoriesCollection.FindAsync(c => c.Id == categoryId)).FirstOrDefault();
             return category != null ? CategoryConverter.ConvertFromDbModel(category) : null;
         }
 
 
-        public async Task<List<Category>> GetRangeByProjectIdAsync(int projectId)
+        public async Task<List<Category>> GetRangeByProjectIdAsync(Guid projectId)
         {
             return (await _categoriesCollection.FindAsync(u => u.ProjectId == projectId)).ToList()
             .Select(CategoryConverter.ConvertFromDbModel)

@@ -2,7 +2,6 @@
 using DataAccess.DatabaseContext;
 using DataAccess.MongoDB;
 using DataAccess.MongoDB.DatabaseContext;
-using DataAccess.Postgresql;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,13 +28,15 @@ namespace FinanceAcc.TechUi
             .Build();
 
             IServiceCollection _serviceCollection = new ServiceCollection();
-
             AddSerilog(config, _serviceCollection);
-            
             AddServices(_serviceCollection);
-            //AddNpgsqlDatabaseContext(config, _serviceCollection);
-            AddMongoDatabaseContext(config, _serviceCollection);
 
+            var dbProvider = config.GetSection("App").GetSection("DbProvider").Value;
+            if (dbProvider != null && dbProvider.Equals("MongoDb"))
+                AddMongoDatabaseContext(config, _serviceCollection);
+            else if (dbProvider != null && dbProvider == "Postgresql")
+                AddNpgsqlDatabaseContext(config, _serviceCollection);
+            
 
             _serviceProvider = _serviceCollection.BuildServiceProvider();
         }
@@ -54,7 +55,7 @@ namespace FinanceAcc.TechUi
         private static void AddNpgsqlDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
         {
             serviceCollection.AddDbContext<ApplicationContext>(
-                opt => opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
+                opt => opt.UseNpgsql(config.GetSection("Postgresql").GetConnectionString("DefaultConnection")));
 
             serviceCollection.AddNpgsqlRepositories();
         }
@@ -62,7 +63,7 @@ namespace FinanceAcc.TechUi
 
         private static void AddMongoDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
         {
-            var client = new MongoClient(config.GetSection("MongoDbSettings").GetConnectionString("DefaultConnection"));
+            var client = new MongoClient(config.GetSection("MongoDb").GetConnectionString("DefaultConnection"));
 
             serviceCollection.AddSingleton<IMongoClient>(client);
             serviceCollection.AddSingleton<IConfiguration>(config);

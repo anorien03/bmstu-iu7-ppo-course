@@ -4,7 +4,7 @@ namespace Services.Models
 {
     public class User
 	{
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
         public string Login { get; set; }
 
@@ -13,20 +13,13 @@ namespace Services.Models
         public UserLevel Level { get; set; }
 
 
-		public User(int id, string login, string passwordHash, UserLevel level)
+		public User(Guid id, string login, string? passwordHash, UserLevel level)
 		{
 			Id = id;
 			Login = login;
             PasswordHash = passwordHash;
 			Level = level;
 		}
-
-        public User(string login, UserLevel level)
-        {
-            Login = login;
-            PasswordHash = null;
-            Level = level;
-        }
 
         public bool VerifyPassword(string password)
         {

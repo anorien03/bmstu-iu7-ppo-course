@@ -8,26 +8,17 @@ namespace DataAccess.DbModels
     [Table("project_members")]
     public class ProjectMemberDbModel
     {
-        
-        [NotMapped]
         [BsonId]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
-        [Column("user_id")]
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
 
-        [Column("project_id")]
-        public int ProjectId { get; set; }
+        public Guid ProjectId { get; set; }
 
-        [Column("status")]
         public MemberStatus Status { get; set; }
 
 
-        public UserDbModel? User { get; set; }
-        public ProjectDbModel? Project { get; set; }
-
-
-        public ProjectMemberDbModel(int userId, int projectId, MemberStatus status)
+        public ProjectMemberDbModel(Guid userId, Guid projectId, MemberStatus status)
         {
             UserId = userId;
             ProjectId = projectId;

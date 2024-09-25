@@ -5,9 +5,9 @@ namespace Services.IRepository
 {
 	public interface ICategoryRepository
 	{
-		Task<List<Category>> GetRangeByProjectIdAsync(int projectId);
+		Task<List<Category>> GetRangeByProjectIdAsync(Guid projectId);
 
-        Task<Category?> GetByIdAsync(int categoryId);
+        Task<Category?> GetByIdAsync(Guid categoryId);
 
         Task AddRangeAsync(List<Category> categories);
 	}

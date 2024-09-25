@@ -16,12 +16,17 @@
     ]
   },
 
-
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
+  "App": {
+    "DbProvider": "MongoDb"
   },
 
-  "MongoDbSettings": {
+  "Postgresql": {
+    "ConnectionStrings": {
+      "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
+    }
+  },
+
+  "MongoDb": {
     "ConnectionStrings": {
       "DefaultConnection": "mongodb://localhost:27017/"
     },

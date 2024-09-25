@@ -20,29 +20,21 @@ namespace DataAccess.MongoDB.Repositories
         }
 
 
-        public async Task<int> AddAsync(Project entity)
+        public async Task AddAsync(Project entity)
         {
-            var next_id = 1;
-            var tmp = _projectsCollection.Find(_ => true).ToList();
-            if (tmp.Count > 0)
-                next_id = tmp.Select(x => x.Id).Max() + 1;
-
-
             var projectDb = ProjectConverter.ConvertToDbModel(entity);
-            projectDb.Id = next_id;
             await _projectsCollection.InsertOneAsync(projectDb);
-            return projectDb.Id;
         }
 
 
-        public async Task<Project?> GetByIdAsync(int id)
+        public async Task<Project?> GetByIdAsync(Guid id)
         {
             var project = (await _projectsCollection.FindAsync(p => p.Id == id)).FirstOrDefault();
             return project != null ? ProjectConverter.ConvertFromDbModel(project) : null;
         }
 
 
-        public async Task RemoveAsync(int id)
+        public async Task RemoveAsync(Guid id)
         {
             await _projectsCollection.DeleteOneAsync(p => p.Id == id);
         }

@@ -25,10 +25,10 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void LoginOkTest()
         {
-            await _context.InsertMoqUsers();
+            var users = await _context.InsertMoqUsers();
             var login = "cherry";
             var password = "blood";
-            var expectedUser = new User(2, "cherry", "blood", UserLevel.Gold);
+            var expectedUser = new User(users[1].Id, "cherry", "blood", UserLevel.Gold);
 
             var user = await _authService.Login(login, password);
 
@@ -57,8 +57,8 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void RegisterLoginAlreadyExistsTest()
         {
-            await _context.InsertMoqUsers();
-            var user = new User("cherry", UserLevel.Free);
+            var users = await _context.InsertMoqUsers();
+            var user = new User(Guid.NewGuid(), "cherry", null, UserLevel.Free);
             var password = "victim";
 
             async Task Result() => await _authService.Register(user, password);
@@ -71,11 +71,11 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         public async void RegisterOkTest()
         {
             await _context.InsertMoqUsers();
-            var user = new User("Valdemar", UserLevel.Free);
+            var user = new User(Guid.NewGuid(), "Valdemar", null, UserLevel.Free);
             var password = "kukareku";
 
             await _authService.Register(user, password);
-            var newUser = await _context._context.Users.FindAsync(5);
+            var newUser = await _context._context.Users.FindAsync(user.Id);
 
             Assert.NotNull(newUser);
             Assert.Equal(newUser.Login, user.Login);

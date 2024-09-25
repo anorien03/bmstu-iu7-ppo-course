@@ -13,12 +13,12 @@ namespace Services.Services
         private readonly IProjectRepository _projectRepository;
         private readonly ILogger<CategoryService> _logger;
 
-        private  List<Category> basicCategories = new List<Category>{
-            new Category(0,"Food"),
-            new Category(0,"Apartment"),
-            new Category(0,"Education"),
-            new Category(0,"Travel"),
-            new Category(0,"Leisure"),
+        private List<Category> basicCategories = new List<Category>{
+            new Category(Guid.NewGuid(),Guid.NewGuid(), "Food"),
+            new Category(Guid.NewGuid(),Guid.NewGuid(), "Apartment"),
+            new Category(Guid.NewGuid(),Guid.NewGuid(), "Education"),
+            new Category(Guid.NewGuid(),Guid.NewGuid(), "Travel"),
+            new Category(Guid.NewGuid(),Guid.NewGuid(), "Leisure"),
         };
 
         public CategoryService(ICategoryRepository categoryRepository, IProjectRepository projectRepository, ILogger<CategoryService> logger)
@@ -29,7 +29,7 @@ namespace Services.Services
 
         }
 
-        public async Task<List<Category>> GetCategoriesByProjectIdAsync(int projectId)
+        public async Task<List<Category>> GetCategoriesByProjectIdAsync(Guid projectId)
         {
             if (await _projectRepository.GetByIdAsync(projectId) == null)
             {
@@ -41,7 +41,7 @@ namespace Services.Services
         }
 
 
-        public async Task AddCategoriesToProjectAsync(int projectId)
+        public async Task AddCategoriesToProjectAsync(Guid projectId)
         {
             if (await _projectRepository.GetByIdAsync(projectId) == null)
             {

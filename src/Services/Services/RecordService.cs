@@ -46,12 +46,12 @@ namespace Services.Services
                 throw new InvalidDateException("You cannot use date later than today");
             }
 
-            var newRecordId = await _recordRepository.AddAsync(record);
-            _logger.LogInformation($"Record with id {newRecordId} was added");
+            await _recordRepository.AddAsync(record);
+            _logger.LogInformation($"Record with id {record.Id} was added");
         }
 
 
-        public async Task<List<Record>> GetRecordsAsync(int projectId, int? categoryId)
+        public async Task<List<Record>> GetRecordsAsync(Guid projectId, Guid? categoryId)
         {
             if ((await _projectMemberRepository.GetRangeByProjectIdAsync(projectId)).Count == 0)
             {
@@ -60,7 +60,7 @@ namespace Services.Services
             }
             if (categoryId != null)
             {
-                var category = await _categoryRepository.GetByIdAsync(categoryId ?? 1);
+                var category = await _categoryRepository.GetByIdAsync(categoryId ?? Guid.NewGuid());
                 if (category == null || category.ProjectId != projectId)
                 {
                     _logger.LogInformation($"Category with id {categoryId} was not found in project with Id {projectId}");
@@ -72,11 +72,11 @@ namespace Services.Services
             {
                 return await _recordRepository.GetByProjectIdAsync(projectId);
             }
-            return await _recordRepository.GetByCategoryIdAsync(categoryId ?? 1);
+            return await _recordRepository.GetByCategoryIdAsync(categoryId ?? Guid.NewGuid());
         }
 
 
-        public async Task RemoveRecordAsync(int recordId)
+        public async Task RemoveRecordAsync(Guid recordId)
         {
             if (await _recordRepository.GetByIdAsync(recordId) == null)
             {

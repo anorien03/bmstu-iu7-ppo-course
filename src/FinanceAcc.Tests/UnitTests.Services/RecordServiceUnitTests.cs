@@ -12,6 +12,7 @@ using Moq;
 using Record = Services.Models.Record;
 using Services.Models.Enums;
 using Microsoft.Extensions.Logging;
+using System.Security.Cryptography;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -23,10 +24,18 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
         private readonly Mock<ILogger<RecordService>> _mockLogger = new();
 
+        private List<ProjectMember> _members;
+        private List<Category> _categories;
+        private List<Record> _records;
+
+
         public RecordServiceUnitTests()
 		{
             _recordService = new RecordService(_mockRecordRepository.Object, _mockCategoryRepository.Object, _mockProjectMemberRepository.Object, _mockLogger.Object);
-		}
+            _members = InitListOfMembers();
+            _categories = InitListOfCategories();
+            _records = InitListOfRecords();
+        }
 
 
         [Fact]
@@ -36,7 +45,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Category> categories = CreateListOfCategories();
             List<Record> records = CreateListOfRecords();
 
-            var record = new Record(5, 3, 1, 2, -200, "", new DateOnly(2023, 4, 7));
+            var record = new Record(Guid.NewGuid(), members[2].UserId, members[0].ProjectId, categories[1].Id, -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -55,8 +64,9 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void AddRecordUserNotInvitedTest()
         {
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Category> categories = CreateListOfCategories();
 
-            var record = new Record(5, 2, 1, 2, -200, "", new DateOnly(2023, 4, 7));
+            var record = new Record(Guid.NewGuid(), members[1].UserId, members[0].ProjectId, categories[1].Id, -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -73,7 +83,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
             List<Category> categories = CreateListOfCategories();
 
-            var record = new Record(5, 3, 1, 7, -200, "", new DateOnly(2023, 4, 7));
+            var record = new Record(Guid.NewGuid(), members[2].UserId, members[0].ProjectId, Guid.NewGuid(), -200, "", new DateOnly(2023, 4, 7));
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(record.UserId, record.ProjectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == record.ProjectId && m.UserId == record.UserId)!);
@@ -93,14 +103,14 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Category> categories = CreateListOfCategories();
             List<Record> records = CreateListOfRecords();
 
-            var projectId = 1;
-            int? categoryId = null;
+            var projectId = members[0].ProjectId;
+            Guid? categoryId = null;
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
-            _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? 1)).ReturnsAsync(categories.Find(c =>
-                    c.Id == categoryId)!);
+            //_mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? Guid.NewGuid()).ReturnsAsync(categories.Find(c =>
+            //        c.Id == categoryId)!);
             _mockRecordRepository.Setup(repo => repo.GetByProjectIdAsync(projectId))
                     .ReturnsAsync(records.FindAll(t => t.ProjectId == projectId));
 
@@ -118,15 +128,15 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Category> categories = CreateListOfCategories();
             List<Record> records = CreateListOfRecords();
 
-            var projectId = 1;
-            int? categoryId = 3;
+            var projectId = members[0].ProjectId;
+            Guid categoryId = categories[2].Id;
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
-            _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? 1)).ReturnsAsync(categories.Find(c =>
+            _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId)).ReturnsAsync(categories.Find(c =>
                     c.Id == categoryId)!);
-            _mockRecordRepository.Setup(repo => repo.GetByCategoryIdAsync(categoryId ?? 1))
+            _mockRecordRepository.Setup(repo => repo.GetByCategoryIdAsync(categoryId))
                     .ReturnsAsync(records.FindAll(t => t.CategoryId == categoryId));
 
             var actualRecords = await _recordService.GetRecordsAsync(projectId, categoryId);
@@ -141,7 +151,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 3;
+            var projectId = Guid.NewGuid();
             
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
@@ -159,13 +169,13 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
             List<Category> categories = CreateListOfCategories();
 
-            var projectId = 1;
-            int? categoryId = 7;
+            var projectId = members[0].ProjectId;
+            Guid categoryId = Guid.NewGuid();
 
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
-            _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId ?? 1)).ReturnsAsync(categories.Find(c =>
+            _mockCategoryRepository.Setup(repo => repo.GetByIdAsync(categoryId)).ReturnsAsync(categories.Find(c =>
                     c.Id == categoryId)!);
 
             async Task result() => await _recordService.GetRecordsAsync(projectId, categoryId);
@@ -179,11 +189,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<Record> records = CreateListOfRecords();
 
-            var recordId = 4;
+            var recordId = records[3].Id;
 
             _mockRecordRepository.Setup(repo => repo.GetByIdAsync(recordId)).ReturnsAsync(records.Find(c =>
                     c.Id == recordId)!);
-            _mockRecordRepository.Setup(repo => repo.RemoveAsync(recordId)).Callback((int recordId) =>
+            _mockRecordRepository.Setup(repo => repo.RemoveAsync(recordId)).Callback((Guid recordId) =>
                     records.RemoveAll(r => r.Id == recordId));
 
             await _recordService.RemoveRecordAsync(recordId);
@@ -198,7 +208,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<Record> records = CreateListOfRecords();
 
-            var recordId = 10;
+            var recordId = Guid.NewGuid();
 
             _mockRecordRepository.Setup(repo => repo.GetByIdAsync(recordId)).ReturnsAsync(records.Find(c =>
                     c.Id == recordId)!);
@@ -210,48 +220,78 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
 
 
-        public List<ProjectMember> CreateListOfProjectMembers()
+
+        public List<ProjectMember> InitListOfMembers()
         {
+            var userId1 = Guid.NewGuid();
+            var userId2 = Guid.NewGuid();
+            var userId3 = Guid.NewGuid();
+
+            var projectId1 = Guid.NewGuid();
+            var projectId2 = Guid.NewGuid();
             return new List<ProjectMember>()
             {
-                new ProjectMember(1, 1, MemberStatus.Admin),
-                new ProjectMember(3, 1, MemberStatus.Member),
-                new ProjectMember(1, 2, MemberStatus.Member),
-                new ProjectMember(2, 2, MemberStatus.Admin),
-                new ProjectMember(3, 2, MemberStatus.Invited)
+                new ProjectMember(userId1, projectId1, MemberStatus.Admin),
+                new ProjectMember(userId2, projectId2, MemberStatus.Admin),
+                new ProjectMember(userId3, projectId1, MemberStatus.Member),
+                new ProjectMember(userId1, projectId2, MemberStatus.Member),
+                new ProjectMember(userId3, projectId2, MemberStatus.Invited)
             };
+        }
+
+
+        public List<ProjectMember> CreateListOfProjectMembers()
+        {
+            return _members;
 
         }
 
+
+
+        public List<Category> InitListOfCategories()
+        {
+            var members = CreateListOfProjectMembers();
+            return new List<Category>()
+            {
+                new Category(Guid.NewGuid(), members[0].ProjectId, "Food"),
+                new Category(Guid.NewGuid(), members[0].ProjectId, "Apartment"),
+                new Category(Guid.NewGuid(), members[0].ProjectId, "Education"),
+                new Category(Guid.NewGuid(), members[0].ProjectId, "Travel"),
+                new Category(Guid.NewGuid(), members[0].ProjectId, "Leisure"),
+                new Category(Guid.NewGuid(), members[1].ProjectId, "Food"),
+                new Category(Guid.NewGuid(), members[1].ProjectId, "Apartment"),
+                new Category(Guid.NewGuid(), members[1].ProjectId, "Education"),
+                new Category(Guid.NewGuid(), members[1].ProjectId, "Travel"),
+                new Category(Guid.NewGuid(), members[1].ProjectId, "Leisure")
+            };
+
+        }
 
         public List<Category> CreateListOfCategories()
         {
-            return new List<Category>()
+            return _categories;
+        }
+
+
+
+        public List<Record> InitListOfRecords()
+        {
+            var members = CreateListOfProjectMembers();
+            var categories = CreateListOfCategories();
+
+            return new List<Record>()
             {
-                new Category(1, 1, "Food"),
-                new Category(2, 1, "Apartment"),
-                new Category(3, 1, "Education"),
-                new Category(4, 1, "Travel"),
-                new Category(5, 1, "Leisure"),
-                new Category(6, 2, "Food"),
-                new Category(7, 2, "Apartment"),
-                new Category(8, 2, "Education"),
-                new Category(9, 2, "Travel"),
-                new Category(10, 2, "Leisure")
+                new Record(Guid.NewGuid(), members[0].UserId, categories[2].ProjectId, categories[2].Id, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150)),
+                new Record(Guid.NewGuid(), members[2].UserId, categories[0].ProjectId, categories[0].Id, -500, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-200)),
+                new Record(Guid.NewGuid(), members[2].UserId, categories[3].ProjectId, categories[3].Id, -1000, "Bus", DateOnly.FromDateTime(DateTime.Today).AddDays(-380)),
+                new Record(Guid.NewGuid(), members[0].UserId, categories[4].ProjectId, categories[4].Id, -1000, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-400)),
             };
 
         }
 
-
         public List<Record> CreateListOfRecords()
         {
-            return new List<Record>()
-            {
-                new Record(1, 1, 1, 3, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150)),
-                new Record(2, 3, 1, 1, -500, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-200)),
-                new Record(3, 3, 1, 4, -1000, "Bus", DateOnly.FromDateTime(DateTime.Today).AddDays(-380)),
-                new Record(4, 1, 1, 5, -1000, null, DateOnly.FromDateTime(DateTime.Today).AddDays(-400)),
-            };
+            return _records;
 
         }
     }

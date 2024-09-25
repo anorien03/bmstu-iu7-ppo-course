@@ -26,11 +26,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void DeleteProjectOkTest()
         {
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var projectId = 2;
-            int userId = 2;
+            var projectId = projects[1].Id;
+            var userId = users[1].Id;
 
             await _projectService.DeleteProjectAsync(userId, projectId);
 
@@ -43,17 +44,17 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void GetProjectsByUserIdOkTest()
         {
-            await _context.InsertMoqUsers();
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var userId = 3;
+            var userId = users[2].Id;
 
-            var actualProjects = await _projectService.GetProjectsByUserIdAsync(userId); 
+            var actualProjects = await _projectService.GetProjectsByUserIdAsync(userId);
 
-            Assert.Equal(1, actualProjects[0].Id);
+            Assert.Equal(projects[0].Id, actualProjects[0].Id);
             Assert.Equal(MemberStatus.Member, actualProjects[0].UserStatus);
-            Assert.Equal(3, actualProjects[1].Id);
+            Assert.Equal(projects[2].Id, actualProjects[1].Id);
             Assert.Equal(MemberStatus.Admin, actualProjects[1].UserStatus);
         }
 
@@ -61,8 +62,8 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void GetProjectsByUserIdUserNotFoundTest()
         {
-            await _context.InsertMoqUsers();
-            var userId = 5;
+            var users = await _context.InsertMoqUsers();
+            var userId = Guid.NewGuid();
 
             async Task Result() => await _projectService.GetProjectsByUserIdAsync(userId);
 
@@ -73,12 +74,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void InviteUserOkTest()
         {
-            await _context.InsertMoqUsers();
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var projectId = 1;
-            var userId = 2;
+            var projectId = projects[0].Id;
+            var userId = users[1].Id;
             var expectedMember = new ProjectMember(userId, projectId, MemberStatus.Invited);
 
             await _projectService.InviteUserAsync(userId, projectId);
@@ -92,12 +93,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void InviteUserAlreadyInvitedTest()
         {
-            await _context.InsertMoqUsers();
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var projectId = 2;
-            var userId = 1;
+            var projectId = projects[1].Id;
+            var userId = users[0].Id;
 
             async Task Result() => await _projectService.InviteUserAsync(userId, projectId);
 
@@ -108,12 +109,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void RefuseInvitingOkTest()
         {
-            await _context.InsertMoqUsers();
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var projectId = 11;
-            var userId = 1;
+            var projectId = projects[4].Id;
+            var userId = users[0].Id;
 
             await _projectService.RefuseInvitingAsync(userId, projectId);
             var member = await _context._context.ProjectMembers.FindAsync(userId, projectId);
@@ -125,12 +126,12 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void RemoveUserFromProjectOkTest()
         {
-            await _context.InsertMoqUsers();
-            await _context.InsertMoqProjects();
-            await _context.InsertMoqProjectMembers();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            await _context.InsertMoqProjectMembers(users, projects);
 
-            var projectId = 2;
-            var userId = 1;
+            var projectId = projects[1].Id;
+            var userId = users[0].Id;
 
             await _projectService.RemoveUserFromProjectAsync(userId, projectId);
             var member = await _context._context.ProjectMembers.FindAsync(userId, projectId);

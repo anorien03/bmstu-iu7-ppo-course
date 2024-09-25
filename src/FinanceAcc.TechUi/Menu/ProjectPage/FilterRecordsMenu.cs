@@ -13,9 +13,9 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
 	{
         ServiceProviderExtension _serviceProviderExtension;
         private readonly ProjectDetailed _project;
-        private readonly Dictionary<int, Category> _categories;
+        private readonly Dictionary<Guid, Category> _categories;
 
-        public FilterRecordsMenu(ServiceProviderExtension serviceProviderExtension, ProjectDetailed project, Dictionary<int, Category> categories)
+        public FilterRecordsMenu(ServiceProviderExtension serviceProviderExtension, ProjectDetailed project, Dictionary<Guid, Category> categories)
         {
             _serviceProviderExtension = serviceProviderExtension;
             _project = project;
@@ -34,16 +34,16 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
             }
 
             Console.WriteLine("\nCategories: \n");
-            foreach (KeyValuePair<int, Category> category in _categories)
+            foreach (KeyValuePair<Guid, Category> category in _categories)
             {
                 Console.WriteLine($"Category: {category.Value.Id} - {category.Value.Name}");
             }
 
             Console.Write("\nEnter category id from the list:   ");
             var categoryIdInput = Console.ReadLine();
-            int categoryId = 0;
+            Guid categoryId;
 
-            if (Int32.TryParse(categoryIdInput, out categoryId))
+            if (Guid.TryParse(categoryIdInput, out categoryId))
             {
                 try
                 {

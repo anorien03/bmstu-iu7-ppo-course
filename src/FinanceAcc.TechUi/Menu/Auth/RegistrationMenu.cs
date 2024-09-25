@@ -37,7 +37,7 @@ namespace FinanceAcc.TechUi.Menu.AuthMenu
             {
                 try
                 {
-                    var user = new User(login, level);
+                    var user = new User(Guid.NewGuid(), login, null, level);
                     await _serviceProviderExtension.GetAuthService().Register(user, password);
                     return await _serviceProviderExtension.GetAuthService().Login(login, password);
                 }

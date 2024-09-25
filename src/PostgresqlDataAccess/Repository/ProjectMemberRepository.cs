@@ -25,20 +25,20 @@ namespace DataAccess.Postgresql.Repository
         }
 
 
-        public async Task<int> CountProjectsAsync(int userId, MemberStatus status)
+        public async Task<int> CountProjectsAsync(Guid userId, MemberStatus status)
         {
             return (await _context.ProjectMembers.Where(u => u.UserId == userId && u.Status == status).ToListAsync()).Count();
         }
 
 
-        public async Task<ProjectMember?> GetByIdAsync(int userId, int projectId)
+        public async Task<ProjectMember?> GetByIdAsync(Guid userId, Guid projectId)
         {
             var member = await _context.ProjectMembers.FindAsync(userId, projectId);
             return member != null ? ProjectMemberConverter.ConvertFromDbModel(member) : null;
         }
 
 
-        public async Task<List<ProjectMember>> GetRangeByProjectIdAsync(int projectId)
+        public async Task<List<ProjectMember>> GetRangeByProjectIdAsync(Guid projectId)
         {
             return await _context.ProjectMembers.Where(u => u.ProjectId == projectId)
             .Select(u => ProjectMemberConverter.ConvertFromDbModel(u))
@@ -46,14 +46,14 @@ namespace DataAccess.Postgresql.Repository
         }
 
 
-        public async Task<List<ProjectMember>> GetRangeByUserIdAsync(int userId)
+        public async Task<List<ProjectMember>> GetRangeByUserIdAsync(Guid userId)
         {
             return await _context.ProjectMembers.Where(u => u.UserId == userId)
             .Select(u => ProjectMemberConverter.ConvertFromDbModel(u))
             .ToListAsync();
         }
 
-        public async Task RemoveAsync(int userId, int projectId)
+        public async Task RemoveAsync(Guid userId, Guid projectId)
         {
             var member = await _context.ProjectMembers.FindAsync(userId, projectId);
             if (member != null)
@@ -64,7 +64,7 @@ namespace DataAccess.Postgresql.Repository
         }
 
 
-        public async Task RemoveRangeByProjectIdAsync(int projectId)
+        public async Task RemoveRangeByProjectIdAsync(Guid projectId)
         {
             var members = await _context.ProjectMembers.Where(u => u.ProjectId == projectId).ToListAsync();
             _context.ProjectMembers.RemoveRange(members);

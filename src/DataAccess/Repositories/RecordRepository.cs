@@ -21,22 +21,14 @@ namespace DataAccess.MongoDB.Repositories
 
 
 
-        public async Task<int> AddAsync(Record entity)
+        public async Task AddAsync(Record entity)
         {
-            var next_id = 1;
-            var tmp = _recordsCollection.Find(_ => true).ToList();
-            if (tmp.Count > 0)
-                next_id = tmp.Select(x => x.Id).Max() + 1;
-
-
             var recordDb = RecordConverter.ConvertToDbModel(entity);
-            recordDb.Id = next_id;
             await _recordsCollection.InsertOneAsync(recordDb);
-            return recordDb.Id;
         }
 
 
-        public async Task<List<Record>> GetByCategoryIdAsync(int categoryId)
+        public async Task<List<Record>> GetByCategoryIdAsync(Guid categoryId)
         {
             return (await _recordsCollection.FindAsync(u => u.CategoryId == categoryId)).ToList()
             .Select(RecordConverter.ConvertFromDbModel)
@@ -44,14 +36,14 @@ namespace DataAccess.MongoDB.Repositories
         }
 
 
-        public async Task<Record?> GetByIdAsync(int recordId)
+        public async Task<Record?> GetByIdAsync(Guid recordId)
         {
             var record = (await _recordsCollection.FindAsync(r => r.Id == recordId)).FirstOrDefault();
             return record != null ? RecordConverter.ConvertFromDbModel(record) : null;
         }
 
 
-        public async Task<List<Record>> GetByProjectIdAsync(int projectId)
+        public async Task<List<Record>> GetByProjectIdAsync(Guid projectId)
         {
             return (await _recordsCollection.FindAsync(u => u.ProjectId == projectId)).ToList()
             .Select(RecordConverter.ConvertFromDbModel)
@@ -59,7 +51,7 @@ namespace DataAccess.MongoDB.Repositories
         }
 
 
-        public async Task RemoveAsync(int id)
+        public async Task RemoveAsync(Guid id)
         {
             await _recordsCollection.DeleteOneAsync(r => r.Id == id);
         }

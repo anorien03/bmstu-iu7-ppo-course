@@ -14,9 +14,9 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
         ServiceProviderExtension _serviceProviderExtension;
         private readonly User _user;
         private readonly ProjectDetailed _project;
-        private readonly Dictionary<int, Category> _categories;
+        private readonly Dictionary<Guid, Category> _categories;
 
-        public AddRecordMenu(ServiceProviderExtension serviceProviderExtension, User user, ProjectDetailed project, Dictionary<int, Category> categories)
+        public AddRecordMenu(ServiceProviderExtension serviceProviderExtension, User user, ProjectDetailed project, Dictionary<Guid, Category> categories)
         {
             _serviceProviderExtension = serviceProviderExtension;
             _user = user;
@@ -31,14 +31,14 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
             Console.WriteLine("\nCreating record form\n");
 
             Console.WriteLine("Categories: \n");
-            foreach (KeyValuePair<int, Category> category in _categories)
+            foreach (KeyValuePair<Guid, Category> category in _categories)
             {
                 Console.WriteLine($"Category: {category.Value.Id} - {category.Value.Name}");
             }
 
             Console.Write("\nCategory id:   ");
             var categoryIdInput = Console.ReadLine() ?? "";
-            int categoryId = 0;
+            Guid categoryId;
 
             Console.Write("Sum:   ");
             var sumInput = Console.ReadLine() ?? "";
@@ -55,7 +55,7 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
                 return;
 
 
-            if (!Int32.TryParse(categoryIdInput, out categoryId))
+            if (!Guid.TryParse(categoryIdInput, out categoryId))
             {
                 Console.WriteLine("Incorrect category");
                 Console.ReadLine();
@@ -81,7 +81,7 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
 
             try
             {
-                var record = new Record(_user.Id, _project.Id, categoryId, sum, noteInput, date);
+                var record = new Record(Guid.NewGuid(), _user.Id, _project.Id, categoryId, sum, noteInput, date);
                 await _serviceProviderExtension.GetRecordService().AddRecordAsync(record);
                 Console.WriteLine("Record has been added");
                 Console.ReadLine();

@@ -21,22 +21,14 @@ namespace DataAccess.MongoDB.Repositories
             _usersCollection = _context.GetUsersCollection();
         }
 
-        public async Task<int> AddAsync(User entity)
+        public async Task AddAsync(User entity)
         {
-            var next_id = 1;
-            var tmp = _usersCollection.Find(_ => true).ToList();
-            if (tmp.Count > 0)
-                next_id = tmp.Select(x => x.Id).Max() + 1;
-
-
             var userDb = UserConverter.ConvertToDbModel(entity);
-            userDb.Id = next_id;
             await _usersCollection.InsertOneAsync(userDb);
-            return userDb.Id;
         }
 
 
-        public async Task<User?> GetByIdAsync(int id)
+        public async Task<User?> GetByIdAsync(Guid id)
         {
             var user = (await _usersCollection.FindAsync(u => u.Id == id)).FirstOrDefault();
             return user != null ? UserConverter.ConvertFromDbModel(user) : null;
@@ -50,7 +42,7 @@ namespace DataAccess.MongoDB.Repositories
         }
 
 
-        public async Task RemoveAsync(int id)
+        public async Task RemoveAsync(Guid id)
         {
             await _usersCollection.DeleteOneAsync(u => u.Id == id);
         }

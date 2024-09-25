@@ -28,14 +28,16 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void AddRecordOkTest()
         {
-            await _context.InsertMoqProjectMembers();
-            await _context.InsertMoqCategories();
-            await _context.InsertMoqRecords();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            var members = await _context.InsertMoqProjectMembers(users, projects);
+            var categories = await _context.InsertMoqCategories(projects);
+            await _context.InsertMoqRecords(users, categories);
 
-            var record = new Record(3, 1, 2, -200, "", new DateOnly(2023, 4, 7));
+            var record = new Record(Guid.NewGuid(), users[2].Id, projects[0].Id, categories[1].Id, -200, "", new DateOnly(2023, 4, 7));
 
             await _recordService.AddRecordAsync(record);
-            var newRecord = await _context._context.Records.FindAsync(5);
+            var newRecord = await _context._context.Records.FindAsync(record.Id);
 
             Assert.NotNull(newRecord);
             Assert.Equal(record.Sum, newRecord.Sum);
@@ -50,12 +52,14 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void GetRecordsByProjectIdOkTest()
         {
-            await _context.InsertMoqProjectMembers();
-            await _context.InsertMoqCategories();
-            await _context.InsertMoqRecords();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            var members = await _context.InsertMoqProjectMembers(users, projects);
+            var categories = await _context.InsertMoqCategories(projects);
+            await _context.InsertMoqRecords(users, categories);
 
-            var projectId = 1;
-            int? categoryId = null;
+            var projectId = projects[0].Id;
+            Guid? categoryId = null;
 
 
             var actualRecords = await _recordService.GetRecordsAsync(projectId, categoryId);
@@ -68,15 +72,17 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void GetRecordsByCategoryIdOkTest()
         {
-            await _context.InsertMoqProjectMembers();
-            await _context.InsertMoqCategories();
-            await _context.InsertMoqRecords();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            var members = await _context.InsertMoqProjectMembers(users, projects);
+            var categories = await _context.InsertMoqCategories(projects);
+            var records = await _context.InsertMoqRecords(users, categories);
 
-            var projectId = 1;
-            int? categoryId = 3;
+            var projectId = categories[2].ProjectId;
+            Guid categoryId = categories[2].Id;
 
             var actualRecords = await _recordService.GetRecordsAsync(projectId, categoryId);
-            var expectedRecord = new Record(1, 1, 1, 3, -500, "Textbook", DateOnly.FromDateTime(DateTime.Today).AddDays(-150));
+            var expectedRecord = records[0];
 
             Assert.Single(actualRecords);
             Assert.Equal(expectedRecord.Sum, actualRecords.First().Sum);
@@ -91,9 +97,13 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void RemoveRecordOkTest()
         {
-            await _context.InsertMoqRecords();
+            var users = await _context.InsertMoqUsers();
+            var projects = await _context.InsertMoqProjects();
+            var members = await _context.InsertMoqProjectMembers(users, projects);
+            var categories = await _context.InsertMoqCategories(projects);
+            var records = await _context.InsertMoqRecords(users, categories);
 
-            var recordId = 4;
+            var recordId = records[0].Id;
 
             await _recordService.RemoveRecordAsync(recordId);
             var doesRecordExist = await _context._context.Records.FindAsync(recordId);

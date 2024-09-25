@@ -56,10 +56,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             var users = new List<User>()
             {
-                new User(1, "ladybird", "redautumn", UserLevel.Free),
-                new User(2, "cherry", "blood", UserLevel.Gold),
-                new User(3, "nastyrat", "gypsy", UserLevel.Silver),
-                new User(4, "anorien", "12345", UserLevel.Gold)
+                new User(Guid.NewGuid(), "ladybird", "redautumn", UserLevel.Free),
+                new User(Guid.NewGuid(), "cherry", "blood", UserLevel.Gold),
+                new User(Guid.NewGuid(), "nastyrat", "gypsy", UserLevel.Silver),
+                new User(Guid.NewGuid(), "anorien", "12345", UserLevel.Gold)
             };
 
             foreach (var user in users)
