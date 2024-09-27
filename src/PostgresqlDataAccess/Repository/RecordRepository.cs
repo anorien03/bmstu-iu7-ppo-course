@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Linq.Expressions;
 using DataAccess.DatabaseContext;
@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Services.IRepository;
 using Services.Models;
 
-namespace DataAccess.Repository
+namespace DataAccess.Postgresql.Repository
 {
 	public class RecordRepository: IRecordRepository
     {
@@ -76,4 +76,3 @@ namespace DataAccess.Repository
         }
     }
 }
-

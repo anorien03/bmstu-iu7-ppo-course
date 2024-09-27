@@ -2,11 +2,10 @@
 using DataAccess.DatabaseContext;
 using DataAccess.DbModels;
 using DataAccess.DbModels.DbModelConverters;
-using DataAccess.Repository;
+using DataAccess.Postgresql.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Options;
-using PostgresqlDataAccess.Repository;
 using Services.Models;
 using Services.Models.Enums;
 using Record = Services.Models.Record;

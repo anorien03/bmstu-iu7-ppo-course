@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using DataAccess.DatabaseContext;
 using DataAccess.DbModels.DbModelConverters;
 using Microsoft.EntityFrameworkCore;
@@ -6,13 +6,13 @@ using Services.IRepository;
 using Services.Models;
 using Services.Models.Enums;
 
-namespace PostgresqlDataAccess.Repository
+namespace DataAccess.Postgresql.Repository
 {
-    public class ProjectMemberRepository : IProjectMemberRepository
-    {
+	public class ProjectMemberRepository: IProjectMemberRepository
+	{
         private readonly ApplicationContext _context;
         public ProjectMemberRepository(ApplicationContext context)
-        {
+		{
             _context = context;
         }
 
