@@ -7,10 +7,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="DatabaseContext\" />
     <None Remove="DbModels\" />
     <None Remove="DbModels\DbModelConverters\" />
     <None Remove="DatabaseContext\" />
     <None Remove="Repositories\" />
+    <None Remove="Postgresql\" />
+    <None Remove="Postgresql\Migrations\" />
+    <None Remove="Postgresql\DatabaseContext\" />
+    <None Remove="Postgresql\Repository\" />
+    <None Remove="MongoDB\" />
+    <None Remove="MongoDB\Repositories\" />
+    <None Remove="MongoDB\DatabaseContext\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DbModels\" />
@@ -32,6 +40,5 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="MongoDB.Driver" Version="2.29.0" />
   </ItemGroup>
 </Project>
