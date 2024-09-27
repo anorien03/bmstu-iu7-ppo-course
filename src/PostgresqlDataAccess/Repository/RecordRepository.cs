@@ -76,4 +76,3 @@ namespace DataAccess.Postgresql.Repository
         }
     }
 }
-

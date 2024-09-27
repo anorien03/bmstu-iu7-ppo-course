@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using DataAccess.DatabaseContext;
 using DataAccess.DbModels.DbModelConverters;
 using Microsoft.EntityFrameworkCore;

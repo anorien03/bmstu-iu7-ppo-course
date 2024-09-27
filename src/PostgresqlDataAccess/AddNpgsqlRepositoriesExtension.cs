@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using DataAccess.Postgresql.Repository;
 using Microsoft.Extensions.DependencyInjection;
 using Services.IRepository;
