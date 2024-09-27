@@ -7,17 +7,12 @@ namespace Services.Models
 {
     public class Project
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
         public string Name { get; set; }
 
 
-        public Project(string name)
-        {
-            Name = name;
-        }
-
-        public Project(int id, string name)
+        public Project(Guid id, string name)
         {
             Id = id;
             Name = name;
@@ -36,14 +31,14 @@ namespace Services.Models
 {
     public class ProjectDetailed
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
         public string Name { get; set; }
 
         public MemberStatus UserStatus { get; set; }
 
 
-        public ProjectDetailed(int id, string name, MemberStatus userStatus)
+        public ProjectDetailed(Guid id, string name, MemberStatus userStatus)
         {
             Id = id;
             Name = name;

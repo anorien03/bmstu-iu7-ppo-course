@@ -8,21 +8,18 @@ namespace DataAccess.DbModels
     [Table("projects")]
     public class ProjectDbModel
     {
+<<<<<<< HEAD
         [Key]
         [Column("id")]
         public int Id { get; set; }
+=======
+        [BsonId]
+        public Guid Id { get; set; }
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
-        [Column("name", TypeName = "varchar(64)")]
         public string Name { get; set; }
 
-
-        public List<UserDbModel>? Users { get; set; }
-        public List<ProjectMemberDbModel>? ProjectMembers { get; set; }
-        public List<CategoryDbModel>? Categories { get; set; }
-        public List<RecordDbModel>? Records { get; set; }
-
-
-        public ProjectDbModel(int id, string name)
+        public ProjectDbModel(Guid id, string name)
         {
             Id = id;
             Name = name;

@@ -16,9 +16,27 @@
     ]
   },
 
+<<<<<<< HEAD
 
   "ConnectionStrings": {
     "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
+=======
+  "App": {
+    "DbProvider": "MongoDb"
+  },
+
+  "Postgresql": {
+    "ConnectionStrings": {
+      "DefaultConnection": "Host=localhost;Port=5432;Database=FinanceAccDb;User Id=postgres;Password=postgres"
+    }
+  },
+
+  "MongoDb": {
+    "ConnectionStrings": {
+      "DefaultConnection": "mongodb://localhost:27017/"
+    },
+    "DatabaseName": "FinanceAccDb"
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
   }
 
 }

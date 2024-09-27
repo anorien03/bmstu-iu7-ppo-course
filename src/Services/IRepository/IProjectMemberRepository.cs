@@ -11,18 +11,18 @@ namespace Services.IRepository
 
         Task UpdateAsync(ProjectMember member);
 
-        Task RemoveAsync(int userId, int projectId);
+        Task RemoveAsync(Guid userId, Guid projectId);
 
-        Task RemoveRangeByProjectIdAsync(int projectId);
+        Task RemoveRangeByProjectIdAsync(Guid projectId);
 
 
-        Task<List<ProjectMember>> GetRangeByUserIdAsync(int userId);
+        Task<List<ProjectMember>> GetRangeByUserIdAsync(Guid userId);
 
-        Task<List<ProjectMember>> GetRangeByProjectIdAsync(int projectId);
+        Task<List<ProjectMember>> GetRangeByProjectIdAsync(Guid projectId);
 
-        Task<int> CountProjectsAsync(int userId, MemberStatus status);
+        Task<int> CountProjectsAsync(Guid userId, MemberStatus status);
 
-        Task<ProjectMember?> GetByIdAsync(int userId, int projectId);
+        Task<ProjectMember?> GetByIdAsync(Guid userId, Guid projectId);
     }
 }
 

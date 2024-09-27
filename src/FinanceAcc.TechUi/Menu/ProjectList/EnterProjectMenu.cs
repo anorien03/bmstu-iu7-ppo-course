@@ -30,9 +30,9 @@ namespace FinanceAcc.TechUi.Menu.ProjectList
 
             Console.Write("\nPlease, enter project's id from the list   ");
             var input = Console.ReadLine() ?? "";
-			var id = 0;
+            Guid id;
 
-            if (Int32.TryParse(input, out id))
+            if (Guid.TryParse(input, out id))
             {
                 var project = _projects.Find(p => p.Id == id);
                 if (project == null)

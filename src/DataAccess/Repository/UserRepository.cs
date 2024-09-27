@@ -16,16 +16,15 @@ namespace DataAccess.Repository
 		}
 
 
-        public async Task<int> AddAsync(User entity)
+        public async Task AddAsync(User entity)
         {
             var userDb = UserConverter.ConvertToDbModel(entity);
             await _context.Users.AddAsync(userDb);
             await _context.SaveChangesAsync();
-            return userDb.Id;
         }
 
 
-        public async Task<User?> GetByIdAsync(int id)
+        public async Task<User?> GetByIdAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
             return user != null ? UserConverter.ConvertFromDbModel(user) : null;
@@ -39,7 +38,7 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task RemoveAsync(int id)
+        public async Task RemoveAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
             if (user != null)

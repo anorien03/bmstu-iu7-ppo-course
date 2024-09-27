@@ -9,26 +9,23 @@ namespace DataAccess.DbModels
     [Table("users")]
     public class UserDbModel
     {
+<<<<<<< HEAD
         [Key]
         [Column("id")]
         public int Id { get; set; }
+=======
+        [BsonId]
+        public Guid Id { get; set; }
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
-        [Column("login", TypeName = "varchar(64)")]
         public string Login { get; set; }
 
-        [Column("password", TypeName = "varchar(128)")]
         public string Password { get; set; }
 
-        [Column("level")]
         public UserLevel Level { get; set; }
 
 
-        public List<ProjectDbModel>? Projects { get; set; }
-        public List<ProjectMemberDbModel>? ProjectMembers { get; set; }
-        public List<RecordDbModel>? Records { get; set; }
-
-
-        public UserDbModel(int id, string login, string password, UserLevel level)
+        public UserDbModel(Guid id, string login, string password, UserLevel level)
         {
             Id = id;
             Login = login;

@@ -9,6 +9,7 @@ using Moq;
 using Xunit;
 using Services.Models.Enums;
 using Microsoft.Extensions.Logging;
+using System.Security.Cryptography;
 
 namespace FinanceAcc.Tests.UnitTests.Services
 {
@@ -20,25 +21,33 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
         private readonly Mock<ILogger<ProjectService>> _mockLogger = new();
 
+        private List<User> _users;
+        private List<Project> _projects;
+        private List<ProjectMember> _members;
+
         public ProjectServiceUnitTests()
 		{
             _projectService = new ProjectService(_mockProjectRepository.Object, _mockProjectMemberRepository.Object, _mockUserRepository.Object, _mockLogger.Object);
+            _users = InitListOfUsers();
+            _projects = InitListOfProjects();
+            _members = InitListOfProjectMembers();
 		}
 
 
         [Fact]
         public async void DeleteProjectOkTest()
         {
+            List<User> users = CreateListOfUsers();
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
-            int userId = 2;
+            var projectId = projects[1].Id;
+            var userId = users[1].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.UserId == userId && m.ProjectId == projectId)!);
-            _mockProjectRepository.Setup(repo => repo.RemoveAsync(projectId)).Callback((int id) => projects.RemoveAll(x => x.Id == id));
-            _mockProjectMemberRepository.Setup(repo => repo.RemoveRangeByProjectIdAsync(projectId)).Callback((int id) => members.RemoveAll(x => x.ProjectId == id));
+            _mockProjectRepository.Setup(repo => repo.RemoveAsync(projectId)).Callback((Guid id) => projects.RemoveAll(x => x.Id == id));
+            _mockProjectMemberRepository.Setup(repo => repo.RemoveRangeByProjectIdAsync(projectId)).Callback((Guid id) => members.RemoveAll(x => x.ProjectId == id));
 
             await _projectService.DeleteProjectAsync(userId, projectId);
             var doesProjectExist = projects.Find(p => p.Id == projectId);
@@ -50,10 +59,12 @@ namespace FinanceAcc.Tests.UnitTests.Services
         [Fact]
         public async void DeleteProjectNotInvitedTest()
         {
+            List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 11;
-            var userId = 3;
+            var projectId = projects[4].Id;
+            var userId = users[2].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.UserId == userId && m.ProjectId == projectId)!);
@@ -67,10 +78,12 @@ namespace FinanceAcc.Tests.UnitTests.Services
         [Fact]
         public async void DeleteProjectAccessDeniedTest()
         {
+            List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 1;
-            var userId = 3;
+            var projectId = projects[0].Id;
+            var userId = users[2].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.UserId == userId && m.ProjectId == projectId)!);
@@ -89,18 +102,18 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var userId = 3;
+            var userId = users[2].Id;
 
             _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync(users.Find(u => u.Id == userId)!);
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByUserIdAsync(userId)).ReturnsAsync(members.FindAll(m => m.UserId == userId));
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             var actualProjects = await _projectService.GetProjectsByUserIdAsync(userId);
 
-            Assert.Equal(1, actualProjects[0].Id);
-            Assert.Equal(MemberStatus.Member, actualProjects[0].UserStatus);
-            Assert.Equal(3, actualProjects[1].Id);
-            Assert.Equal(MemberStatus.Admin, actualProjects[1].UserStatus);
+            Assert.Equal(projects[2].Id, actualProjects[0].Id);
+            Assert.Equal(MemberStatus.Admin, actualProjects[0].UserStatus);
+            Assert.Equal(projects[0].Id, actualProjects[1].Id);
+            Assert.Equal(MemberStatus.Member, actualProjects[1].UserStatus);
         }
 
 
@@ -108,7 +121,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void GetProjectsByUserIdUserNotFoundTest()
         {
             List<User> users = CreateListOfUsers();
-            var userId = 5;
+            var userId = Guid.NewGuid();
 
             _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync(users.Find(u => u.Id == userId)!);
 
@@ -124,7 +137,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
-            var userId = 3;
+            var userId = users[2].Id;
             members.RemoveAll(m => m.UserId == userId);
 
             _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync(users.Find(u => u.Id == userId)!);
@@ -143,18 +156,18 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
 
-            _mockUserRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => users.Find(u => u.Id == id)!);
+            _mockUserRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => users.Find(u => u.Id == id)!);
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
                     m.ProjectId == projectId));
             _mockProjectRepository.Setup(repo => repo.GetByIdAsync(projectId)).ReturnsAsync(projects.Find(p => p.Id == projectId)!);
 
             var actualUsers = await _projectService.GetUsersByProjectIdAsync(projectId);
 
-            Assert.Equal(1, actualUsers[0].Id);
+            Assert.Equal(users[0].Id, actualUsers[0].Id);
             Assert.Equal("ladybird", actualUsers[0].Login);
-            Assert.Equal(2, actualUsers[1].Id);
+            Assert.Equal(users[1].Id, actualUsers[1].Id);
             Assert.Equal("cherry", actualUsers[1].Login);
         }
 
@@ -165,7 +178,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<User> users = CreateListOfUsers();
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
-            var projectId = 2;
+            var projectId = projects[1].Id;
             members.RemoveAll(m => m.ProjectId == projectId);
 
             _mockProjectMemberRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(members.FindAll(m =>
@@ -185,7 +198,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 5;
+            var projectId = Guid.NewGuid();
 
             _mockProjectRepository.Setup(repo => repo.GetByIdAsync(projectId)).ReturnsAsync(projects.Find(p => p.Id == projectId)!);
 
@@ -202,11 +215,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 1;
-            var userId = 2;
+            var projectId = projects[0].Id;
+            var userId = users[1].Id;
             var expectedMember = new ProjectMember(userId, projectId, MemberStatus.Invited);
 
-            _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync((int id) => users.Find(u => u.Id == id)!);
+            _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync((Guid id) => users.Find(u => u.Id == id)!);
             _mockProjectRepository.Setup(repo => repo.GetByIdAsync(projectId)).ReturnsAsync(projects.Find(p => p.Id == projectId)!);
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == projectId && m.UserId == userId)!);
@@ -229,11 +242,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
-            var userId = 1;
+            var projectId = projects[1].Id;
+            var userId = users[0].Id;
             var expectedMember = new ProjectMember(userId, projectId, MemberStatus.Invited);
 
-            _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync((int id) => users.Find(u => u.Id == id)!);
+            _mockUserRepository.Setup(repo => repo.GetByIdAsync(userId)).ReturnsAsync((Guid id) => users.Find(u => u.Id == id)!);
             _mockProjectRepository.Setup(repo => repo.GetByIdAsync(projectId)).ReturnsAsync(projects.Find(p => p.Id == projectId)!);
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(userId, projectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == projectId && m.UserId == userId)!);
@@ -249,9 +262,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void AcceptInvitingNotInvitedTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 1;
+            var projectId = projects[0].Id;
             var user = users[1];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -267,9 +281,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void AcceptInvitingAlreadyJoinedTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
             var user = users[0];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -285,14 +300,15 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RefuseInvitingOkTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 11;
+            var projectId = projects[4].Id;
             var user = users[0];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == projectId && m.UserId == user.Id)!);
-            _mockProjectMemberRepository.Setup(repo => repo.RemoveAsync(user.Id, projectId)).Callback((int uId, int prId) =>
+            _mockProjectMemberRepository.Setup(repo => repo.RemoveAsync(user.Id, projectId)).Callback((Guid uId, Guid prId) =>
                     members.RemoveAll(m => m.UserId == uId && m.ProjectId == prId));
 
             await _projectService.RefuseInvitingAsync(user.Id, projectId);
@@ -306,9 +322,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RefuseInvitingNotInvitedTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
             var user = users[0];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -324,9 +341,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RefuseInvitingAlreadyJoinedTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 11;
+            var projectId = projects[4].Id;
             var user = users[1];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -342,14 +360,15 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RemoveUserFromProjectOkTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
             var user = users[0];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
                     m.ProjectId == projectId && m.UserId == user.Id)!);
-            _mockProjectMemberRepository.Setup(repo => repo.RemoveAsync(user.Id, projectId)).Callback((int uId, int prId) =>
+            _mockProjectMemberRepository.Setup(repo => repo.RemoveAsync(user.Id, projectId)).Callback((Guid uId, Guid prId) =>
                     members.RemoveAll(m => m.UserId == uId && m.ProjectId == prId));
 
             await _projectService.RemoveUserFromProjectAsync(user.Id, projectId);
@@ -363,9 +382,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RemoveUserFromProjectNotInvitedTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 11;
+            var projectId = projects[4].Id;
             var user = users[1];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -381,9 +401,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         public async void RemoveUserFromProjectAdminTest()
         {
             List<User> users = CreateListOfUsers();
+            List<Project> projects = CreateListOfProjects();
             List<ProjectMember> members = CreateListOfProjectMembers();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
             var user = users[1];
 
             _mockProjectMemberRepository.Setup(repo => repo.GetByIdAsync(user.Id, projectId)).ReturnsAsync(members.Find(m =>
@@ -395,27 +416,61 @@ namespace FinanceAcc.Tests.UnitTests.Services
         }
 
 
-        public List<User> CreateListOfUsers()
+        public List<User> InitListOfUsers()
         {
             return new List<User>()
             {
-                new User(1, "ladybird", "redautumn", UserLevel.Free),
-                new User(2, "cherry", "blood", UserLevel.Gold),
-                new User(3, "nastyrat", "gypsy", UserLevel.Silver),
-                new User(4, "anorien", "12345", UserLevel.Gold)
+                new User(Guid.NewGuid(), "ladybird", "redautumn", UserLevel.Free),
+                new User(Guid.NewGuid(), "cherry", "blood", UserLevel.Gold),
+                new User(Guid.NewGuid(), "nastyrat", "gypsy", UserLevel.Silver),
+                new User(Guid.NewGuid(), "anorien", "12345", UserLevel.Gold)
             };
         }
 
+        public List<User> CreateListOfUsers()
+        {
+            return _users;
+        }
 
-        public List<Project> CreateListOfProjects()
+
+
+
+        public List<Project> InitListOfProjects()
         {
             return new List<Project>()
             {
-                new Project(1, "Goblin"),
-                new Project(2, "vendetta"),
-                new Project(3, "humus"),
-                new Project(10, "victor"),
-                new Project(11, "hulio")
+                new Project(Guid.NewGuid(), "Goblin"),
+                new Project(Guid.NewGuid(), "vendetta"),
+                new Project(Guid.NewGuid(), "humus"),
+                new Project(Guid.NewGuid(), "victor"),
+                new Project(Guid.NewGuid(), "hulio")
+            };
+        }
+
+        public List<Project> CreateListOfProjects()
+        {
+            return _projects;
+
+        }
+
+
+        public List<ProjectMember> InitListOfProjectMembers()
+        {
+            var users = CreateListOfUsers();
+            var projects = CreateListOfProjects();
+            return new List<ProjectMember>()
+            {
+                new ProjectMember(users[0].Id, projects[0].Id, MemberStatus.Admin),
+                new ProjectMember(users[0].Id, projects[1].Id, MemberStatus.Member),
+                new ProjectMember(users[0].Id, projects[3].Id, MemberStatus.Member),
+                new ProjectMember(users[0].Id, projects[4].Id, MemberStatus.Invited),
+
+                new ProjectMember(users[1].Id, projects[2].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[1].Id, MemberStatus.Admin),
+
+                new ProjectMember(users[2].Id, projects[2].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[0].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[1].Id, MemberStatus.Invited),
             };
 
         }
@@ -423,19 +478,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
         public List<ProjectMember> CreateListOfProjectMembers()
         {
-            return new List<ProjectMember>()
-            {
-                new ProjectMember(1, 1, MemberStatus.Admin),
-                new ProjectMember(1, 2, MemberStatus.Member),
-                new ProjectMember(2, 2, MemberStatus.Admin),
-                new ProjectMember(2, 3, MemberStatus.Member),
-                new ProjectMember(3, 1, MemberStatus.Member),
-                new ProjectMember(3, 3, MemberStatus.Admin),
-                new ProjectMember(3, 2, MemberStatus.Invited),
-                new ProjectMember(1, 3, MemberStatus.Member),
-                new ProjectMember(1, 10, MemberStatus.Member),
-                new ProjectMember(1, 11, MemberStatus.Invited)
-            };
+            return _members;
 
         }
     }

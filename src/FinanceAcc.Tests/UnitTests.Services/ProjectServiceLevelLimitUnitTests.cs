@@ -18,9 +18,16 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
         private readonly Mock<ILogger<ProjectService>> _mockLogger = new();
 
+        private List<User> _users;
+        private List<Project> _projects;
+        private List<ProjectMember> _members;
+
         public ProjectServiceLevelLimitUnitTests()
         {
             _projectService = new ProjectService(_mockProjectRepository.Object, _mockProjectMemberRepository.Object, _mockUserRepository.Object, _mockLogger.Object);
+            _users = InitListOfUsers();
+            _projects = InitListOfProjects();
+            _members = InitListOfProjectMembers();
         }
 
 
@@ -32,12 +39,12 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
 
             var user = users[0];
-            var newProject = new Project(30, "King");
+            var newProject = new Project(Guid.NewGuid(), "King");
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p);return p.Id; });
+            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).Callback((Project p) => projects.Add(p));
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();
@@ -58,8 +65,8 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
 
             var user = users[0];
-            members.Add(new ProjectMember(user.Id, 31, MemberStatus.Admin));
-            var newProject = new Project(30, "King");
+            members.Add(new ProjectMember(user.Id, projects[21].Id, MemberStatus.Admin));
+            var newProject = new Project(Guid.NewGuid(), "King");
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
@@ -78,12 +85,12 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
 
             var user = users[1];
-            var newProject = new Project(30, "King");
+            var newProject = new Project(Guid.NewGuid(), "King");
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p); return p.Id; });
+            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).Callback((Project p) => projects.Add(p));
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();
@@ -104,8 +111,8 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
 
             var user = users[1];
-            members.Add(new ProjectMember(user.Id, 31, MemberStatus.Admin));
-            var newProject = new Project(30, "King");
+            members.Add(new ProjectMember(user.Id, projects[21].Id, MemberStatus.Admin));
+            var newProject = new Project(Guid.NewGuid(), "King");
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
@@ -124,13 +131,13 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<ProjectMember> members = CreateListOfProjectMembers();
 
             var user = users[2];
-            members.Add(new ProjectMember(user.Id, 31, MemberStatus.Admin));
-            var newProject = new Project(30, "King");
+            members.Add(new ProjectMember(user.Id, projects[21].Id, MemberStatus.Admin));
+            var newProject = new Project(Guid.NewGuid(), "King");
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Admin)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id & u.Status == MemberStatus.Admin));
             _mockProjectMemberRepository.Setup(repo => repo.AddAsync(It.IsAny<ProjectMember>())).Callback((ProjectMember m) => members.Add(m));
-            _mockProjectRepository.Setup(repo => repo.AddAsync(newProject)).ReturnsAsync((Project p) => { projects.Add(p); return p.Id; });
+            _mockProjectRepository.Setup(repo => repo.AddAsync(It.IsAny<Project>())).Callback((Project p) => projects.Add(p));
 
             await _projectService.CreateProjectAsync(user, newProject);
             var actualProject = projects.Last();
@@ -148,9 +155,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Project> projects = CreateListOfProjects();
 
             var user = users[0];
-            var projectId = 4;
+            var projectId = projects[3].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Member)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id && u.Status == MemberStatus.Member));
@@ -171,10 +179,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Project> projects = CreateListOfProjects();
 
             var user = users[0];
             members[2].Status = MemberStatus.Member;
-            var projectId = 5;
+            var projectId = projects[4].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Member)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id && u.Status == MemberStatus.Member));
@@ -194,9 +203,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Project> projects = CreateListOfProjects();
 
             var user = users[1];
-            var projectId = 10;
+            var projectId = projects[9].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Member)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id && u.Status == MemberStatus.Member));
@@ -217,10 +227,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Project> projects = CreateListOfProjects();
 
             var user = users[1];
-            (members.Find(m => m.ProjectId == 10 && m.UserId == user.Id) ?? members.First()).Status = MemberStatus.Member;
-            var projectId = 11;
+            (members.Find(m => m.ProjectId == projects[9].Id && m.UserId == user.Id) ?? members.First()).Status = MemberStatus.Member;
+            var projectId = projects[10].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Member)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id && u.Status == MemberStatus.Member));
@@ -240,10 +251,11 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<User> users = CreateListOfUsers();
             List<ProjectMember> members = CreateListOfProjectMembers();
+            List<Project> projects = CreateListOfProjects();
 
             var user = users[2];
-            (members.Find(m => m.ProjectId == 20 && m.UserId == user.Id) ?? members.First()).Status = MemberStatus.Member;
-            var projectId = 21;
+            (members.Find(m => m.ProjectId == projects[19].Id && m.UserId == user.Id) ?? members.First()).Status = MemberStatus.Member;
+            var projectId = projects[20].Id;
 
             _mockProjectMemberRepository.Setup(repo => repo.CountProjectsAsync(user.Id, MemberStatus.Member)).ReturnsAsync(members.Count(u =>
                     u.UserId == user.Id && u.Status == MemberStatus.Member));
@@ -259,90 +271,109 @@ namespace FinanceAcc.Tests.UnitTests.Services
         }
 
 
-        public List<User> CreateListOfUsers()
+        public List<User> InitListOfUsers()
         {
             return new List<User>()
             {
-                new User(1, "ladybird", "redautumn", UserLevel.Free),
-                new User(2, "nastyrat", "gypsy", UserLevel.Silver),
-                new User(3, "cherry", "blood", UserLevel.Gold),
+                new User(Guid.NewGuid(), "ladybird", "redautumn", UserLevel.Free),
+                new User(Guid.NewGuid(), "nastyrat", "gypsy", UserLevel.Silver),
+                new User(Guid.NewGuid(), "cherry", "blood", UserLevel.Gold),
             };
         }
 
+        public List<User> CreateListOfUsers()
+        {
+            return _users;
+        }
 
-        public List<Project> CreateListOfProjects()
+
+
+        public List<Project> InitListOfProjects()
         {
             return new List<Project>()
             {
-                new Project(1, "Goblin"),
-                new Project(2, "vendetta"),
-                new Project(3, "humus"),
-                new Project(4, "victor"),
-                new Project(5, "hulio1"),
-                new Project(6, "hulio2"),
-                new Project(7, "hulio3"),
-                new Project(8, "hulio4"),
-                new Project(9, "hulio5"),
-                new Project(10, "hulio6"),
-                new Project(11, "hulio7"),
-                new Project(12, "hulio8"),
-                new Project(13, "hulio9"),
-                new Project(14, "hulio10"),
-                new Project(15, "hulio11"),
-                new Project(16, "hulio12"),
-                new Project(17, "hulio13"),
-                new Project(18, "hulio14"),
-                new Project(19, "hulio15"),
-                new Project(20, "hulio16"),
-                new Project(21, "hulio17"),
-                new Project(31, "hulio18")
+                new Project(Guid.NewGuid(), "Goblin"),
+                new Project(Guid.NewGuid(), "vendetta"),
+                new Project(Guid.NewGuid(), "humus"),
+                new Project(Guid.NewGuid(), "victor"),
+                new Project(Guid.NewGuid(), "hulio1"),
+                new Project(Guid.NewGuid(), "hulio2"),
+                new Project(Guid.NewGuid(), "hulio3"),
+                new Project(Guid.NewGuid(), "hulio4"),
+                new Project(Guid.NewGuid(), "hulio5"),
+                new Project(Guid.NewGuid(), "hulio6"),
+                new Project(Guid.NewGuid(), "hulio7"),
+                new Project(Guid.NewGuid(), "hulio8"),
+                new Project(Guid.NewGuid(), "hulio9"),
+                new Project(Guid.NewGuid(), "hulio10"),
+                new Project(Guid.NewGuid(), "hulio11"),
+                new Project(Guid.NewGuid(), "hulio12"),
+                new Project(Guid.NewGuid(), "hulio13"),
+                new Project(Guid.NewGuid(), "hulio14"),
+                new Project(Guid.NewGuid(), "hulio15"),
+                new Project(Guid.NewGuid(), "hulio16"),
+                new Project(Guid.NewGuid(), "hulio17"),
+                new Project(Guid.NewGuid(), "hulio18")
             };
 
         }
 
+        public List<Project> CreateListOfProjects()
+        {
+            return _projects;
+
+        }
+
+
+        public List<ProjectMember> InitListOfProjectMembers()
+        {
+            var users = CreateListOfUsers();
+            var projects = CreateListOfProjects();
+            return new List<ProjectMember>()
+            {
+                new ProjectMember(users[0].Id, projects[0].Id, MemberStatus.Member),
+                new ProjectMember(users[0].Id, projects[1].Id, MemberStatus.Member),
+                new ProjectMember(users[0].Id, projects[3].Id, MemberStatus.Invited),
+                new ProjectMember(users[0].Id, projects[4].Id, MemberStatus.Invited),
+
+                new ProjectMember(users[1].Id, projects[0].Id, MemberStatus.Admin),
+                new ProjectMember(users[1].Id, projects[1].Id, MemberStatus.Admin),
+                new ProjectMember(users[1].Id, projects[2].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[3].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[4].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[5].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[6].Id, MemberStatus.Member),
+                new ProjectMember(users[1].Id, projects[9].Id, MemberStatus.Invited),
+                new ProjectMember(users[1].Id, projects[10].Id, MemberStatus.Invited),
+
+                new ProjectMember(users[2].Id, projects[2].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[3].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[4].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[5].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[6].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[7].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[8].Id, MemberStatus.Admin),
+                new ProjectMember(users[2].Id, projects[0].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[1].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[9].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[10].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[11].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[12].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[13].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[14].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[15].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[16].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[17].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[18].Id, MemberStatus.Member),
+                new ProjectMember(users[2].Id, projects[19].Id, MemberStatus.Invited),
+                new ProjectMember(users[2].Id, projects[20].Id, MemberStatus.Invited)
+            };
+
+        }
 
         public List<ProjectMember> CreateListOfProjectMembers()
         {
-            return new List<ProjectMember>()
-            {
-                new ProjectMember(1, 1, MemberStatus.Member),
-                new ProjectMember(1, 2, MemberStatus.Member),
-                new ProjectMember(1, 4, MemberStatus.Invited),
-                new ProjectMember(1, 5, MemberStatus.Invited),
-
-                new ProjectMember(2, 1, MemberStatus.Admin),
-                new ProjectMember(2, 2, MemberStatus.Admin),
-                new ProjectMember(2, 3, MemberStatus.Member),
-                new ProjectMember(2, 4, MemberStatus.Member),
-                new ProjectMember(2, 5, MemberStatus.Member),
-                new ProjectMember(2, 6, MemberStatus.Member),
-                new ProjectMember(2, 7, MemberStatus.Member),
-                new ProjectMember(2, 10, MemberStatus.Invited),
-                new ProjectMember(2, 11, MemberStatus.Invited),
-
-                new ProjectMember(3, 3, MemberStatus.Admin),
-                new ProjectMember(3, 4, MemberStatus.Admin),
-                new ProjectMember(3, 5, MemberStatus.Admin),
-                new ProjectMember(3, 6, MemberStatus.Admin),
-                new ProjectMember(3, 7, MemberStatus.Admin),
-                new ProjectMember(3, 8, MemberStatus.Admin),
-                new ProjectMember(3, 9, MemberStatus.Admin),
-                new ProjectMember(3, 1, MemberStatus.Member),
-                new ProjectMember(3, 2, MemberStatus.Member),
-                new ProjectMember(3, 10, MemberStatus.Member),
-                new ProjectMember(3, 11, MemberStatus.Member),
-                new ProjectMember(3, 12, MemberStatus.Member),
-                new ProjectMember(3, 13, MemberStatus.Member),
-                new ProjectMember(3, 14, MemberStatus.Member),
-                new ProjectMember(3, 15, MemberStatus.Member),
-                new ProjectMember(3, 16, MemberStatus.Member),
-                new ProjectMember(3, 17, MemberStatus.Member),
-                new ProjectMember(3, 18, MemberStatus.Member),
-                new ProjectMember(3, 19, MemberStatus.Member),
-                new ProjectMember(3, 20, MemberStatus.Invited),
-                new ProjectMember(3, 21, MemberStatus.Invited)
-            };
-
+            return _members;
         }
     }
 }

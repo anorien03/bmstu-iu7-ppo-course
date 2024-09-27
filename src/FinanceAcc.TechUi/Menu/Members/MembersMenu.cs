@@ -11,7 +11,7 @@ namespace FinanceAcc.TechUi.Members
     {
         ServiceProviderExtension _serviceProviderExtension;
         private readonly ProjectDetailed _project;
-        private readonly Dictionary<int, User> _members;
+        private readonly Dictionary<Guid, User> _members;
         private readonly User _user;
 
         protected override Dictionary<int, MenuItem> Menu => new Dictionary<int, MenuItem> {
@@ -20,7 +20,7 @@ namespace FinanceAcc.TechUi.Members
             { 3, new MenuItem("Exit") } };
 
 
-        public MembersMenu(ServiceProviderExtension serviceProviderExtension, ProjectDetailed project, Dictionary<int, User> members, User user)
+        public MembersMenu(ServiceProviderExtension serviceProviderExtension, ProjectDetailed project, Dictionary<Guid, User> members, User user)
         {
             _serviceProviderExtension = serviceProviderExtension;
             _project = project;
@@ -42,7 +42,7 @@ namespace FinanceAcc.TechUi.Members
                 }
                 Console.Clear();
                 Console.WriteLine("\nMembers: \n");
-                foreach (KeyValuePair<int, User> member in _members)
+                foreach (KeyValuePair<Guid, User> member in _members)
                 {
                     Console.WriteLine($"User: {member.Value.Id} - {member.Value.Login}");
                 }

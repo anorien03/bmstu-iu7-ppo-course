@@ -19,16 +19,15 @@ namespace DataAccess.Repository
 		}
 
 
-        public async Task<int> AddAsync(Record entity)
+        public async Task AddAsync(Record entity)
         {
             var recordDb = RecordConverter.ConvertToDbModel(entity);
             await _context.Records.AddAsync(recordDb);
             await _context.SaveChangesAsync();
-            return recordDb.Id;
         }
 
 
-        public async Task<List<Record>> GetByCategoryIdAsync(int categoryId)
+        public async Task<List<Record>> GetByCategoryIdAsync(Guid categoryId)
         {
             return await _context.Records.Where(u => u.CategoryId == categoryId)
             .Select(u => RecordConverter.ConvertFromDbModel(u))
@@ -36,14 +35,14 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task<Record?> GetByIdAsync(int recordId)
+        public async Task<Record?> GetByIdAsync(Guid recordId)
         {
             var record = await _context.Records.FindAsync(recordId);
             return record != null ? RecordConverter.ConvertFromDbModel(record) : null;
         }
 
 
-        public async Task<List<Record>> GetByProjectIdAsync(int projectId)
+        public async Task<List<Record>> GetByProjectIdAsync(Guid projectId)
         {
             return await _context.Records.Where(u => u.ProjectId == projectId)
             .Select(u => RecordConverter.ConvertFromDbModel(u))
@@ -51,7 +50,7 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task RemoveAsync(int id)
+        public async Task RemoveAsync(Guid id)
         {
             var record = await _context.Records.FindAsync(id);
             if (record != null) {

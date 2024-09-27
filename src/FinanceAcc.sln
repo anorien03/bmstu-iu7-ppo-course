@@ -7,11 +7,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceAcc", "FinanceAcc\Fi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceAcc.Tests", "FinanceAcc.Tests\FinanceAcc.Tests.csproj", "{927C02BB-BAD4-4BBB-8725-297FB1D599E4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{BCE78824-8B46-407D-87AD-F90156D073B3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MongoDbDataAccess", "DataAccess\MongoDbDataAccess.csproj", "{BCE78824-8B46-407D-87AD-F90156D073B3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Services", "Services\Services.csproj", "{8D5D35BF-2709-42C9-BAFE-053503434EC5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceAcc.TechUi", "FinanceAcc.TechUi\FinanceAcc.TechUi.csproj", "{AC5262A4-4BD9-4170-B577-CAC8853FAA05}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostgresqlDataAccess", "PostgresqlDataAccess\PostgresqlDataAccess.csproj", "{8295A53D-9A29-4211-81AB-4E9DC39216A3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{AC5262A4-4BD9-4170-B577-CAC8853FAA05}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AC5262A4-4BD9-4170-B577-CAC8853FAA05}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AC5262A4-4BD9-4170-B577-CAC8853FAA05}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8295A53D-9A29-4211-81AB-4E9DC39216A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8295A53D-9A29-4211-81AB-4E9DC39216A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8295A53D-9A29-4211-81AB-4E9DC39216A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8295A53D-9A29-4211-81AB-4E9DC39216A3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

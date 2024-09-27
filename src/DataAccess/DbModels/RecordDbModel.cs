@@ -7,38 +7,27 @@ namespace DataAccess.DbModels
     [Table("records")]
     public class RecordDbModel
     {
+<<<<<<< HEAD
         [Key]
         [Column("id")]
         public int Id { get; set; }
+=======
+        [BsonId]
+        public Guid Id { get; set; }
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
-        [ForeignKey("User")]
-        [Column("user_id")]
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
+        public Guid ProjectId { get; set; }
+        public Guid CategoryId { get; set; }
 
-        [ForeignKey("Project")]
-        [Column("project_id")]
-        public int ProjectId { get; set; }
-
-        [ForeignKey("Category")]
-        [Column("category_id")]
-        public int CategoryId { get; set; }
-
-        [Column("sum")]
         public int Sum { get; set; }
 
-        [Column("note", TypeName = "varchar(128)")]
         public string? Note { get; set; }
 
-        [Column("date")]
         public DateOnly Date { get; set; }
 
 
-        public UserDbModel? User { get; set; }
-        public ProjectDbModel? Project { get; set; }
-        public CategoryDbModel? Category { get; set; }
-
-
-        public RecordDbModel(int id, int userId, int projectId, int categoryId, int sum, string? note, DateOnly date)
+        public RecordDbModel(Guid id, Guid userId, Guid projectId, Guid categoryId, int sum, string? note, DateOnly date)
         {
             Id = id;
             UserId = userId;

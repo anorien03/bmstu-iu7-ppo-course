@@ -5,9 +5,9 @@ namespace Services.IService
 {
 	public interface ICategoryService
 	{
-		Task<List<Category>> GetCategoriesByProjectIdAsync(int projectId);
+		Task<List<Category>> GetCategoriesByProjectIdAsync(Guid projectId);
 
-		Task AddCategoriesToProjectAsync(int projectId);
+		Task AddCategoriesToProjectAsync(Guid projectId);
 
     }
 }

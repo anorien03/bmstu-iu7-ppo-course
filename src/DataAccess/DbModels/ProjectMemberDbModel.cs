@@ -7,21 +7,22 @@ namespace DataAccess.DbModels
     [Table("project_members")]
     public class ProjectMemberDbModel
     {
+<<<<<<< HEAD
         [Column("user_id")]
         public int UserId { get; set; }
+=======
+        [BsonId]
+        public Guid Id { get; set; }
 
-        [Column("project_id")]
-        public int ProjectId { get; set; }
+        public Guid UserId { get; set; }
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
-        [Column("status")]
+        public Guid ProjectId { get; set; }
+
         public MemberStatus Status { get; set; }
 
 
-        public UserDbModel? User { get; set; }
-        public ProjectDbModel? Project { get; set; }
-
-
-        public ProjectMemberDbModel(int userId, int projectId, MemberStatus status)
+        public ProjectMemberDbModel(Guid userId, Guid projectId, MemberStatus status)
         {
             UserId = userId;
             ProjectId = projectId;

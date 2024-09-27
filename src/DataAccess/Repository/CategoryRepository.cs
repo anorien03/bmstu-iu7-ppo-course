@@ -24,14 +24,14 @@ namespace DataAccess.Repository
         }
 
 
-        public async Task<Category?> GetByIdAsync(int categoryId)
+        public async Task<Category?> GetByIdAsync(Guid categoryId)
         {
             var category = await _context.Categories.FindAsync(categoryId);
             return category != null ? CategoryConverter.ConvertFromDbModel(category) : null;
         }
 
 
-        public async Task<List<Category>> GetRangeByProjectIdAsync(int projectId)
+        public async Task<List<Category>> GetRangeByProjectIdAsync(Guid projectId)
         {
             return await _context.Categories.Where(u => u.ProjectId == projectId)
             .Select(u => CategoryConverter.ConvertFromDbModel(u))

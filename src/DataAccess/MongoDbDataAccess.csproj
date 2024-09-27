@@ -10,13 +10,23 @@
     <None Remove="DatabaseContext\" />
     <None Remove="DbModels\" />
     <None Remove="DbModels\DbModelConverters\" />
+<<<<<<< HEAD:src/DataAccess/DataAccess.csproj
     <None Remove="Repository\" />
+=======
+    <None Remove="DatabaseContext\" />
+    <None Remove="Repositories\" />
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json):src/DataAccess/MongoDbDataAccess.csproj
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DatabaseContext\" />
     <Folder Include="DbModels\" />
     <Folder Include="DbModels\DbModelConverters\" />
+<<<<<<< HEAD:src/DataAccess/DataAccess.csproj
     <Folder Include="Repository\" />
+=======
+    <Folder Include="DatabaseContext\" />
+    <Folder Include="Repositories\" />
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json):src/DataAccess/MongoDbDataAccess.csproj
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Services\Services.csproj" />

@@ -5,13 +5,13 @@ namespace Services.Models
 {
 	public class Record
 	{
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
 
-        public int ProjectId { get; set; }
+        public Guid ProjectId { get; set; }
 
-        public int CategoryId { get; set; }
+        public Guid CategoryId { get; set; }
 
         public int Sum { get; set; }
 
@@ -20,7 +20,7 @@ namespace Services.Models
         public DateOnly Date { get; set; }
 
 
-        public Record(int id, int userId, int projectId, int categoryId, int sum, string? note, DateOnly date)
+        public Record(Guid id, Guid userId, Guid projectId, Guid categoryId, int sum, string? note, DateOnly date)
         {
             Id = id;
             UserId = userId;
@@ -31,15 +31,5 @@ namespace Services.Models
             Date = date;
         }
 
-
-        public Record(int userId, int projectId, int categoryId, int sum, string? note, DateOnly date)
-        {
-            UserId = userId;
-            ProjectId = projectId;
-            CategoryId = categoryId;
-            Sum = sum;
-            Note = note;
-            Date = date;
-        }
     }
 }

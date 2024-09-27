@@ -31,7 +31,7 @@ namespace FinanceAcc.TechUi.Menu.ProjectList
             {
                 try
                 {
-                    var project = new Project(name);
+                    var project = new Project(Guid.NewGuid(), name);
                     var projectId = await _serviceProviderExtension.GetProjectService().CreateProjectAsync(_user, project);
                     await _serviceProviderExtension.GetCategoryService().AddCategoriesToProjectAsync(projectId);
                     return;

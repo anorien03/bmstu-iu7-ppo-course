@@ -50,8 +50,8 @@ namespace Services.Services
             }
 
             user.SetPassword(password);
-            var newUserId = await _userRepository.AddAsync(user);
-            _logger.LogInformation($"User with id {newUserId} has registered");
+            await _userRepository.AddAsync(user);
+            _logger.LogInformation($"User with id {user.Id} has registered");
 
         }
     }

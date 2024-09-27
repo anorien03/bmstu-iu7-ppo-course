@@ -5,21 +5,21 @@ namespace Services.IService
 {
 	public interface IProjectService
 	{
-        Task<List<ProjectDetailed>> GetProjectsByUserIdAsync(int userId);
+        Task<List<ProjectDetailed>> GetProjectsByUserIdAsync(Guid userId);
 
-        Task<List<User>> GetUsersByProjectIdAsync(int projectId);
+        Task<List<User>> GetUsersByProjectIdAsync(Guid projectId);
 
-        Task<int> CreateProjectAsync(User user, Project project);
+        Task<Guid> CreateProjectAsync(User user, Project project);
 
-        Task DeleteProjectAsync(int userId, int projectId);
+        Task DeleteProjectAsync(Guid userId, Guid projectId);
 
-        Task InviteUserAsync(int userId, int projectId);
+        Task InviteUserAsync(Guid userId, Guid projectId);
 
-        Task AcceptInvitingAsync(User user, int projectId);
+        Task AcceptInvitingAsync(User user, Guid projectId);
 
-        Task RefuseInvitingAsync(int userId, int projectId);
+        Task RefuseInvitingAsync(Guid userId, Guid projectId);
 
-        Task RemoveUserFromProjectAsync(int userId, int projectId);
+        Task RemoveUserFromProjectAsync(Guid userId, Guid projectId);
     }
 }
 

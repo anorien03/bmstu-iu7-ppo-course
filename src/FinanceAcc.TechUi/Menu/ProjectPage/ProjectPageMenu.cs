@@ -16,8 +16,8 @@ namespace FinanceAcc.TechUi.Menu.ProjectPage
         ServiceProviderExtension _serviceProviderExtension;
         private readonly User _user;
         private readonly ProjectDetailed _project;
-        private Dictionary<int, User> _members = new Dictionary<int, User>();
-        private Dictionary<int, Category> _categories = new Dictionary<int, Category>();
+        private Dictionary<Guid, User> _members = new Dictionary<Guid, User>();
+        private Dictionary<Guid, Category> _categories = new Dictionary<Guid, Category>();
         private List<Record> _records = new List<Record>();
 
         public ProjectPageMenu(ServiceProviderExtension serviceProviderExtension, User user, ProjectDetailed project)

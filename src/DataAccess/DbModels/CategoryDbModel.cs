@@ -7,23 +7,21 @@ namespace DataAccess.DbModels
     [Table("categories")]
     public class CategoryDbModel
     {
+<<<<<<< HEAD
         [Key]
         [Column("id")]
         public int Id { get; set; }
+=======
+        [BsonId]
+        public Guid Id { get; set; }
+>>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
-        [ForeignKey("Project")]
-        [Column("project_id")]
-        public int ProjectId { get; set; }
+        public Guid ProjectId { get; set; }
 
-        [Column("name", TypeName = "varchar(64)")]
         public string Name { get; set; }
 
 
-        public ProjectDbModel? Project { get; set; }
-        public List<RecordDbModel>? Records { get; set; }
-
-
-        public CategoryDbModel(int id, int projectId, string name)
+        public CategoryDbModel(Guid id, Guid projectId, string name)
         {
             Id = id;
             ProjectId = projectId;

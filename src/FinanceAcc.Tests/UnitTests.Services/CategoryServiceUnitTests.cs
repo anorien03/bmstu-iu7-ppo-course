@@ -16,10 +16,15 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<ICategoryRepository> _mockCategoryRepository = new();
         private readonly Mock<ILogger<CategoryService>> _mockLogger = new();
 
+        private List<Project> _projects;
+        private List<Category> _categories;
+
         public CategoryServiceUnitTests()
 		{
 			_categoryService = new CategoryService(_mockCategoryRepository.Object, _mockProjectRepository.Object, _mockLogger.Object);
-		}
+            _projects = InitListOfProjects();
+            _categories = InitListOfCategories();
+        }
 
 
         [Fact]
@@ -28,10 +33,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<Category> categories = CreateListOfCategories();
 
-            var projectId = 2;
+            var projectId = projects[1].Id;
 
             _mockCategoryRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(categories.FindAll(u => u.ProjectId == projectId)!);
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             var actualCategories = await _categoryService.GetCategoriesByProjectIdAsync(projectId);
             var expectedCategories = categories.GetRange(5, 5);
@@ -45,9 +50,9 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<Project> projects = CreateListOfProjects();
 
-            var projectId = 4;
+            var projectId = Guid.NewGuid();
 
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             async Task Result() => await _categoryService.GetCategoriesByProjectIdAsync(projectId);
 
@@ -61,10 +66,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<Category> categories = CreateListOfCategories();
 
-            var projectId = 3;
+            var projectId = projects[2].Id;
 
             _mockCategoryRepository.Setup(repo => repo.GetRangeByProjectIdAsync(projectId)).ReturnsAsync(categories.FindAll(u => u.ProjectId == projectId)!);
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             var actualCategories = await _categoryService.GetCategoriesByProjectIdAsync(projectId);
 
@@ -78,10 +83,10 @@ namespace FinanceAcc.Tests.UnitTests.Services
             List<Project> projects = CreateListOfProjects();
             List<Category> categories = CreateListOfCategories();
 
-            var projectId = 3;
+            var projectId = projects[2].Id;
 
             _mockCategoryRepository.Setup(repo => repo.AddRangeAsync(It.IsAny<List<Category>>())).Callback((List<Category> c) => categories.AddRange(c));
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             await _categoryService.AddCategoriesToProjectAsync(projectId);
             var actualCategories = categories.FindAll(c => c.ProjectId == projectId);
@@ -95,9 +100,9 @@ namespace FinanceAcc.Tests.UnitTests.Services
         {
             List<Project> projects = CreateListOfProjects();
 
-            var projectId = 4;
+            var projectId = Guid.NewGuid();
 
-            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>())).ReturnsAsync((int id) => projects.Find(p => p.Id == id)!);
+            _mockProjectRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((Guid id) => projects.Find(p => p.Id == id)!);
 
             async Task Result() => await _categoryService.GetCategoriesByProjectIdAsync(projectId);
 
@@ -105,33 +110,46 @@ namespace FinanceAcc.Tests.UnitTests.Services
         }
 
 
-        public List<Project> CreateListOfProjects()
+        public List<Project> InitListOfProjects()
         {
             return new List<Project>()
             {
-                new Project(1, "Goblin"),
-                new Project(2, "Flower"),
-                new Project(3, "China")
+                new Project(Guid.NewGuid(), "Goblin"),
+                new Project(Guid.NewGuid(), "Flower"),
+                new Project(Guid.NewGuid(), "China")
             };
 
         }
 
+        public List<Project> CreateListOfProjects()
+        {
+            return _projects;
+
+        }
+
+
+        public List<Category> InitListOfCategories()
+        {
+            var projects = CreateListOfProjects();
+            return new List<Category>()
+            {
+                new Category(Guid.NewGuid(), projects[0].Id, "Food"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Apartment"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Education"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Travel"),
+                new Category(Guid.NewGuid(), projects[0].Id, "Leisure"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Food"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Apartment"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Education"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Travel"),
+                new Category(Guid.NewGuid(), projects[1].Id, "Leisure")
+            };
+
+        }
 
         public List<Category> CreateListOfCategories()
         {
-            return new List<Category>()
-            {
-                new Category(1, 1, "Food"),
-                new Category(2, 1, "Apartment"),
-                new Category(3, 1, "Education"),
-                new Category(4, 1, "Travel"),
-                new Category(5, 1, "Leisure"),
-                new Category(6, 2, "Food"),
-                new Category(7, 2, "Apartment"),
-                new Category(8, 2, "Education"),
-                new Category(9, 2, "Travel"),
-                new Category(10, 2, "Leisure")
-            };
+            return _categories;
 
         }
     }

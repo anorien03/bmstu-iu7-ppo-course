@@ -31,9 +31,9 @@ namespace FinanceAcc.Tests.IntegrationalTests.Services.Tests
         [Fact]
         public async void GetUserByLoginOkTest()
         {
-            await _context.InsertMoqUsers();
+            var users = await _context.InsertMoqUsers();
             var login = "cherry";
-            var expectedUser = new User(2, "cherry", "blood", UserLevel.Gold);
+            var expectedUser = new User(users[1].Id, "cherry", "blood", UserLevel.Gold);
 
             var returnedUser = await _userService.GetUserByLoginAsync(login);
 

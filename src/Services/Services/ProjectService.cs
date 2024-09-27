@@ -40,7 +40,7 @@ namespace Services.Services
         }
 
 
-        public async Task<int> CreateProjectAsync(User user, Project project)
+        public async Task<Guid> CreateProjectAsync(User user, Project project)
         {
             if (!await CheckUserLimit(user, MemberStatus.Admin))
             {
@@ -48,17 +48,17 @@ namespace Services.Services
                 throw new UserLevelLimitReachedException("User reached the limit of owning projects");
             }
 
-            var newProjectId = await _projectRepository.AddAsync(project);
+            await _projectRepository.AddAsync(project);
 
-            var newMember = new ProjectMember(user.Id, newProjectId, MemberStatus.Admin);
+            var newMember = new ProjectMember(user.Id, project.Id, MemberStatus.Admin);
             await _projectMemberRepository.AddAsync(newMember);
 
-            _logger.LogInformation($"Project with id {newProjectId} was created");
-            return newProjectId;
+            _logger.LogInformation($"Project with id {project.Id} was created");
+            return project.Id;
         }
 
 
-        public async Task DeleteProjectAsync(int userId, int projectId)
+        public async Task DeleteProjectAsync(Guid userId, Guid projectId)
         {
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
@@ -79,7 +79,7 @@ namespace Services.Services
         }
 
 
-        public async Task<List<ProjectDetailed>> GetProjectsByUserIdAsync(int userId)
+        public async Task<List<ProjectDetailed>> GetProjectsByUserIdAsync(Guid userId)
         {
             if (await _userRepository.GetByIdAsync(userId) == null)
             {
@@ -104,7 +104,7 @@ namespace Services.Services
 
         
 
-        public async Task<List<User>> GetUsersByProjectIdAsync(int projectId)
+        public async Task<List<User>> GetUsersByProjectIdAsync(Guid projectId)
         {
             if(await _projectRepository.GetByIdAsync(projectId) == null)
             {
@@ -129,7 +129,7 @@ namespace Services.Services
         }
 
 
-        public async Task InviteUserAsync(int userId, int projectId)
+        public async Task InviteUserAsync(Guid userId, Guid projectId)
         {
             if (await _userRepository.GetByIdAsync(userId) == null)
             {
@@ -154,7 +154,7 @@ namespace Services.Services
         }
 
 
-        public async Task AcceptInvitingAsync(User user, int projectId)
+        public async Task AcceptInvitingAsync(User user, Guid projectId)
         {
             var member = await _projectMemberRepository.GetByIdAsync(user.Id, projectId);
             if (member == null)
@@ -180,7 +180,7 @@ namespace Services.Services
         }
 
 
-        public async Task RefuseInvitingAsync(int userId, int projectId)
+        public async Task RefuseInvitingAsync(Guid userId, Guid projectId)
         {
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
@@ -199,7 +199,7 @@ namespace Services.Services
         }
 
 
-        public async Task RemoveUserFromProjectAsync(int userId, int projectId)
+        public async Task RemoveUserFromProjectAsync(Guid userId, Guid projectId)
         {
             var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
             if (member == null)
