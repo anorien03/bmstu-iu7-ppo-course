@@ -113,7 +113,7 @@ namespace FinanceAcc.TechUi
             return _serviceProvider.GetRequiredService<ICategoryService>();
 
         }
-
+         
 
         public IUserService GetUserService()
         {
