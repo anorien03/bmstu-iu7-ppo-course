@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using DataAccess.DatabaseContext;
 using DataAccess.DbModels.DbModelConverters;
 using Microsoft.EntityFrameworkCore;
 using Services.IRepository;
 using Services.Models;
 
-namespace DataAccess.Repository
+namespace DataAccess.Postgresql.Repository
 {
 	public class CategoryRepository: ICategoryRepository
 	{
