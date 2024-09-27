@@ -6,13 +6,13 @@ using Services.IRepository;
 using Services.Models;
 using Services.Models.Enums;
 
-namespace DataAccess.Repository
+namespace PostgresqlDataAccess.Repository
 {
-	public class ProjectMemberRepository: IProjectMemberRepository
-	{
+    public class ProjectMemberRepository : IProjectMemberRepository
+    {
         private readonly ApplicationContext _context;
         public ProjectMemberRepository(ApplicationContext context)
-		{
+        {
             _context = context;
         }
 

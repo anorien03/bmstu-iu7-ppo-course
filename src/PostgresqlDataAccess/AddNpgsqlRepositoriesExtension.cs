@@ -1,20 +1,21 @@
 ﻿using System;
 using DataAccess.Repository;
 using Microsoft.Extensions.DependencyInjection;
+using PostgresqlDataAccess.Repository;
 using Services.IRepository;
 
-namespace DataAccess
+namespace PostgresqlDataAccess
 {
-	public static class AddRepositoriesExtension
-	{
-		public static void AddRepositories(this IServiceCollection serviceCollection)
-		{
+    public static class AddNpgsqlRepositoriesExtension
+    {
+        public static void AddNpgsqlRepositories(this IServiceCollection serviceCollection)
+        {
             serviceCollection.AddTransient<IUserRepository, UserRepository>();
             serviceCollection.AddTransient<IProjectRepository, ProjectRepository>();
             serviceCollection.AddTransient<IProjectMemberRepository, ProjectMemberRepository>();
             serviceCollection.AddTransient<ICategoryRepository, CategoryRepository>();
             serviceCollection.AddTransient<IRecordRepository, RecordRepository>();
         }
-	}
+    }
 }
 

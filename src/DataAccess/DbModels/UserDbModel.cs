@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using MongoDB.Bson.Serialization.Attributes;
 using Services.Models;
 using Services.Models.Enums;
 
@@ -9,14 +10,8 @@ namespace DataAccess.DbModels
     [Table("users")]
     public class UserDbModel
     {
-<<<<<<< HEAD
-        [Key]
-        [Column("id")]
-        public int Id { get; set; }
-=======
         [BsonId]
         public Guid Id { get; set; }
->>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
         public string Login { get; set; }
 

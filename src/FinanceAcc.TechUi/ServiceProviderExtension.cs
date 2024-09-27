@@ -1,14 +1,12 @@
 ﻿using DataAccess;
 using DataAccess.DatabaseContext;
-<<<<<<< HEAD
-=======
+using PostgresqlDataAccess;
 using DataAccess.MongoDB;
 using DataAccess.MongoDB.DatabaseContext;
->>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using MongoDB.Driver;
 using Serilog;
 using Services.IService;
 using Services.Services;
@@ -31,13 +29,7 @@ namespace FinanceAcc.TechUi
 
             IServiceCollection _serviceCollection = new ServiceCollection();
             AddSerilog(config, _serviceCollection);
-<<<<<<< HEAD
-            _serviceCollection.AddRepositories();
             AddServices(_serviceCollection);
-            AddDatabaseContext(config, _serviceCollection);
-=======
-            AddServices(_serviceCollection);
->>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
 
             var dbProvider = config.GetSection("App").GetSection("DbProvider").Value;
             if (dbProvider != null && dbProvider.Equals("MongoDb"))
@@ -60,12 +52,9 @@ namespace FinanceAcc.TechUi
         }
 
 
-        private static void AddDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
+        private static void AddNpgsqlDatabaseContext(IConfiguration config, IServiceCollection serviceCollection)
         {
             serviceCollection.AddDbContext<ApplicationContext>(
-<<<<<<< HEAD
-                opt => opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
-=======
                 opt => opt.UseNpgsql(config.GetSection("Postgresql").GetConnectionString("DefaultConnection")));
 
             serviceCollection.AddNpgsqlRepositories();
@@ -81,7 +70,6 @@ namespace FinanceAcc.TechUi
             serviceCollection.AddSingleton<MongoContext>();
 
             serviceCollection.AddMongoDbRepositories();
->>>>>>> a4d509e (Изменение типа идентификаторов на Guid, перенос выбора бд в config.json)
         }
 
 
