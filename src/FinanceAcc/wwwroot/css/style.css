@@ -1,0 +1,25 @@
+﻿
+
+body {
+    background: rgb(233, 236, 255);
+    margin: 10px;
+}
+
+
+.text-bg-header {
+    background: rgb(225, 230, 255);
+    margin-bottom: 30px;
+}
+
+.wholediv {
+    width: 100px;
+    height: 100px;
+    background-color: #efefef;
+}
+
+.wholediv a {
+        width: 100px;
+        height: 100px;
+        display: block;
+        background-color: pink;
+}

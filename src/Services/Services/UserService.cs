@@ -32,6 +32,20 @@ namespace Services.Services
             return user;
         }
 
+
+        public async Task<User> GetUserByIdAsync(Guid id)
+        {
+
+            var user = await _userRepository.GetByIdAsync(id);
+
+            if (user == null)
+            {
+                _logger.LogInformation($"User with id {id} not found");
+                throw new UserNotFoundException($"User with login {id} not found");
+            }
+            return user;
+        }
+
     }
 }
 

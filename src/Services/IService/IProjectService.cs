@@ -20,6 +20,8 @@ namespace Services.IService
         Task RefuseInvitingAsync(Guid userId, Guid projectId);
 
         Task RemoveUserFromProjectAsync(Guid userId, Guid projectId);
+
+        Task<ProjectDetailed> GetByIdAsync(Guid userId, Guid projectId);
     }
 }
 

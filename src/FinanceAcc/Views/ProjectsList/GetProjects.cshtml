@@ -1,0 +1,72 @@
+﻿@model ProjectsListViewModel
+
+    <h3 class="h3 mb-3 fw-normal">Your projects</h3>
+@{
+    if (Model.projects.Count == 0)
+    {
+        <h5 class="h5 mb-3 fw-normal">You have no projects</h5>
+    }
+}
+
+<div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        @{
+            foreach (ProjectDetailed project in Model.projects)
+            {
+
+                <div class="col">
+                    <div class="card shadow-sm">
+
+                                <div class="card-body">
+                                    <h5 class="card-text">@project.Name</h5>
+                                    @{
+                                        if (Model.message.HasValue && Model.message.Value.Key.Equals(project.Id))
+                                        {
+                                            <p class="card-text text-danger">@Model.message.Value.Value</p>
+                                        }
+
+                                    }
+
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="btn-group">
+                                            @{
+                                                if (project.UserStatus == MemberStatus.Invited)
+                                                {
+                                                    <button type="button" onclick="location.href='@Url.Action("AcceptInvitation", "ProjectsList", new { projectId = project.Id })'" class="btn btn-sm btn-outline-secondary">Join project</button>
+                                                    <button type="button" onclick="location.href='@Url.Action("RefuseInvitation", "ProjectsList", new { projectId = project.Id })'" class="btn btn-sm btn-outline-secondary">Refuse</button>
+                                                }
+                                                else if (project.UserStatus == MemberStatus.Member)
+                                                {
+                                                    <button type="button" onclick="location.href='@Url.Action("Index", "ProjectPage", new { projectId = project.Id })'" class="btn btn-sm btn-outline-secondary">Go to project</button>
+                                                    <button type="button" onclick="location.href='@Url.Action("QuitProject", "ProjectsList", new { projectId = project.Id })'" class="btn btn-sm btn-outline-secondary">Quit project</button>
+
+                                                }
+                                                else if (project.UserStatus == MemberStatus.Admin)
+                                                {
+                                                    <button type="button" onclick="location.href='@Url.Action("Index", "ProjectPage", new { projectId = project.Id})'" class="btn btn-sm btn-outline-secondary">Go to project</button>
+                                                    <button type="button" onclick="location.href='@Url.Action("DeleteProject", "ProjectsList", new { projectId = project.Id })'" class="btn btn-sm btn-outline-secondary">Delete project</button>
+                                                }
+                                            }
+
+                                        </div>
+                                        <small class="text-body-secondary">@project.UserStatus</small>
+                                    </div>
+                                </div>
+                     </div>
+                </div>
+            }
+        }
+
+
+
+    </div>
+
+    @{
+        if (User.Identity is not null && User.Identity.IsAuthenticated)
+        {
+            <div class="mt-5">
+                <button type="button" onclick="location.href='@Url.Action("CreateProject", "ProjectsList")'" class="btn btn-outline-dark me-2">New project</button>
+            </div>
+        }
+    }
+
