@@ -129,6 +129,28 @@ namespace Services.Services
         }
 
 
+        public async Task<List<UserDetailed>> GetDetailedUsersByProjectIdAsync(Guid projectId)
+        {
+            if (await _projectRepository.GetByIdAsync(projectId) == null)
+            {
+                _logger.LogInformation($"Project with id {projectId} not found");
+                throw new ProjectNotFoundException($"Project with id {projectId} not found");
+            }
+
+            var projectMembers = await _projectMemberRepository.GetRangeByProjectIdAsync(projectId);
+            var users = new List<UserDetailed>();
+
+            foreach (var member in projectMembers)
+            {
+                var user = await _userRepository.GetByIdAsync(member.UserId);
+                if (user != null)
+                   users.Add(user.ConvertToUserDetailed(member.Status));
+            }
+
+            return users;
+        }
+
+
         public async Task InviteUserAsync(Guid userId, Guid projectId)
         {
             if (await _userRepository.GetByIdAsync(userId) == null)

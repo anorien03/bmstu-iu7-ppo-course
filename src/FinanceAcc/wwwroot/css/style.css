@@ -23,3 +23,26 @@ body {
         display: block;
         background-color: pink;
 }
+
+
+.members-sidebar {
+    width: 200px;
+    position: absolute;
+    margin-left: 0px;
+    height: 1000px;
+    text-align: center;
+}
+
+.records{
+    position: relative;
+    margin-left: 240px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.members-table {
+    position: relative;
+    margin-left: 400px;
+}

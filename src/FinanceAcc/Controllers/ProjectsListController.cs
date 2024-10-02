@@ -15,12 +15,14 @@ namespace FinanceAcc.Controllers
 	public class ProjectsListController: Controller
 	{
         private readonly IProjectService _projectService;
+        private readonly ICategoryService _categoryService;
         private readonly IUserService _userService;
         private readonly ILogger<ProjectsListController> _logger;
-        public ProjectsListController(IProjectService projectService, IUserService userService, ILogger<ProjectsListController> logger)
+        public ProjectsListController(IProjectService projectService, IUserService userService, ILogger<ProjectsListController> logger, ICategoryService categoryService)
         {
             _projectService = projectService;
             _userService = userService;
+            _categoryService = categoryService;
             _logger = logger;
         }
 
@@ -124,17 +126,17 @@ namespace FinanceAcc.Controllers
                 }
                 catch (UserNotInvitedToProjectException e)
                 {
-                    Log.Logger.Information(e, e.Message);
+                    _logger.LogInformation(e, e.Message);
                     message = new KeyValuePair<Guid, string>(projectId, "You are not invited to project");
                 }
                 catch (UserHasAlreadyJoinedException e)
                 {
-                    Log.Logger.Information(e, e.Message);
+                    _logger.LogInformation(e, e.Message);
                     message = new KeyValuePair<Guid, string>(projectId, "You have already joined the project");
                 }
                 catch (Exception e)
                 {
-                    Log.Logger.Information(e, e.Message);
+                    _logger.LogError(e, e.Message);
                     message = new KeyValuePair<Guid, string>(projectId, "Data access layer");
                 }
             }
@@ -245,6 +247,7 @@ namespace FinanceAcc.Controllers
                     {
                         var currentdUser = await _userService.GetUserByIdAsync(Guid.Parse(id.Value));
                         await _projectService.CreateProjectAsync(currentdUser, project);
+                        await _categoryService.AddCategoriesToProjectAsync(project.Id);
                         return RedirectToAction("GetProjects", "ProjectsList");
                     }
                     catch (UserLevelLimitReachedException e)

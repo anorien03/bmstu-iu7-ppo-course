@@ -21,10 +21,10 @@ var config = new ConfigurationBuilder()
 Log.Logger = new LoggerConfiguration()
             .ReadFrom.Configuration(config)
             .CreateLogger();
-builder.Services.AddLogging(builder =>
-{
-    builder.AddSerilog(Log.Logger, true);
-});
+builder.Services.AddSerilog();
+
+builder.Host.UseSerilog();
+
 
 
 builder.Services.AddMvc();
@@ -58,6 +58,7 @@ app.UseStaticFiles();
 
 app.UseAuthentication(); 
 app.UseAuthorization();
+app.UseSerilogRequestLogging();
 
 
 app.UseSession();

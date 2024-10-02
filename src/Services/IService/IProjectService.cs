@@ -22,6 +22,8 @@ namespace Services.IService
         Task RemoveUserFromProjectAsync(Guid userId, Guid projectId);
 
         Task<ProjectDetailed> GetByIdAsync(Guid userId, Guid projectId);
+
+        Task<List<UserDetailed>> GetDetailedUsersByProjectIdAsync(Guid projectId);
     }
 }
 

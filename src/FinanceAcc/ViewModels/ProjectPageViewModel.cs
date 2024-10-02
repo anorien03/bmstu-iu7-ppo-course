@@ -5,13 +5,13 @@ namespace FinanceAcc.ViewModels
 {
 	public class ProjectPageViewModel
 	{
-        public ProjectDetailed project { get; set; }
+        public ProjectDetailed Project { get; set; }
 
-        public List<Category> categories { get; set; }
+        public List<Category> Categories { get; set; }
 
-        public List<Record> records { get; set; }
+        public List<Record> Records { get; set; }
 
-        public List<User> members { get; set; }
+        public List<User> Members { get; set; }
     }
 }
 

@@ -1,0 +1,35 @@
+﻿@model MembersViewModel
+
+
+<div class="members-table">
+    <button type="button" onclick="location.href='@Url.Action("Index", "ProjectPage", new {projectId = Model.ProjectId})'" class="btn btn-outline-secondary me-2 mb-3">Back</button>
+    <div class="row mb-2 text-center">
+        <div class="col-3 themed-grid-col border border-secondary">Login</div>
+        <div class="col-3 themed-grid-col border border-secondary ">Status</div>
+    </div>
+    @{
+
+        foreach (var member in Model.Members)
+        {
+            <div class="row mb-1 text-center">
+                <div class="col-3 themed-grid-col border border-1 bg-light">@member.Login</div>
+                <div class="col-3 themed-grid-col border border-1 bg-light">@member.ProjectStatus</div>
+                @{
+                    if (member.ProjectStatus != MemberStatus.Admin)
+                    {
+                        <button type="button" onclick="location.href='@Url.Action("RemoveMember", "MembersPage", new { userId = member.Id, projectId = Model.ProjectId})'" class="btn btn-outline-dark me-2 col-1 themed-grid-col ms-3">Remove</button>
+                    }
+                }
+
+            </div>
+        }
+
+
+    }
+
+    <div class="mt-4">
+
+        <button type="button" onclick="location.href='@Url.Action("InviteMember", "MembersPage", new { projectId = Model.ProjectId})'" class="btn btn-outline-dark me-2">Invite user</button>
+    </div>
+</div>
+

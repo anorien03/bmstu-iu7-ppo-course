@@ -1,53 +1,90 @@
 ﻿@model ProjectPageViewModel
 
 
-<div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width: 280px;">
-    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-        <svg class="bi pe-none me-2" width="40" height="32"><use xlink:href="#bootstrap"></use></svg>
-        <span class="fs-4">Sidebar</span>
-    </a>
-    <hr>
-    <ul class="nav nav-pills flex-column mb-auto">
+<div class="members-sidebar border-end border-secondary border-1">
+    <span class="fs-4 ">Members</span>
+    <ul class="nav nav-pills flex-column mb-auto border-top border-secondary border-1">
         @{
+            foreach (var member in Model.Members)
+            {
+                <li class="mt-2">
+                    @member.Login
+                </li>
+            }
+
 
         }
-            <a href="#" class="nav-link text-white">
-                <svg class="bi pe-none me-2" width="16" height="16"><use xlink:href="#speedometer2"></use></svg>
-                Dashboard
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg class="bi pe-none me-2" width="16" height="16"><use xlink:href="#table"></use></svg>
-                Orders
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg class="bi pe-none me-2" width="16" height="16"><use xlink:href="#grid"></use></svg>
-                Products
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg class="bi pe-none me-2" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-                Customers
-            </a>
-        </li>
     </ul>
-    <hr>
-    <div class="dropdown">
-        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-            <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2">
-            <strong>mdo</strong>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-            <li><a class="dropdown-item" href="#">New project...</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><a class="dropdown-item" href="#">Profile</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Sign out</a></li>
+
+    @{
+        if (Model.Project.UserStatus == MemberStatus.Admin)
+        {
+            <div class="mt-4">
+                <button type="button" onclick="location.href='@Url.Action("GetMembers", "MembersPage", new {projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2">Change members</button>
+            </div>
+        }
+    }
+
+</div>
+
+
+
+<div class="records">
+
+    <div class="dropdown mb-4">
+        <button class="btn btn-outline-dark dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            Filter category
+        </button>
+
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li><a class="dropdown-item" asp-controller="ProjectPage" asp-action="Index" asp-route-projectId=@Model.Project.Id>-</a></li>
+
+            @{
+                foreach (var category in Model.Categories)
+                {
+                    <li><a class="dropdown-item" asp-controller="ProjectPage" asp-action="Index" asp-route-projectId=@Model.Project.Id asp-route-categoryId=@category.Id>@category.Name</a></li>
+
+                }
+            }
+
         </ul>
     </div>
+
+
+
+
+    <div class="row mb-2 text-center">
+        <div class="col-2 themed-grid-col border border-secondary">User</div>
+        <div class="col-2 themed-grid-col border border-secondary ">Category</div>
+        <div class="col-1 themed-grid-col border border-secondary">Sum</div>
+        <div class="col-2 themed-grid-col border border-secondary ">Date</div>
+        <div class="col-3 themed-grid-col border border-secondary">Note</div>
+    </div>
+    @{
+        foreach (var record in Model.Records)
+        {
+            <div class="row mb-1 text-center ml-50">
+                <div class="col-2 themed-grid-col border border-1 bg-light">@(Model.Members.Find(m => m.Id == record.UserId) != null ? Model.Members.Find(m => m.Id == record.UserId).Login : "-")</div>
+                <div class="col-2 themed-grid-col border border-1 bg-light">@(Model.Categories.Find(m => m.Id == record.CategoryId) != null ? Model.Categories.Find(m => m.Id == record.CategoryId).Name : "-")</div>
+                <div class="col-1 themed-grid-col border border-1 bg-light">@record.Sum</div>
+                <div class="col-2 themed-grid-col border border-1 bg-light">@record.Date</div>
+                <div class="col-3 themed-grid-col border border-1 bg-light">@record.Note</div>
+                <button type="button" onclick="location.href='@Url.Action("RemoveRecord", "ProjectPage", new { recordId = record.Id, projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2 col-1 themed-grid-col ms-3">Remove</button>
+            </div>
+        }
+
+
+    }
+
+    <div class="mt-4">
+
+        <button type="button" onclick="location.href='@Url.Action("GetProjects", "ProjectsList")'" class="btn btn-outline-dark me-2">Go to Projects</button>
+        <button type="button" onclick="location.href='@Url.Action("CreateRecord", "ProjectPage", new { projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2">New record</button>
+    </div>
+
 </div>
+
+
+
+
 
