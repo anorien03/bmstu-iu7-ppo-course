@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using PostgresqlDataAccess.DbModels;
 using Services.Models;
 
 namespace DataAccess.DbModels
@@ -20,6 +21,7 @@ namespace DataAccess.DbModels
         public List<ProjectMemberDbModel>? ProjectMembers { get; set; }
         public List<CategoryDbModel>? Categories { get; set; }
         public List<RecordDbModel>? Records { get; set; }
+        public List<AimDbModel>? Aims { get; set; }
 
 
         public ProjectDbModel(Guid id, string name)
