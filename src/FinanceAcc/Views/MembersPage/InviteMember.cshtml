@@ -1,0 +1,26 @@
+﻿@model NewMemberViewModel
+
+
+<main class="form-signin w-50 m-auto mt-10">
+    <button type="button" onclick="location.href='@Url.Action("GetMembers", "MembersPage", new {projectId = Model.ProjectId})'" class="btn btn-outline-secondary me-2">Back</button>
+    <form method="post">
+        <h3 class="h3 mb-3 fw-normal text-center">Please enter user's login</h3>
+
+
+        <div class="form-group mb-3">
+            <label asp-for="Login" class="control-label"></label>
+            <input asp-for="Login" class="form-control" id="floatingInput" />
+            <span asp-validation-for="Login" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-group text-center">
+            <input type="submit" value="Invite" class="btn btn-primary" />
+
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+    </form>
+</main>
+

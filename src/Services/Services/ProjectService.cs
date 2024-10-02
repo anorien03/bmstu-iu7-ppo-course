@@ -129,6 +129,28 @@ namespace Services.Services
         }
 
 
+        public async Task<List<UserDetailed>> GetDetailedUsersByProjectIdAsync(Guid projectId)
+        {
+            if (await _projectRepository.GetByIdAsync(projectId) == null)
+            {
+                _logger.LogInformation($"Project with id {projectId} not found");
+                throw new ProjectNotFoundException($"Project with id {projectId} not found");
+            }
+
+            var projectMembers = await _projectMemberRepository.GetRangeByProjectIdAsync(projectId);
+            var users = new List<UserDetailed>();
+
+            foreach (var member in projectMembers)
+            {
+                var user = await _userRepository.GetByIdAsync(member.UserId);
+                if (user != null)
+                   users.Add(user.ConvertToUserDetailed(member.Status));
+            }
+
+            return users;
+        }
+
+
         public async Task InviteUserAsync(Guid userId, Guid projectId)
         {
             if (await _userRepository.GetByIdAsync(userId) == null)
@@ -216,6 +238,25 @@ namespace Services.Services
 
             await _projectMemberRepository.RemoveAsync(userId, projectId);
         }
+
+        public async Task<ProjectDetailed> GetByIdAsync(Guid userId, Guid projectId)
+        {
+            var member = await _projectMemberRepository.GetByIdAsync(userId, projectId);
+            if (member == null)
+            {
+                _logger.LogInformation($"Project member with User id {userId} and Project id {projectId} was not found");
+                throw new UserNotInvitedToProjectException("User isn't member of the project.");
+            }
+            var project = await _projectRepository.GetByIdAsync(projectId);
+            if (project == null)
+            {
+                _logger.LogInformation($"Project with id {projectId} not found");
+                throw new ProjectNotFoundException($"Project with id {projectId} not found");
+            }
+
+            return new ProjectDetailed(project.Id, project.Name, member.Status);
+        }
+
     }
 }
 
