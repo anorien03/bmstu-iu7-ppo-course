@@ -8,8 +8,6 @@ namespace Services.IRepository
 		Task<Aim?> GetByIdAsync(Guid id);
 
 		Task<List<Aim>> GetByProjectIdAsync(Guid projectId);
-
-		Task<int> CountTotalSumAsync(Aim aim);
 		
 	}
 }

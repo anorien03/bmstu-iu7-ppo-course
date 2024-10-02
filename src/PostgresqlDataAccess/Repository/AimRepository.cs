@@ -24,11 +24,6 @@ namespace PostgresqlDataAccess.Repository
             await _context.SaveChangesAsync();
         }
 
-        public async Task<int> CountTotalSumAsync(Aim aim)
-        {
-            return (await _context.Records.Where(
-                u => u.ProjectId == aim.ProjectId && u.Date <= aim.End  && u.Date >= aim.Start).ToListAsync()).Sum(u=>u.Sum);
-        }
 
         public async Task<Aim?> GetByIdAsync(Guid id)
         {

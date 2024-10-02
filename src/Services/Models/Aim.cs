@@ -17,8 +17,10 @@ namespace Services.Models
 
         public int Limit { get; set; }
 
+        public bool IsRequired { get; set; }
 
-        public Aim(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit)
+
+        public Aim(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit, bool isRequired)
 		{
             Id = id;
             ProjectId = projectId;
@@ -26,10 +28,11 @@ namespace Services.Models
             End = end;
             Total = 0;
             Limit = limit;
+            IsRequired = isRequired;
 		}
 
 
-        public Aim(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit, int total)
+        public Aim(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit, int total, bool isRequired)
         {
             Id = id;
             ProjectId = projectId;
@@ -37,6 +40,7 @@ namespace Services.Models
             End = end;
             Total = total;
             Limit = limit;
+            IsRequired = isRequired;
         }
     }
 }

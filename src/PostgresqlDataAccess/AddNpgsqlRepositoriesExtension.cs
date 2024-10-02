@@ -1,6 +1,7 @@
 using System;
 using DataAccess.Postgresql.Repository;
 using Microsoft.Extensions.DependencyInjection;
+using PostgresqlDataAccess.Repository;
 using Services.IRepository;
 
 namespace DataAccess
@@ -14,6 +15,7 @@ namespace DataAccess
             serviceCollection.AddTransient<IProjectMemberRepository, ProjectMemberRepository>();
             serviceCollection.AddTransient<ICategoryRepository, CategoryRepository>();
             serviceCollection.AddTransient<IRecordRepository, RecordRepository>();
+            serviceCollection.AddTransient<IAimRepository, AimRepository>();
         }
 	}
 }

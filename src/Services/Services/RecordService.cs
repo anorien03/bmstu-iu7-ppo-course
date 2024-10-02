@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq.Expressions;
 using Microsoft.Extensions.Logging;
+using Services.Exceptions.AimServiceExceptions;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Exceptions.CategoryServiceException;
 using Services.Exceptions.ProjectServiceExceptions;
@@ -16,15 +17,18 @@ namespace Services.Services
         private readonly IRecordRepository _recordRepository;
         private readonly ICategoryRepository _categoryRepository;
         private readonly IProjectMemberRepository _projectMemberRepository;
+        private readonly IAimRepository _aimRepository;
         private readonly ILogger<RecordService> _logger;
 
-        public RecordService(IRecordRepository recordRepository, ICategoryRepository categoryRepository, IProjectMemberRepository projectMemberRepository, ILogger<RecordService> logger)
+        public RecordService(IRecordRepository recordRepository, ICategoryRepository categoryRepository, IProjectMemberRepository projectMemberRepository, IAimRepository aimRepository, ILogger<RecordService> logger)
 		{
             _recordRepository = recordRepository ?? throw new ArgumentNullException();
             _categoryRepository = categoryRepository ?? throw new ArgumentNullException();
             _projectMemberRepository = projectMemberRepository ?? throw new ArgumentNullException();
+            _aimRepository = aimRepository;
             _logger = logger;
         }
+
 
         public async Task AddRecordAsync(Record record)
         {
@@ -45,6 +49,13 @@ namespace Services.Services
                 _logger.LogInformation($"Invalid date: later than current date");
                 throw new InvalidDateException("You cannot use date later than today");
             }
+
+            if (await CheckAimLimitReachedAsync(record))
+            {
+                _logger.LogInformation($"Couldn't add record: required aim limit has reached");
+                throw new RequiredAimLimitReachedException($"Couldn't add record: required aim limit has reached");
+            }
+
 
             await _recordRepository.AddAsync(record);
             _logger.LogInformation($"Record with id {record.Id} was added");
@@ -85,6 +96,21 @@ namespace Services.Services
             }
 
             await _recordRepository.RemoveAsync(recordId);
+        }
+
+
+
+        private async Task<bool> CheckAimLimitReachedAsync(Record record)
+        {
+            var aims = await _aimRepository.GetByProjectIdAsync(record.ProjectId);
+
+            foreach (var aim in aims)
+            {
+                aim.Total = await _recordRepository.CountAimTotalSumAsync(aim);
+                if (aim.IsRequired && record.Date >= aim.Start && record.Date <= aim.End && aim.Total + record.Sum > aim.Limit)
+                    return true;
+            }
+            return false;
         }
     }
 }

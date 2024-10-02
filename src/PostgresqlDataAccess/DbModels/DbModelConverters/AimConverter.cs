@@ -12,7 +12,8 @@ namespace PostgresqlDataAccess.DbModels.DbModelConverters
                 projectId: aim.ProjectId,
                 start: aim.Start,
                 end: aim.End,
-                limit: aim.Limit);
+                limit: aim.Limit,
+                isRequired: aim.IsRequired);
         }
 
 
@@ -23,7 +24,8 @@ namespace PostgresqlDataAccess.DbModels.DbModelConverters
                 projectId: aim.ProjectId,
                 start: aim.Start,
                 end: aim.End,
-                limit: aim.Limit);
+                limit: aim.Limit,
+                isRequired: aim.IsRequired);
         }
     }
 }

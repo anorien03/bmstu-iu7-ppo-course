@@ -162,6 +162,10 @@ namespace PostgresqlDataAccess.Migrations
                         .HasColumnType("date")
                         .HasColumnName("end");
 
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
                     b.Property<int>("Limit")
                         .HasColumnType("integer")
                         .HasColumnName("limit");

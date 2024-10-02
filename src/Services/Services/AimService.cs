@@ -1,24 +1,28 @@
 ﻿using System;
 using Microsoft.Extensions.Logging;
+using Services.Exceptions.AimServiceExceptions;
 using Services.Exceptions.CategoryServiceException;
 using Services.Exceptions.ProjectServiceExceptions;
 using Services.Exceptions.RecordServiceException;
 using Services.IRepository;
 using Services.Models;
+using Services.IService;
 
 namespace Services.Services
 {
-	public class AimService
+	public class AimService: IAimService
 	{
 		private readonly IAimRepository _aimRepository;
         private readonly IProjectRepository _projectRepository;
-		private readonly ILogger<AimService> _logger;
+        private readonly IRecordRepository _recordRepository;
+        private readonly ILogger<AimService> _logger;
 
-		public AimService(IAimRepository aimRepository, IProjectRepository projectRepository, ILogger<AimService> logger)
+		public AimService(IAimRepository aimRepository, IProjectRepository projectRepository, IRecordRepository recordRepository, ILogger<AimService> logger)
 		{
 			_aimRepository = aimRepository;
             _projectRepository = projectRepository;
 			_logger = logger;
+            _recordRepository = recordRepository;
 		}
 
 
@@ -37,7 +41,7 @@ namespace Services.Services
                 throw new InvalidDateException("Incorrect period of time");
             }
 
-            if (aim.Limit < 0)
+            if (aim.Limit <= 0)
             {
                 _logger.LogInformation($"Limit can't be negative or zero");
                 throw new InvalidDataException("Limit can't be negative or zero");
@@ -53,7 +57,7 @@ namespace Services.Services
             if (await _aimRepository.GetByIdAsync(aimId) == null)
             {
                 _logger.LogInformation($"Aim with id {aimId} not found");
-                throw new RecordNotFoundException($"Aim with id {aimId} not found");
+                throw new AimNotFoundException($"Aim with id {aimId} not found");
             }
 
             await _aimRepository.RemoveAsync(aimId);
@@ -73,7 +77,7 @@ namespace Services.Services
 
             foreach (var aim in aims)
             {
-                aim.Total = await _aimRepository.CountTotalSumAsync(aim);
+                aim.Total = await _recordRepository.CountAimTotalSumAsync(aim);
             }
 
             return aims;

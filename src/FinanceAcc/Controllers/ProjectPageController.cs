@@ -2,6 +2,7 @@
 using FinanceAcc.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
+using Services.Exceptions.AimServiceExceptions;
 using Services.Exceptions.AuthServiceExeptions;
 using Services.Exceptions.CategoryServiceException;
 using Services.Exceptions.ProjectServiceExceptions;
@@ -158,6 +159,11 @@ namespace FinanceAcc.Controllers
                     {
                         Log.Logger.Information(e, e.Message);
                         ModelState.AddModelError("Date", e.Message);
+                    }
+                    catch (RequiredAimLimitReachedException e)
+                    {
+                        Log.Logger.Information(e, e.Message);
+                        ModelState.AddModelError("", "You can't add the record: required aim limit has reached");
                     }
                     catch (Exception e)
                     {

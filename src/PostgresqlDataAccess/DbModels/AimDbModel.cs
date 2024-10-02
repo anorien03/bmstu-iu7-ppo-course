@@ -24,16 +24,20 @@ namespace PostgresqlDataAccess.DbModels
         [Column("limit")]
         public int Limit { get; set; }
 
+        [Column("is_required")]
+        public bool IsRequired { get; set; }
+
 
         public ProjectDbModel? Project { get; set; }
 
-        public AimDbModel(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit)
+        public AimDbModel(Guid id, Guid projectId, DateOnly start, DateOnly end, int limit, bool isRequired)
         {
             Id = id;
             ProjectId = projectId;
             Start = start;
             End = end;
             Limit = limit;
+            IsRequired = isRequired;
         }
     }
 }

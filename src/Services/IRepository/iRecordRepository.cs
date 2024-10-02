@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq.Expressions;
 using Services.Models;
 
 namespace Services.IRepository
@@ -11,6 +10,8 @@ namespace Services.IRepository
         Task<List<Record>> GetByProjectIdAsync(Guid projectId);
 
         Task<List<Record>> GetByCategoryIdAsync(Guid categoryId);
+
+        Task<int> CountAimTotalSumAsync(Aim aim);
     }
 }
 
