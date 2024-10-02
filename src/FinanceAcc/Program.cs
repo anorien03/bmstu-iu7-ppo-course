@@ -1,11 +1,14 @@
 ﻿using System;
 using DataAccess;
 using DataAccess.DatabaseContext;
+using DataAccess.MongoDB;
+using DataAccess.MongoDB.DatabaseContext;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 using Serilog;
 using Services.IService;
 using Services.Services;
@@ -38,9 +41,24 @@ builder.Services.AddTransient<IRecordService, RecordService>();
 builder.Services.AddRazorPages();
 
 
-builder.Services.AddDbContext<ApplicationContext>(
+var dbProvider = config.GetSection("App").GetSection("DbProvider").Value;
+if (dbProvider != null && dbProvider.Equals("MongoDb"))
+{
+    var client = new MongoClient(config.GetSection("MongoDb").GetConnectionString("DefaultConnection"));
+
+    builder.Services.AddSingleton<IMongoClient>(client);
+    builder.Services.AddSingleton<IConfiguration>(config);
+    builder.Services.AddSingleton<MongoContext>();
+    builder.Services.AddMongoDbRepositories();
+}
+else if (dbProvider != null && dbProvider == "Postgresql")
+{
+    builder.Services.AddDbContext<ApplicationContext>(
                 opt => opt.UseNpgsql(config.GetSection("Postgresql").GetConnectionString("DefaultConnection")));
-builder.Services.AddNpgsqlRepositories();
+
+    builder.Services.AddNpgsqlRepositories();
+}
+
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options => options.LoginPath = "/login");
