@@ -151,6 +151,40 @@ namespace PostgresqlDataAccess.Migrations
                     b.ToTable("users");
                 });
 
+            modelBuilder.Entity("PostgresqlDataAccess.DbModels.AimDbModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateOnly>("End")
+                        .HasColumnType("date")
+                        .HasColumnName("end");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<int>("Limit")
+                        .HasColumnType("integer")
+                        .HasColumnName("limit");
+
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("project_id");
+
+                    b.Property<DateOnly>("Start")
+                        .HasColumnType("date")
+                        .HasColumnName("start");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("Aims");
+                });
+
             modelBuilder.Entity("DataAccess.DbModels.CategoryDbModel", b =>
                 {
                     b.HasOne("DataAccess.DbModels.ProjectDbModel", "Project")
@@ -208,6 +242,17 @@ namespace PostgresqlDataAccess.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("PostgresqlDataAccess.DbModels.AimDbModel", b =>
+                {
+                    b.HasOne("DataAccess.DbModels.ProjectDbModel", "Project")
+                        .WithMany("Aims")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("DataAccess.DbModels.CategoryDbModel", b =>
                 {
                     b.Navigation("Records");
@@ -215,6 +260,8 @@ namespace PostgresqlDataAccess.Migrations
 
             modelBuilder.Entity("DataAccess.DbModels.ProjectDbModel", b =>
                 {
+                    b.Navigation("Aims");
+
                     b.Navigation("Categories");
 
                     b.Navigation("ProjectMembers");

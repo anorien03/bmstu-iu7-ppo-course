@@ -27,6 +27,10 @@ namespace DataAccess.MongoDB.Repositories
             await _recordsCollection.InsertOneAsync(recordDb);
         }
 
+        public Task<int> CountAimTotalSumAsync(Aim aim)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<List<Record>> GetByCategoryIdAsync(Guid categoryId)
         {

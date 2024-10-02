@@ -1,0 +1,44 @@
+﻿@model AimsViewModel
+
+
+<div class="aims-table">
+    <button type="button" onclick="location.href='@Url.Action("Index", "ProjectPage", new {projectId = Model.ProjectId})'" class="btn btn-outline-secondary me-2 mb-3">Back</button>
+    <div class="row mb-2 text-center">
+        <div class="col-2 themed-grid-col border border-secondary">Start</div>
+        <div class="col-2 themed-grid-col border border-secondary ">End</div>
+        <div class="col-2 themed-grid-col border border-secondary ">Total</div>
+        <div class="col-2 themed-grid-col border border-secondary ">Limit</div>
+        <div class="col-2 themed-grid-col border border-secondary ">Required</div>
+    </div>
+    @{
+
+        foreach (var aim in Model.Aims)
+        {
+        <div class="row mb-1 text-center">
+            <div class="col-2 themed-grid-col border border-1 bg-light">@aim.Start</div>
+            <div class="col-2 themed-grid-col border border-1 bg-light">@aim.End</div>
+            @if (aim.Total > aim.Limit)
+            {
+                <div class="col-2 themed-grid-col border border-1 bg-light text-danger">@aim.Total</div>
+            }
+            else
+            {
+            <div class="col-2 themed-grid-col border border-1 bg-light">@aim.Total</div>
+            }
+
+            <div class="col-2 themed-grid-col border border-1 bg-light">@aim.Limit</div>
+            <div class="col-2 themed-grid-col border border-1 bg-light">@aim.IsRequired</div>
+            <button type="button" onclick="location.href='@Url.Action("RemoveAim", "AimsPage", new { projectId = Model.ProjectId, aimId = aim.Id})'" class="btn btn-outline-dark me-2 col-1 themed-grid-col ms-3">Remove</button>
+        </div> 
+
+        }
+
+
+    }
+
+    <div class="mt-4">
+
+        <button type="button" onclick="location.href='@Url.Action("CreateAim", "AimsPage", new { projectId = Model.ProjectId})'" class="btn btn-outline-dark me-2">New aim</button>
+    </div>
+</div>
+

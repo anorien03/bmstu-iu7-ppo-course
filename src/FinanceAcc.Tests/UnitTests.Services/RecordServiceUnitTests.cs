@@ -22,6 +22,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
         private readonly Mock<IRecordRepository> _mockRecordRepository = new();
         private readonly Mock<ICategoryRepository> _mockCategoryRepository = new();
         private readonly Mock<IProjectMemberRepository> _mockProjectMemberRepository = new();
+        private readonly Mock<IAimRepository> _mockAimRepository = new();
         private readonly Mock<ILogger<RecordService>> _mockLogger = new();
 
         private List<ProjectMember> _members;
@@ -31,7 +32,7 @@ namespace FinanceAcc.Tests.UnitTests.Services
 
         public RecordServiceUnitTests()
 		{
-            _recordService = new RecordService(_mockRecordRepository.Object, _mockCategoryRepository.Object, _mockProjectMemberRepository.Object, _mockLogger.Object);
+            _recordService = new RecordService(_mockRecordRepository.Object, _mockCategoryRepository.Object, _mockProjectMemberRepository.Object, _mockAimRepository.Object, _mockLogger.Object);
             _members = InitListOfMembers();
             _categories = InitListOfCategories();
             _records = InitListOfRecords();

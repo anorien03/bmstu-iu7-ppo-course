@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection.Emit;
 using DataAccess.DbModels;
 using Microsoft.EntityFrameworkCore;
+using PostgresqlDataAccess.DbModels;
 
 namespace DataAccess.DatabaseContext
 {
@@ -17,6 +18,8 @@ namespace DataAccess.DatabaseContext
         public DbSet<CategoryDbModel> Categories { get; set; } = null!;
 
         public DbSet<RecordDbModel> Records { get; set; } = null!;
+
+        public DbSet<AimDbModel> Aims { get; set; } = null!;
 
 
         public ApplicationContext(DbContextOptions<ApplicationContext> options)
