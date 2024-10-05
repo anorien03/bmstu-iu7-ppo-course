@@ -32,6 +32,7 @@
 <div class="records">
 
     <div class="dropdown mb-4">
+        <button type="button" onclick="location.href='@Url.Action("GetProjects", "ProjectsList")'" class="btn btn-outline-secondary me-2">Back</button>
         <button class="btn btn-outline-dark dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
             Filter category
         </button>
@@ -76,11 +77,12 @@
 
     }
 
-    <div class="mt-4">
+<div class="mt-4">
 
-        <button type="button" onclick="location.href='@Url.Action("GetProjects", "ProjectsList")'" class="btn btn-outline-dark me-2">Go to Projects</button>
-        <button type="button" onclick="location.href='@Url.Action("CreateRecord", "ProjectPage", new { projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2">New record</button>
-    </div>
+    
+    <button type="button" onclick="location.href='@Url.Action("CreateRecord", "ProjectPage", new { projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2">New record</button>
+    <button type="button" onclick="location.href='@Url.Action("GetAims", "AimsPage", new { projectId = Model.Project.Id})'" class="btn btn-outline-dark me-2">Aims</button>
+</div>
 
 </div>
 

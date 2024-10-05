@@ -37,6 +37,7 @@ builder.Services.AddTransient<IProjectService, ProjectService>();
 builder.Services.AddTransient<IAuthService, AuthService>();
 builder.Services.AddTransient<ICategoryService, CategoryService>();
 builder.Services.AddTransient<IRecordService, RecordService>();
+builder.Services.AddTransient<IAimService, AimService>();
 
 builder.Services.AddRazorPages();
 
